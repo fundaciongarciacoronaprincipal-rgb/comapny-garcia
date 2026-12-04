@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -43,288 +42,153 @@ header{
  top:0;
  z-index:50;
 }
-.header-left{
- display:flex;
- align-items:center;
- gap:13px;
-}
+.header-left{display:flex;align-items:center;gap:13px}
 .header-left img{
- width:44px;
- height:44px;
- object-fit:contain;
- background:white;
- padding:3px;
- border-radius:8px;
+ width:44px;height:44px;object-fit:contain;
+ background:white;padding:3px;border-radius:8px;
 }
 .brand strong{display:block;font-size:13px}
 .brand small{font-size:11px;color:#cbd8e6}
 
 /* HAMBURGUESA */
 .menu-btn{
- width:44px;
- height:44px;
+ width:44px;height:44px;
  border:1px solid #ffffff35;
- background:#ffffff12;
- border-radius:9px;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- gap:5px;
- cursor:pointer;
+ background:#ffffff12;border-radius:9px;
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ gap:5px;cursor:pointer;
 }
 .menu-btn span{
- display:block;
- width:21px;
- height:2px;
- border-radius:5px;
- background:white;
- transition:.2s;
+ display:block;width:21px;height:2px;
+ border-radius:5px;background:white;transition:.2s;
 }
-.menu-btn.active span:first-child{
- transform:translateY(7px) rotate(45deg);
-}
+.menu-btn.active span:first-child{transform:translateY(7px) rotate(45deg)}
 .menu-btn.active span:nth-child(2){opacity:0}
-.menu-btn.active span:last-child{
- transform:translateY(-7px) rotate(-45deg);
-}
+.menu-btn.active span:last-child{transform:translateY(-7px) rotate(-45deg)}
 
-/* MENU LATERAL */
+/* MENÚ LATERAL */
 .menu-overlay{
- position:fixed;
- inset:72px 0 0;
- background:#06152580;
- z-index:39;
+ position:fixed;inset:72px 0 0;
+ background:#06152580;z-index:39;
 }
 .sidebar{
- position:fixed;
- top:72px;
- left:0;
- bottom:0;
- width:285px;
- background:#102b46;
- color:white;
- z-index:40;
- padding:20px 14px;
+ position:fixed;top:72px;left:0;bottom:0;
+ width:285px;background:#102b46;color:white;
+ z-index:40;padding:20px 14px;
  transform:translateX(-105%);
  transition:transform .25s ease;
  box-shadow:10px 10px 30px #0002;
+ overflow-y:auto;
 }
 .sidebar.open{transform:translateX(0)}
 .menu-heading{
- font-size:10px;
- letter-spacing:2px;
- color:#91a9c0;
- padding:12px 13px;
+ font-size:10px;letter-spacing:2px;
+ color:#91a9c0;padding:12px 13px;
 }
 .menu-item{
- width:100%;
- border:0;
- background:transparent;
- color:#dce7f2;
- padding:15px 13px;
- border-radius:9px;
- display:flex;
- align-items:center;
- gap:13px;
- text-align:left;
- font-size:13px;
- font-weight:bold;
- margin-bottom:5px;
- cursor:pointer;
+ width:100%;border:0;background:transparent;
+ color:#dce7f2;padding:15px 13px;
+ border-radius:9px;display:flex;
+ align-items:center;gap:13px;text-align:left;
+ font-size:13px;font-weight:bold;
+ margin-bottom:5px;cursor:pointer;
 }
-.menu-item:hover,.menu-item.active{
- background:#175b88;
- color:white;
-}
-.menu-icon{
- width:23px;
- text-align:center;
- font-size:18px;
-}
+.menu-item:hover,.menu-item.active{background:#175b88;color:white}
+.menu-icon{width:23px;text-align:center;font-size:18px}
 .sidebar-footer{
- position:absolute;
- bottom:22px;
- left:18px;
- right:18px;
+ position:relative;
+ margin:30px 4px 10px;
  border-top:1px solid #ffffff20;
- padding-top:16px;
- font-size:10px;
- color:#9eb2c5;
- line-height:1.6;
+ padding-top:16px;font-size:10px;
+ color:#9eb2c5;line-height:1.6;
 }
 
 /* CONTENIDO */
-main{
- max-width:1200px;
- margin:30px auto;
- padding:0 18px;
-}
+main{max-width:1200px;margin:30px auto;padding:0 18px}
 .page{display:none}
 .page.active{display:block}
 .card{
- background:white;
- border:1px solid var(--line);
- border-radius:14px;
- padding:25px;
- margin-bottom:20px;
+ background:white;border:1px solid var(--line);
+ border-radius:14px;padding:25px;margin-bottom:20px;
  box-shadow:0 8px 25px #102b460b;
 }
 h1,h2{color:var(--navy);margin:0 0 9px}
 h1{font-size:24px}
 h2{font-size:18px}
-.sub{
- font-size:12px;
- color:var(--muted);
- line-height:1.6;
- margin:0 0 18px;
-}
+h3{font-size:15px;color:var(--navy)}
+.sub{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 18px}
 
 /* INICIO NEON */
 .home-hero{
- min-height:390px;
- border-radius:18px;
- padding:45px 35px;
+ min-height:390px;border-radius:18px;padding:45px 35px;
  color:white;
  background:
  radial-gradient(ellipse at 80% 20%,#087cff40,transparent 42%),
  radial-gradient(ellipse at 15% 90%,#00b7ff20,transparent 45%),
  linear-gradient(135deg,#07182c,#102b46 60%,#071b35);
  border:1px solid #167bff80;
- box-shadow:
- 0 0 12px #087cff65,
- 0 0 30px #087cff35,
- inset 0 0 25px #087cff12;
- display:flex;
- flex-direction:column;
- justify-content:center;
- position:relative;
- overflow:hidden;
+ box-shadow:0 0 12px #087cff65,0 0 30px #087cff35,inset 0 0 25px #087cff12;
+ display:flex;flex-direction:column;justify-content:center;
+ position:relative;overflow:hidden;
 }
 .home-hero:before{
- content:"";
- position:absolute;
- width:300px;
- height:300px;
- border:1px solid #16a6ff35;
- border-radius:50%;
- right:-90px;
- top:-100px;
- box-shadow:0 0 40px #087cff25;
+ content:"";position:absolute;width:300px;height:300px;
+ border:1px solid #16a6ff35;border-radius:50%;
+ right:-90px;top:-100px;box-shadow:0 0 40px #087cff25;
 }
 .home-hero:after{
- content:"";
- position:absolute;
- width:210px;
- height:210px;
- border:1px solid #16a6ff25;
- border-radius:50%;
- right:-45px;
- top:-55px;
+ content:"";position:absolute;width:210px;height:210px;
+ border:1px solid #16a6ff25;border-radius:50%;
+ right:-45px;top:-55px;
 }
 .home-label{
- color:#7ccaff;
- text-transform:uppercase;
- letter-spacing:3px;
- font-size:11px;
- font-weight:bold;
- margin-bottom:22px;
+ color:#7ccaff;text-transform:uppercase;
+ letter-spacing:3px;font-size:11px;
+ font-weight:bold;margin-bottom:22px;
 }
 .home-welcome{
- font-size:clamp(28px,5vw,47px);
- line-height:1.15;
- font-weight:800;
- color:white;
- text-shadow:
- 0 0 5px #fff,
- 0 0 15px #168bff,
- 0 0 32px #087cff;
- max-width:800px;
- position:relative;
- z-index:1;
+ font-size:clamp(28px,5vw,47px);line-height:1.15;
+ font-weight:800;color:white;
+ text-shadow:0 0 5px #fff,0 0 15px #168bff,0 0 32px #087cff;
+ max-width:800px;position:relative;z-index:1;
 }
-.home-name{
- color:#83d3ff;
- text-shadow:
- 0 0 8px #0ba5ff,
- 0 0 22px #087cff;
-}
+.home-name{color:#83d3ff;text-shadow:0 0 8px #0ba5ff,0 0 22px #087cff}
 .home-description{
- color:#c7d9ec;
- font-size:13px;
- margin-top:18px;
- line-height:1.7;
- position:relative;
- z-index:1;
+ color:#c7d9ec;font-size:13px;margin-top:18px;
+ line-height:1.7;position:relative;z-index:1;
 }
 .worker-info{
- display:flex;
- flex-wrap:wrap;
- gap:12px;
- margin-top:32px;
- position:relative;
- z-index:1;
+ display:flex;flex-wrap:wrap;gap:12px;
+ margin-top:32px;position:relative;z-index:1;
 }
 .info-box{
- min-width:190px;
- padding:15px 18px;
- background:#ffffff0b;
- border:1px solid #3c9dff70;
- border-radius:11px;
- box-shadow:0 0 15px #087cff18;
+ min-width:190px;padding:15px 18px;
+ background:#ffffff0b;border:1px solid #3c9dff70;
+ border-radius:11px;box-shadow:0 0 15px #087cff18;
 }
 .info-box small{
- display:block;
- color:#83bce9;
- font-size:10px;
- text-transform:uppercase;
- letter-spacing:1px;
- margin-bottom:7px;
+ display:block;color:#83bce9;font-size:10px;
+ text-transform:uppercase;letter-spacing:1px;margin-bottom:7px;
 }
-.info-box strong{
- color:white;
- font-size:14px;
-}
+.info-box strong{color:white;font-size:14px}
 
 /* FORMULARIOS */
-label{
- display:block;
- font-size:12px;
- font-weight:bold;
- margin:13px 0 6px;
- color:#46596c;
+label{display:block;font-size:12px;font-weight:bold;margin:13px 0 6px;color:#46596c}
+input,textarea{
+ width:100%;padding:12px;
+ border:1px solid #d9e2eb;border-radius:8px;
+ font-size:13px;font-family:Arial,sans-serif;
 }
-input{
- width:100%;
- height:44px;
- padding:0 12px;
- border:1px solid #d9e2eb;
- border-radius:8px;
- font-size:13px;
-}
-input:focus{
- outline:2px solid #175b8825;
- border-color:var(--blue);
-}
-.grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:0 16px;
-}
+input{height:44px}
+textarea{min-height:125px;resize:vertical;line-height:1.6}
+input:focus,textarea:focus{outline:2px solid #175b8825;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 .full{grid-column:1/-1}
-.actions{
- display:flex;
- gap:9px;
- flex-wrap:wrap;
- margin-top:18px;
-}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
 .btn{
- border:0;
- border-radius:8px;
- padding:12px 17px;
- font-size:12px;
- font-weight:bold;
- cursor:pointer;
+ border:0;border-radius:8px;padding:12px 17px;
+ font-size:12px;font-weight:bold;cursor:pointer;
 }
 .primary{background:var(--navy);color:white}
 .primary:hover{background:var(--blue)}
@@ -334,72 +198,68 @@ input:focus{
 
 /* TABLAS */
 .table-wrap{overflow-x:auto}
-table{
- width:100%;
- border-collapse:collapse;
- min-width:720px;
- font-size:12px;
-}
-th,td{
- text-align:left;
- padding:13px 11px;
- border-bottom:1px solid var(--line);
- vertical-align:top;
-}
-th{
- background:#f5f7fa;
- color:var(--navy);
- font-size:11px;
-}
-.pill{
- display:inline-block;
- border-radius:30px;
- padding:5px 9px;
- font-size:10px;
- font-weight:bold;
-}
+table{width:100%;border-collapse:collapse;min-width:720px;font-size:12px}
+th,td{text-align:left;padding:13px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f5f7fa;color:var(--navy);font-size:11px}
+.pill{display:inline-block;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:bold}
 .pendiente{background:#fff3d8;color:#805b08}
 .linea{background:#e5f2fb;color:#175b88}
 .atendido{background:#e5f5eb;color:#17633e}
-.toolbar{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
- flex-wrap:wrap;
- margin-bottom:17px;
-}
-.notice{
- padding:12px;
- border-radius:8px;
- font-size:12px;
- line-height:1.5;
- margin-top:14px;
- background:#edf4f9;
- color:var(--navy);
-}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:17px}
+.notice{padding:12px;border-radius:8px;font-size:12px;line-height:1.6;margin-top:14px;background:#edf4f9;color:var(--navy)}
 .error{background:#fff0f0;color:#a52f2f}
 .success{background:#eaf7ef;color:#17633e}
+.warning{background:#fff6e5;color:#805b08}
+
+/* PANEL ZAPIA */
+.config-section{
+ border:1px solid var(--line);border-radius:12px;
+ padding:20px;margin:18px 0;background:#fff;
+}
+.config-section h2{margin-bottom:6px}
+.config-section h3{margin:0 0 8px}
+.config-number{
+ display:inline-flex;align-items:center;justify-content:center;
+ width:28px;height:28px;border-radius:50%;
+ background:#e8f3ff;color:#175b88;font-weight:bold;
+ margin-right:8px;
+}
+.config-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:16px;
+}
+.config-field{min-width:0}
+.config-preview{
+ padding:16px;border-radius:10px;
+ background:#f4f8fc;border:1px solid #e1eaf2;
+ margin-top:12px;
+}
+.config-preview ol{padding-left:23px;margin:10px 0}
+.config-preview li{padding:5px 0;font-size:13px}
+.schedule-card{
+ padding:16px;border:1px solid #dce6ef;
+ border-radius:10px;background:#f8fafc;
+}
+.schedule-card strong{display:block;color:var(--navy);margin-bottom:7px}
+.schedule-card span{font-size:13px;color:#43576b}
+.status-24{
+ display:inline-block;padding:7px 12px;
+ background:#e5f5eb;color:#17633e;
+ border-radius:30px;font-size:12px;font-weight:bold;
+}
+.integration-note{
+ border-left:4px solid var(--gold);
+ padding:13px 15px;background:#fff9ec;
+ color:#69501c;font-size:12px;line-height:1.7;
+ border-radius:5px;margin-top:18px;
+}
 
 /* LOGIN */
-.login-wrap{
- max-width:480px;
- margin:65px auto;
-}
+.login-wrap{max-width:480px;margin:65px auto}
 .login-card{
- background:white;
- padding:30px;
- border-radius:15px;
- border:1px solid var(--line);
- box-shadow:0 12px 35px #102b4612;
+ background:white;padding:30px;border-radius:15px;
+ border:1px solid var(--line);box-shadow:0 12px 35px #102b4612;
 }
-.login-logo{
- width:75px;
- height:75px;
- object-fit:contain;
- display:block;
- margin:0 auto 17px;
-}
+.login-logo{width:75px;height:75px;object-fit:contain;display:block;margin:0 auto 17px}
 .login-card h1{text-align:center}
 .login-card .sub{text-align:center}
 
@@ -410,20 +270,20 @@ th{
  .brand small{font-size:10px}
  main{margin:17px auto;padding:0 12px}
  .card{padding:18px}
- .grid{grid-template-columns:1fr}
+ .grid,.config-grid{grid-template-columns:1fr}
  .full{grid-column:auto}
  .home-hero{padding:30px 22px;min-height:420px}
  .home-welcome{font-size:31px}
  .worker-info{flex-direction:column}
  .info-box{width:100%}
  .sidebar{width:min(285px,85vw)}
+ .config-section{padding:15px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- ENCABEZADO -->
 <header id="mainHeader" class="hidden">
  <div class="header-left">
   <button id="menuBtn" class="menu-btn" aria-label="Abrir menú" aria-expanded="false">
@@ -438,31 +298,16 @@ th{
  <button id="logoutBtn" class="btn light">Salir</button>
 </header>
 
-<!-- MENÚ -->
 <div id="menuOverlay" class="menu-overlay hidden"></div>
 
 <nav id="sidebar" class="sidebar">
  <div class="menu-heading">MENÚ PRINCIPAL</div>
 
- <button class="menu-item active" data-page="inicio">
-  <span class="menu-icon">⌂</span>
-  Inicio
- </button>
-
- <button class="menu-item" data-page="registro">
-  <span class="menu-icon">＋</span>
-  Registrar solicitud
- </button>
-
- <button class="menu-item" data-page="registros">
-  <span class="menu-icon">▤</span>
-  Registros de atención
- </button>
-
- <button class="menu-item" data-page="personal">
-  <span class="menu-icon">♙</span>
-  Personal autorizado
- </button>
+ <button class="menu-item active" data-page="inicio"><span class="menu-icon">⌂</span>Inicio</button>
+ <button class="menu-item" data-page="registro"><span class="menu-icon">＋</span>Registrar solicitud</button>
+ <button class="menu-item" data-page="registros"><span class="menu-icon">▤</span>Registros de atención</button>
+ <button class="menu-item" data-page="personal"><span class="menu-icon">♙</span>Personal autorizado</button>
+ <button class="menu-item" data-page="consultas"><span class="menu-icon">☷</span>Consultas sobre el trabajo de Zapia</button>
 
  <div class="sidebar-footer">
   GRUPO GARCÍA CORONA, S.A.S.<br>
@@ -471,7 +316,6 @@ th{
  </div>
 </nav>
 
-<!-- LOGIN -->
 <main id="loginSection">
  <section class="login-wrap">
   <div class="login-card">
@@ -482,124 +326,93 @@ th{
    <form id="loginForm">
     <label>Número de trabajador o correo corporativo</label>
     <input id="identificador" autocomplete="username" placeholder="Número o correo" required>
-
     <label>Contraseña</label>
     <input id="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required>
-
     <div class="actions">
-     <button id="loginBtn" class="btn primary" type="submit" style="width:100%">
-      Iniciar sesión
-     </button>
+     <button id="loginBtn" class="btn primary" type="submit" style="width:100%">Iniciar sesión</button>
     </div>
    </form>
-
    <div id="loginMsg" class="notice hidden"></div>
   </div>
  </section>
 </main>
 
-<!-- APLICACIÓN -->
 <main id="app" class="hidden">
 
- <!-- SECCIÓN 1: INICIO -->
+ <!-- INICIO -->
  <section id="page-inicio" class="page active">
   <div class="home-hero">
    <div class="home-label">GRUPO GARCÍA CORONA · ZAPIA</div>
-
    <div class="home-welcome">
     Bienvenid@<br>
     <span id="homeName" class="home-name">Trabajador</span>
    </div>
-
    <div class="home-description">
     Plataforma corporativa de Atención a Clientes.<br>
     Gestiona las solicitudes y consulta la información del equipo autorizado.
    </div>
-
    <div class="worker-info">
     <div class="info-box">
      <small>Número de trabajador</small>
      <strong id="homeNumber">—</strong>
     </div>
-
     <div class="info-box">
      <small>Puesto registrado</small>
      <strong id="homePosition">—</strong>
     </div>
    </div>
   </div>
-
   <div class="card" style="margin-top:20px">
    <h2>Centro de atención</h2>
-   <p class="sub">
-    Utiliza el menú de navegación para registrar solicitudes,
-    consultar los registros y revisar el directorio de personal autorizado.
-   </p>
+   <p class="sub">Utiliza el menú para registrar solicitudes, consultar los registros, revisar el directorio y administrar la configuración de Zapia.</p>
   </div>
  </section>
 
- <!-- SECCIÓN 2: FORMULARIO -->
+ <!-- REGISTRO -->
  <section id="page-registro" class="page">
   <div class="card">
    <h1>Registrar solicitud</h1>
-   <p class="sub">
-    Captura los datos del cliente para registrar una nueva solicitud de atención.
-    La fecha y hora se asignan automáticamente.
-   </p>
-
+   <p class="sub">Captura los datos del cliente. La fecha y hora se asignan automáticamente.</p>
    <form id="requestForm">
     <div class="grid">
      <div>
       <label>Nombre del cliente</label>
       <input id="nombre" required maxlength="160" placeholder="Nombre completo">
      </div>
-
      <div>
       <label>Correo del cliente</label>
       <input id="correo" type="email" required maxlength="254" placeholder="cliente@correo.com">
      </div>
-
      <div class="full">
       <label>Folio de solicitud</label>
       <input id="folio" required maxlength="100" placeholder="Ingresa un folio único">
      </div>
     </div>
-
     <div class="actions">
-     <button id="saveBtn" class="btn primary" type="submit">
-      Registrar solicitud
-     </button>
+     <button id="saveBtn" class="btn primary" type="submit">Registrar solicitud</button>
      <button class="btn light" type="reset">Limpiar formulario</button>
     </div>
-
     <div id="formMsg" class="notice hidden"></div>
    </form>
   </div>
  </section>
 
- <!-- SECCIÓN 3: REGISTROS -->
+ <!-- REGISTROS -->
  <section id="page-registros" class="page">
   <div class="card">
    <div class="toolbar">
     <div>
      <h1>Registros de atención</h1>
-     <p class="sub" style="margin:4px 0 0">
-      Consulta todas las solicitudes registradas en el sistema.
-     </p>
+     <p class="sub" style="margin:4px 0 0">Consulta todas las solicitudes registradas en el sistema.</p>
     </div>
     <button id="refreshBtn" class="btn light">Actualizar registros</button>
    </div>
-
    <div class="table-wrap">
     <table>
      <thead>
       <tr>
-       <th>Fecha y hora</th>
-       <th>Nombre del cliente</th>
-       <th>Correo</th>
-       <th>Folio</th>
-       <th>Estado</th>
-       <th>Responsable</th>
+       <th>Fecha y hora</th><th>Nombre del cliente</th><th>Correo</th>
+       <th>Folio</th><th>Estado</th><th>Responsable</th>
       </tr>
      </thead>
      <tbody id="recordsBody">
@@ -607,34 +420,26 @@ th{
      </tbody>
     </table>
    </div>
-
    <div id="recordsMsg" class="notice hidden"></div>
   </div>
  </section>
 
- <!-- SECCIÓN 4: PERSONAL -->
+ <!-- PERSONAL -->
  <section id="page-personal" class="page">
   <div class="card">
    <div class="toolbar">
     <div>
      <h1>Personal autorizado</h1>
-     <p class="sub" style="margin:4px 0 0">
-      Directorio de trabajadores que tienen permitido ingresar a Atención a Clientes.
-     </p>
+     <p class="sub" style="margin:4px 0 0">Directorio de trabajadores autorizados para ingresar a Atención a Clientes.</p>
     </div>
-    <button id="refreshAuthorizedBtn" class="btn light">
-     Actualizar personal
-    </button>
+    <button id="refreshAuthorizedBtn" class="btn light">Actualizar personal</button>
    </div>
-
    <div class="table-wrap">
     <table>
      <thead>
       <tr>
-       <th>Nombre del trabajador</th>
-       <th>Número de teléfono</th>
-       <th>Número de trabajador</th>
-       <th>Correo de trabajador</th>
+       <th>Nombre del trabajador</th><th>Número de teléfono</th>
+       <th>Número de trabajador</th><th>Correo de trabajador</th>
       </tr>
      </thead>
      <tbody id="authorizedBody">
@@ -642,8 +447,103 @@ th{
      </tbody>
     </table>
    </div>
-
    <div id="authorizedMsg" class="notice hidden"></div>
+  </div>
+ </section>
+
+ <!-- NUEVA SECCIÓN: CONFIGURACIÓN DE ZAPIA -->
+ <section id="page-consultas" class="page">
+  <div class="card">
+   <h1>Consultas sobre el trabajo de Zapia</h1>
+   <p class="sub">
+    Configura las opciones que Zapia deberá presentar a los clientes,
+    los horarios de atención humana y el mensaje para solicitudes fuera de horario.
+   </p>
+
+   <form id="configForm">
+
+    <div class="config-section">
+     <h2><span class="config-number">1</span>Menú 1 · Primera conversación</h2>
+     <p class="sub">
+      Este es el menú inicial que se mostrará durante la primera conversación con un cliente.
+      Puedes editar las opciones, una por línea.
+     </p>
+     <label>Opciones del Menú 1</label>
+     <textarea id="menu1Text" required></textarea>
+     <div class="config-preview">
+      <strong>Vista previa del menú inicial</strong>
+      <ol id="menu1Preview"></ol>
+     </div>
+    </div>
+
+    <div class="config-section">
+     <h2><span class="config-number">2</span>Menú completo</h2>
+     <p class="sub">
+      Este menú aparecerá cuando el cliente seleccione “Mostrar menú completo”.
+      Puedes agregar nuevas opciones escribiendo una por línea.
+     </p>
+     <label>Opciones del menú completo</label>
+     <textarea id="menuCompletoText" required></textarea>
+     <div class="config-preview">
+      <strong>Vista previa del menú completo</strong>
+      <ol id="menuCompletoPreview"></ol>
+     </div>
+    </div>
+
+    <div class="config-section">
+     <h2><span class="config-number">3</span>Horarios de atención humana</h2>
+     <p class="sub">Estos horarios indican cuándo un especialista humano puede atender directamente a los clientes.</p>
+
+     <div class="config-grid">
+      <div class="config-field">
+       <label>Lunes a viernes</label>
+       <input id="horarioSemana" required>
+      </div>
+      <div class="config-field">
+       <label>Sábados y domingos</label>
+       <input id="horarioFinSemana" required>
+      </div>
+     </div>
+
+     <div class="notice">
+      <strong>Importante:</strong> cuando el cliente solicite atención humana fuera de estos horarios,
+      Zapia deberá informar que no hay especialistas disponibles en ese momento y registrar su solicitud.
+     </div>
+    </div>
+
+    <div class="config-section">
+     <h2><span class="config-number">4</span>Horario de atención de Zapia</h2>
+     <p class="sub">La atención automatizada de Zapia estará disponible todos los días.</p>
+     <div class="schedule-card">
+      <strong>Horario de Zapia</strong>
+      <span class="status-24">24 horas al día · 7 días a la semana</span>
+     </div>
+     <input id="horarioZapia" type="hidden" value="24 horas al día, los 7 días de la semana">
+    </div>
+
+    <div class="config-section">
+     <h2><span class="config-number">5</span>Mensaje fuera del horario humano</h2>
+     <p class="sub">
+      Este mensaje se enviará cuando alguien solicite hablar con un especialista humano
+      fuera del horario establecido.
+     </p>
+     <label>Mensaje automático</label>
+     <textarea id="mensajeFueraHorario" required></textarea>
+    </div>
+
+    <div class="integration-note">
+     <strong>Conexión con Zapia:</strong> esta sección guarda la configuración en Supabase.
+     Para que el bot la utilice automáticamente y registre las solicitudes que lleguen fuera de horario,
+     también será necesario conectar estas funciones con el código del sistema que recibe y procesa las conversaciones.
+    </div>
+
+    <div class="actions">
+     <button id="saveConfigBtn" class="btn primary" type="submit">Guardar configuración de Zapia</button>
+     <button id="reloadConfigBtn" class="btn light" type="button">Recargar configuración</button>
+    </div>
+
+    <div id="configMsg" class="notice hidden"></div>
+   </form>
   </div>
  </section>
 
@@ -662,9 +562,11 @@ const $=id=>document.getElementById(id);
 
 let trabajadorActual=null;
 let paginaActual="inicio";
+
 const paginasCargadas={
  registros:false,
- personal:false
+ personal:false,
+ consultas:false
 };
 
 /* UTILIDADES */
@@ -685,12 +587,23 @@ function safe(v){
 }
 
 function fecha(v){
- return v
-  ?new Date(v).toLocaleString("es-MX",{
-    dateStyle:"short",
-    timeStyle:"short"
-   })
-  :"—";
+ return v?new Date(v).toLocaleString("es-MX",{
+  dateStyle:"short",timeStyle:"short"
+ }):"—";
+}
+
+function lineas(texto){
+ return String(texto||"")
+  .split("\n")
+  .map(x=>x.trim())
+  .filter(Boolean);
+}
+
+function mostrarPreview(textareaId,previewId){
+ const valores=lineas($(textareaId).value);
+ $(previewId).innerHTML=valores.length
+  ?valores.map(x=>"<li>"+safe(x)+"</li>").join("")
+  :"<li>Sin opciones configuradas</li>";
 }
 
 /* MENÚ HAMBURGUESA */
@@ -709,11 +622,8 @@ function cerrarMenu(){
 }
 
 $("menuBtn").onclick=()=>{
- if($("sidebar").classList.contains("open")){
-  cerrarMenu();
- }else{
-  abrirMenu();
- }
+ if($("sidebar").classList.contains("open"))cerrarMenu();
+ else abrirMenu();
 };
 
 $("menuOverlay").onclick=cerrarMenu;
@@ -727,36 +637,24 @@ document.querySelectorAll(".menu-item").forEach(button=>{
 
 /* CAMBIAR SECCIÓN */
 async function mostrarPagina(nombre){
-
  paginaActual=nombre;
 
- document.querySelectorAll(".page").forEach(page=>{
-  page.classList.remove("active");
- });
-
+ document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
  $("page-"+nombre).classList.add("active");
 
  document.querySelectorAll(".menu-item").forEach(button=>{
-  button.classList.toggle(
-   "active",
-   button.dataset.page===nombre
-  );
+  button.classList.toggle("active",button.dataset.page===nombre);
  });
 
  window.scrollTo({top:0,behavior:"smooth"});
 
- if(nombre==="registros"&&!paginasCargadas.registros){
-  await cargarRegistros();
- }
-
- if(nombre==="personal"&&!paginasCargadas.personal){
-  await cargarPersonalAutorizado();
- }
+ if(nombre==="registros"&&!paginasCargadas.registros)await cargarRegistros();
+ if(nombre==="personal"&&!paginasCargadas.personal)await cargarPersonalAutorizado();
+ if(nombre==="consultas"&&!paginasCargadas.consultas)await cargarConfiguracionZapia();
 }
 
 /* API DE LOGIN */
 async function publicAPI(action,data={}){
-
  const r=await fetch(API_URL,{
   method:"POST",
   headers:{
@@ -771,18 +669,14 @@ async function publicAPI(action,data={}){
  if(!r.ok||out.error){
   throw new Error(out.error||"No fue posible completar la operación.");
  }
-
  return out;
 }
 
-/* PERFIL DEL TRABAJADOR */
+/* PERFIL */
 async function cargarPerfil(){
-
  const {data:{user},error:userError}=await sb.auth.getUser();
 
- if(userError||!user){
-  throw new Error("No se encontró una sesión válida.");
- }
+ if(userError||!user)throw new Error("No se encontró una sesión válida.");
 
  const {data:worker,error}=await sb
   .from("trabajadores")
@@ -808,22 +702,14 @@ async function cargarPerfil(){
 
 /* INICIAR SESIÓN */
 async function iniciarSesion(){
-
  const identificador=$("identificador").value.trim();
 
- if(!identificador){
-  throw new Error("Escribe tu número de trabajador o correo.");
- }
+ if(!identificador)throw new Error("Escribe tu número de trabajador o correo.");
 
- const loginData={
-  password:$("password").value
- };
+ const loginData={password:$("password").value};
 
- if(identificador.includes("@")){
-  loginData.correo_corporativo=identificador.toLowerCase();
- }else{
-  loginData.numero_trabajador=identificador;
- }
+ if(identificador.includes("@"))loginData.correo_corporativo=identificador.toLowerCase();
+ else loginData.numero_trabajador=identificador;
 
  const out=await publicAPI("login",loginData);
 
@@ -840,7 +726,6 @@ async function iniciarSesion(){
  }
 
  const {error}=await sb.auth.setSession(session);
-
  if(error)throw error;
 
  await cargarPerfil();
@@ -851,13 +736,13 @@ async function iniciarSesion(){
 
  paginasCargadas.registros=false;
  paginasCargadas.personal=false;
+ paginasCargadas.consultas=false;
 
  await mostrarPagina("inicio");
 }
 
 $("loginForm").onsubmit=async e=>{
  e.preventDefault();
-
  const b=$("loginBtn");
  b.disabled=true;
  b.textContent="Verificando...";
@@ -872,29 +757,19 @@ $("loginForm").onsubmit=async e=>{
  }
 };
 
-/* REGISTROS DE SOLICITUDES */
+/* ESTADOS */
 function estadoHTML(r){
-
- if(r.estado==="atendido"){
-  return '<span class="pill atendido">Atendido</span>';
- }
-
- if(r.estado==="en_linea"){
-  return '<span class="pill linea">En línea</span>';
- }
-
+ if(r.estado==="atendido")return '<span class="pill atendido">Atendido</span>';
+ if(r.estado==="en_linea")return '<span class="pill linea">En línea</span>';
  return '<span class="pill pendiente">En espera</span>';
 }
 
+/* REGISTROS */
 async function cargarRegistros(){
-
- $("recordsBody").innerHTML=
-  '<tr><td colspan="6">Cargando registros...</td></tr>';
-
+ $("recordsBody").innerHTML='<tr><td colspan="6">Cargando registros...</td></tr>';
  $("refreshBtn").disabled=true;
 
  try{
-
   const {data,error}=await sb
    .from("zapia_atencion_clientes")
    .select("*")
@@ -903,9 +778,7 @@ async function cargarRegistros(){
   if(error)throw error;
 
   if(!data||data.length===0){
-   $("recordsBody").innerHTML=
-    '<tr><td colspan="6">Todavía no hay solicitudes registradas.</td></tr>';
-
+   $("recordsBody").innerHTML='<tr><td colspan="6">Todavía no hay solicitudes registradas.</td></tr>';
    paginasCargadas.registros=true;
    $("recordsMsg").classList.add("hidden");
    return;
@@ -932,13 +805,9 @@ async function cargarRegistros(){
   $("recordsMsg").classList.add("hidden");
 
  }catch(error){
-
   paginasCargadas.registros=false;
   msg("recordsMsg",error.message,"error");
-
-  $("recordsBody").innerHTML=
-   '<tr><td colspan="6">No fue posible cargar los registros.</td></tr>';
-
+  $("recordsBody").innerHTML='<tr><td colspan="6">No fue posible cargar los registros.</td></tr>';
  }finally{
   $("refreshBtn").disabled=false;
  }
@@ -946,28 +815,18 @@ async function cargarRegistros(){
 
 /* PERSONAL AUTORIZADO */
 async function cargarPersonalAutorizado(){
-
  const body=$("authorizedBody");
  const button=$("refreshAuthorizedBtn");
 
- body.innerHTML=
-  '<tr><td colspan="4">Cargando personal autorizado...</td></tr>';
-
+ body.innerHTML='<tr><td colspan="4">Cargando personal autorizado...</td></tr>';
  button.disabled=true;
 
  try{
-
-  const {data,error}=await sb.rpc(
-   "zapia_listar_personal_autorizado"
-  );
-
+  const {data,error}=await sb.rpc("zapia_listar_personal_autorizado");
   if(error)throw error;
 
   if(!data||data.length===0){
-
-   body.innerHTML=
-    '<tr><td colspan="4">No hay trabajadores autorizados activos.</td></tr>';
-
+   body.innerHTML='<tr><td colspan="4">No hay trabajadores autorizados activos.</td></tr>';
    paginasCargadas.personal=true;
    $("authorizedMsg").classList.add("hidden");
    return;
@@ -986,26 +845,118 @@ async function cargarPersonalAutorizado(){
   $("authorizedMsg").classList.add("hidden");
 
  }catch(error){
-
   paginasCargadas.personal=false;
-
-  body.innerHTML=
-   '<tr><td colspan="4">No fue posible cargar el personal autorizado.</td></tr>';
-
-  msg(
-   "authorizedMsg",
-   error.message||"Error al consultar el personal autorizado.",
-   "error"
-  );
-
+  body.innerHTML='<tr><td colspan="4">No fue posible cargar el personal autorizado.</td></tr>';
+  msg("authorizedMsg",error.message||"Error al consultar el personal autorizado.","error");
  }finally{
   button.disabled=false;
  }
 }
 
+/* CONFIGURACIÓN DE ZAPIA */
+function aplicarConfiguracion(config){
+ if(!config)throw new Error("Supabase no devolvió una configuración.");
+
+ $("menu1Text").value=(config.menu_1||[]).join("\n");
+ $("menuCompletoText").value=(config.menu_completo||[]).join("\n");
+
+ $("horarioSemana").value=config.horarios_humanos?.lunes_viernes||"10:00 a. m. a 6:00 p. m.";
+ $("horarioFinSemana").value=config.horarios_humanos?.sabados_domingo||"10:00 a. m. a 2:00 p. m.";
+
+ $("horarioZapia").value=config.horario_zapia||"24 horas al día, los 7 días de la semana";
+ $("mensajeFueraHorario").value=config.mensaje_fuera_horario||"";
+
+ mostrarPreview("menu1Text","menu1Preview");
+ mostrarPreview("menuCompletoText","menuCompletoPreview");
+}
+
+async function cargarConfiguracionZapia(){
+ const b=$("reloadConfigBtn");
+ b.disabled=true;
+
+ try{
+  const {data,error}=await sb.rpc("zapia_obtener_configuracion_menu");
+  if(error)throw error;
+
+  aplicarConfiguracion(data);
+  paginasCargadas.consultas=true;
+  $("configMsg").classList.add("hidden");
+
+ }catch(error){
+  paginasCargadas.consultas=false;
+  msg("configMsg",error.message||"No fue posible cargar la configuración. Verifica que tu cuenta tenga autorización.","error");
+ }finally{
+  b.disabled=false;
+ }
+}
+
+$("menu1Text").addEventListener("input",()=>{
+ mostrarPreview("menu1Text","menu1Preview");
+});
+
+$("menuCompletoText").addEventListener("input",()=>{
+ mostrarPreview("menuCompletoText","menuCompletoPreview");
+});
+
+$("configForm").onsubmit=async e=>{
+ e.preventDefault();
+
+ const b=$("saveConfigBtn");
+ b.disabled=true;
+ b.textContent="Guardando...";
+
+ try{
+  const menu1=lineas($("menu1Text").value);
+  const menuCompleto=lineas($("menuCompletoText").value);
+
+  if(menu1.length===0)throw new Error("Debes configurar al menos una opción del Menú 1.");
+  if(menuCompleto.length===0)throw new Error("Debes configurar al menos una opción del menú completo.");
+
+  const config={
+   menu_1:menu1,
+   menu_completo:menuCompleto,
+   horarios_humanos:{
+    lunes_viernes:$("horarioSemana").value.trim(),
+    sabados_domingo:$("horarioFinSemana").value.trim()
+   },
+   horario_zapia:"24 horas al día, los 7 días de la semana",
+   mensaje_fuera_horario:$("mensajeFueraHorario").value.trim()
+  };
+
+  if(!config.horarios_humanos.lunes_viernes||!config.horarios_humanos.sabados_domingo){
+   throw new Error("Completa los dos horarios de atención humana.");
+  }
+
+  if(!config.mensaje_fuera_horario){
+   throw new Error("Escribe el mensaje para solicitudes fuera de horario.");
+  }
+
+  const {data,error}=await sb.rpc("zapia_guardar_configuracion_menu",{
+   p_config:config
+  });
+
+  if(error)throw error;
+
+  aplicarConfiguracion(data);
+  paginasCargadas.consultas=true;
+
+  msg("configMsg","La configuración de Zapia se guardó correctamente en Supabase.","success");
+
+ }catch(error){
+  msg("configMsg",error.message||"No fue posible guardar la configuración.","error");
+ }finally{
+  b.disabled=false;
+  b.textContent="Guardar configuración de Zapia";
+ }
+};
+
+$("reloadConfigBtn").onclick=()=>{
+ paginasCargadas.consultas=false;
+ cargarConfiguracionZapia();
+};
+
 /* REGISTRAR SOLICITUD */
 $("requestForm").onsubmit=async e=>{
-
  e.preventDefault();
 
  const b=$("saveBtn");
@@ -1013,7 +964,6 @@ $("requestForm").onsubmit=async e=>{
  b.textContent="Registrando...";
 
  try{
-
   const {data:{user},error:userError}=await sb.auth.getUser();
 
   if(userError||!user){
@@ -1027,28 +977,16 @@ $("requestForm").onsubmit=async e=>{
    estado:"pendiente"
   };
 
-  const {error}=await sb
-   .from("zapia_atencion_clientes")
-   .insert(payload);
-
+  const {error}=await sb.from("zapia_atencion_clientes").insert(payload);
   if(error)throw error;
 
   $("requestForm").reset();
-
-  msg(
-   "formMsg",
-   "Solicitud registrada correctamente.",
-   "success"
-  );
-
+  msg("formMsg","Solicitud registrada correctamente.","success");
   paginasCargadas.registros=false;
 
  }catch(error){
-
   msg("formMsg",error.message,"error");
-
  }finally{
-
   b.disabled=false;
   b.textContent="Registrar solicitud";
  }
@@ -1060,12 +998,12 @@ $("refreshAuthorizedBtn").onclick=cargarPersonalAutorizado;
 
 /* CERRAR SESIÓN */
 $("logoutBtn").onclick=async()=>{
-
  await sb.auth.signOut();
 
  trabajadorActual=null;
  paginasCargadas.registros=false;
  paginasCargadas.personal=false;
+ paginasCargadas.consultas=false;
 
  cerrarMenu();
 
@@ -1080,13 +1018,10 @@ $("logoutBtn").onclick=async()=>{
 
 /* RESTAURAR SESIÓN */
 (async()=>{
-
  const {data:{session}}=await sb.auth.getSession();
-
  if(!session)return;
 
  try{
-
   await cargarPerfil();
 
   $("loginSection").classList.add("hidden");
@@ -1096,7 +1031,6 @@ $("logoutBtn").onclick=async()=>{
   await mostrarPagina("inicio");
 
  }catch(error){
-
   console.error("Error al restaurar sesión:",error);
   await sb.auth.signOut();
 
@@ -1104,7 +1038,6 @@ $("logoutBtn").onclick=async()=>{
   $("app").classList.add("hidden");
   $("mainHeader").classList.add("hidden");
  }
-
 })();
 </script>
 
