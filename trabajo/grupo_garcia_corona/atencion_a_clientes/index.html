@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>Portal de Atención a Clientes | Grupo García Corona</title>
+<link rel="icon" href="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --navy:#102b46;
+  --blue:#175b88;
+  --gold:#c99a32;
+  --bg:#f3f6fa;
+  --border:#dce4ec;
+  --green:#16834a;
+  --red:#bd3434;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#243447}
+header{background:var(--navy);color:white;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:52px;height:52px;object-fit:contain;background:white;border-radius:8px;padding:4px}
+.brand h1{font-size:18px;margin:0}
+.brand p{font-size:12px;margin:5px 0 0;color:#d8e4ef}
+main{max-width:1300px;margin:25px auto;padding:0 16px}
+.card{background:white;border:1px solid var(--border);border-radius:13px;padding:22px;margin-bottom:18px;box-shadow:0 4px 15px rgba(16,43,70,.05)}
+.login-card{max-width:470px;margin:45px auto}
+h2,h3{color:var(--navy);margin-top:0}
+.field{margin:17px 0}
+label{display:block;font-weight:bold;font-size:13px;margin-bottom:7px}
+input{width:100%;padding:13px;border:1px solid var(--border);border-radius:8px;font-size:15px}
+input:focus{outline:2px solid #b5d5ed}
+button{border:0;border-radius:8px;padding:11px 14px;cursor:pointer;font-weight:bold;background:var(--blue);color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
+.btn-green{background:var(--green)}
+.btn-gold{background:var(--gold);color:#172b3d}
+.btn-red{background:var(--red)}
+.btn-gray{background:#64748b}
+.message{font-size:13px;margin-top:12px;white-space:pre-wrap}
+.error{color:var(--red)}
+.success{color:var(--green)}
+.small{font-size:12px;color:#68798b}
+.hidden{display:none!important}
+.topbar,.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tab{background:#e6edf4;color:var(--navy)}
+.tab.active{background:var(--navy);color:white}
+.table-wrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:950px}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle}
+th{background:#f0f4f8;color:var(--navy)}
+.status{display:inline-block;padding:6px 9px;border-radius:20px;font-size:11px;font-weight:bold;white-space:nowrap}
+.pending{background:#fff1ce;color:#805600}
+.online{background:#dceeff;color:#15517e}
+.attended{background:#dff5e8;color:#17653a}
+.empty{text-align:center;color:#68798b;padding:25px}
+.action-button{min-width:190px}
+footer{text-align:center;color:#68798b;font-size:12px;padding:24px}
+@media(max-width:600px){
+ header{padding:13px}
+ .brand h1{font-size:15px}
+ .brand img{width:44px;height:44px}
+ main{padding:0 9px;margin:14px auto}
+ .card{padding:16px}
+ .login-card{margin:25px auto}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="brand">
+    <img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Grupo García Corona">
+    <div>
+      <h1>Grupo García Corona, S.A.S.</h1>
+      <p>Portal de Atención a Clientes</p>
+    </div>
+  </div>
+  <button id="btnLogout" class="btn-gray hidden">Cerrar sesión</button>
+</header>
+
+<main>
+  <section id="loginSection" class="card login-card">
+    <h2>Acceso de trabajadores</h2>
+    <p class="small">Ingresa con tu correo corporativo o número de trabajador y tu contraseña.</p>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="email">Correo o número de trabajador</label>
+        <input type="text" id="email" placeholder="Correo o número de trabajador" autocomplete="username" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" placeholder="Contraseña" autocomplete="current-password" required>
+      </div>
+
+      <button type="submit" id="btnLogin">Iniciar sesión</button>
+      <p id="loginMessage" class="message"></p>
+    </form>
+  </section>
+
+  <section id="portalSection" class="hidden">
+    <div class="card">
+      <div class="topbar">
+        <div>
+          <h2 id="welcome">Bienvenido</h2>
+          <div class="small" id="workerInfo"></div>
+        </div>
+        <button class="btn-gold" id="btnRefresh">Actualizar registros</button>
+      </div>
+      <p class="small">Administración de solicitudes de Atención a Clientes.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="espera">En espera / En línea</button>
+      <button class="tab" data-tab="atendidos">Atendidos</button>
+      <button class="tab" data-tab="todos">Todos los registros</button>
+    </div>
+
+    <section id="tab-espera" class="card">
+      <div class="section-title">
+        <h3>Solicitudes pendientes y en línea</h3>
+        <span class="small" id="countOpen">0 solicitudes</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Correo</th>
+              <th>Folio</th>
+              <th>Fecha de registro</th>
+              <th>Estado</th>
+              <th>Responsable</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="openRows">
+            <tr><td colspan="7" class="empty">Cargando...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-atendidos" class="card hidden">
+      <div class="section-title">
+        <h3>Solicitudes atendidas</h3>
+        <span class="small" id="countAttended">0 solicitudes</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Correo</th>
+              <th>Folio</th>
+              <th>Fecha de registro</th>
+              <th>Estado</th>
+              <th>Atendido por</th>
+              <th>Fecha de atención</th>
+            </tr>
+          </thead>
+          <tbody id="attendedRows">
+            <tr><td colspan="7" class="empty">Cargando...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-todos" class="card hidden">
+      <div class="section-title">
+        <h3>Todos los registros</h3>
+        <span class="small" id="countAll">0 registros</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Correo</th>
+              <th>Folio</th>
+              <th>Fecha de registro</th>
+              <th>Estado</th>
+              <th>Responsable</th>
+            </tr>
+          </thead>
+          <tbody id="allRows">
+            <tr><td colspan="6" class="empty">Cargando...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <p id="portalMessage" class="message"></p>
+  </section>
+</main>
+
+<footer>Grupo García Corona, S.A.S. | Atención a Clientes</footer>
+
+<script>
+"use strict";
+
+/* CONFIGURACIÓN */
+const SUPABASE_URL = "https://ivzvtquprndajglezrgf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_YAsSsAsQvoirMY_TqVi65w_V8SJ3gyt";
+const WHATSAPP_NUMBER = "525537186669";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentUser = null;
+let worker = null;
+let refreshInterval = null;
+const busyRequests = new Set();
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[c]);
+}
+
+function dateText(value) {
+  if (!value) return "—";
+  const d = new Date(value);
+  return isNaN(d.getTime()) ? "—" : d.toLocaleString("es-MX");
+}
+
+function showMessage(id, text, type = "") {
+  $(id).textContent = text;
+  $(id).className = "message " + type;
+}
+
+function statusHTML(status) {
+  if (status === "pendiente") return '<span class="status pending">EN ESPERA</span>';
+  if (status === "en_linea") return '<span class="status online">EN LÍNEA</span>';
+  if (status === "atendido") return '<span class="status attended">ATENDIDO</span>';
+  return escapeHTML(status || "—");
+}
+
+/* ABRIR WHATSAPP */
+function openWhatsApp(message, popup) {
+  const url = "https://wa.me/" + WHATSAPP_NUMBER +
+    "?text=" + encodeURIComponent(message);
+
+  if (popup && !popup.closed) {
+    popup.location.href = url;
+  } else {
+    window.open(url, "_blank");
+  }
+}
+
+/* LOGIN CON CORREO O NÚMERO */
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const identifier = $("email").value.trim();
+  const password = $("password").value;
+
+  $("btnLogin").disabled = true;
+  showMessage("loginMessage", "Verificando acceso...");
+
+  try {
+    let loginEmail = identifier;
+
+    if (!identifier.includes("@")) {
+      const { data, error } = await db.rpc(
+        "zapia_obtener_correo_trabajador",
+        { p_numero_trabajador: identifier }
+      );
+
+      if (error) throw error;
+
+      loginEmail = typeof data === "string"
+        ? data
+        : data?.correo_corporativo;
+
+      if (!loginEmail) throw new Error("No se encontró el número de trabajador.");
+    }
+
+    const { data, error } = await db.auth.signInWithPassword({
+      email: loginEmail,
+      password
+    });
+
+    if (error) throw error;
+
+    currentUser = data.user;
+    await verifyAuthorization();
+
+  } catch (error) {
+    await db.auth.signOut();
+    currentUser = null;
+    showMessage("loginMessage", error.message || "No fue posible iniciar sesión.", "error");
+  } finally {
+    $("btnLogin").disabled = false;
+  }
+});
+
+/* AUTORIZACIÓN */
+async function verifyAuthorization() {
+  if (!currentUser) throw new Error("No existe una sesión activa.");
+
+  const { data: authorization, error: authError } = await db
+    .from("personal_autorizado_atencion_clientes")
+    .select("uuid_trabajador,activo")
+    .eq("uuid_trabajador", currentUser.id)
+    .eq("activo", true)
+    .maybeSingle();
+
+  if (authError) throw authError;
+  if (!authorization) throw new Error("Tu UUID no está autorizado para este portal.");
+
+  const { data: workerData, error: workerError } = await db
+    .from("trabajadores")
+    .select("id,nombre_completo,numero_trabajador,correo_corporativo")
+    .eq("id", currentUser.id)
+    .maybeSingle();
+
+  if (workerError) throw workerError;
+  if (!workerData) throw new Error("No se encontró tu información de trabajador.");
+
+  worker = workerData;
+
+  $("loginSection").classList.add("hidden");
+  $("portalSection").classList.remove("hidden");
+  $("btnLogout").classList.remove("hidden");
+
+  $("welcome").textContent = "Bienvenido, " + worker.nombre_completo;
+  $("workerInfo").textContent =
+    "Número de trabajador: " + (worker.numero_trabajador || "No disponible") +
+    " | " + (worker.correo_corporativo || currentUser.email);
+
+  await loadRequests();
+
+  if (refreshInterval) clearInterval(refreshInterval);
+  refreshInterval = setInterval(loadRequests, 10000);
+}
+
+/* CARGAR SOLICITUDES */
+async function loadRequests() {
+  if (!currentUser || !worker) return;
+
+  $("btnRefresh").disabled = true;
+
+  try {
+    const { data, error } = await db
+      .from("zapia_atencion_clientes")
+      .select("*")
+      .order("fecha_registro", { ascending: false });
+
+    if (error) throw error;
+
+    const records = data || [];
+    const openRecords = records.filter(r =>
+      r.estado === "pendiente" || r.estado === "en_linea"
+    );
+    const attendedRecords = records.filter(r => r.estado === "atendido");
+
+    renderOpen(openRecords);
+    renderAttended(attendedRecords);
+    renderAll(records);
+
+    $("countOpen").textContent = openRecords.length + " solicitudes";
+    $("countAttended").textContent = attendedRecords.length + " solicitudes";
+    $("countAll").textContent = records.length + " registros";
+
+    showMessage("portalMessage", "");
+
+  } catch (error) {
+    showMessage("portalMessage", "Error al consultar solicitudes: " + error.message, "error");
+  } finally {
+    $("btnRefresh").disabled = false;
+  }
+}
+
+/* TABLA PENDIENTES Y EN LÍNEA */
+function renderOpen(records) {
+  const tbody = $("openRows");
+
+  if (!records.length) {
+    tbody.innerHTML = '<tr><td colspan="7" class="empty">No hay solicitudes pendientes o en línea.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = records.map(record => {
+    let responsible = "Sin asignar";
+    let actions = "";
+
+    if (record.estado === "pendiente") {
+      actions = `
+        <button class="btn-green action-button"
+          ${busyRequests.has(record.id) ? "disabled" : ""}
+          onclick="takeConversation('${escapeHTML(record.id)}')">
+          ${busyRequests.has(record.id) ? "Tomando..." : "Tomar conversación"}
+        </button>`;
+    }
+
+    if (record.estado === "en_linea") {
+      responsible = "En línea con " + (record.tomado_por_nombre || "Trabajador");
+
+      if (record.tomado_por_uuid === currentUser.id) {
+        actions = `
+          <button class="btn-red action-button"
+            ${busyRequests.has(record.id) ? "disabled" : ""}
+            onclick="finishConversation('${escapeHTML(record.id)}')">
+            FINALIZAR CHAT + ${escapeHTML(record.folio_solicitud)}
+          </button>`;
+      } else {
+        actions = '<span class="small">Conversación en atención</span>';
+      }
+    }
+
+    return `<tr>
+      <td>${escapeHTML(record.nombre)}</td>
+      <td>${escapeHTML(record.correo_cliente)}</td>
+      <td>${escapeHTML(record.folio_solicitud)}</td>
+      <td>${dateText(record.fecha_registro)}</td>
+      <td>${statusHTML(record.estado)}</td>
+      <td>${escapeHTML(responsible)}</td>
+      <td>${actions}</td>
+    </tr>`;
+  }).join("");
+}
+
+/* TABLA ATENDIDOS */
+function renderAttended(records) {
+  const tbody = $("attendedRows");
+
+  if (!records.length) {
+    tbody.innerHTML = '<tr><td colspan="7" class="empty">Todavía no hay solicitudes atendidas.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = records.map(record => `<tr>
+    <td>${escapeHTML(record.nombre)}</td>
+    <td>${escapeHTML(record.correo_cliente)}</td>
+    <td>${escapeHTML(record.folio_solicitud)}</td>
+    <td>${dateText(record.fecha_registro)}</td>
+    <td>${statusHTML(record.estado)}</td>
+    <td>${escapeHTML(record.atendido_por_nombre || "—")}</td>
+    <td>${dateText(record.atendido_at)}</td>
+  </tr>`).join("");
+}
+
+/* TABLA TODOS */
+function renderAll(records) {
+  const tbody = $("allRows");
+
+  if (!records.length) {
+    tbody.innerHTML = '<tr><td colspan="6" class="empty">No hay registros.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = records.map(record => {
+    let responsible = "Sin asignar";
+
+    if (record.estado === "en_linea") {
+      responsible = "En línea con " + (record.tomado_por_nombre || "Trabajador");
+    } else if (record.estado === "atendido") {
+      responsible = record.atendido_por_nombre || "Atendido";
+    }
+
+    return `<tr>
+      <td>${escapeHTML(record.nombre)}</td>
+      <td>${escapeHTML(record.correo_cliente)}</td>
+      <td>${escapeHTML(record.folio_solicitud)}</td>
+      <td>${dateText(record.fecha_registro)}</td>
+      <td>${statusHTML(record.estado)}</td>
+      <td>${escapeHTML(responsible)}</td>
+    </tr>`;
+  }).join("");
+}
+
+/* TOMAR CONVERSACIÓN */
+async function takeConversation(id) {
+  if (busyRequests.has(id)) return;
+
+  // Abrir ventana inmediatamente para evitar bloqueo de ventanas emergentes.
+  const whatsappWindow = window.open("about:blank", "_blank");
+
+  busyRequests.add(id);
+  await loadRequests();
+
+  try {
+    const { data, error } = await db.rpc(
+      "zapia_tomar_conversacion",
+      { p_solicitud_id: id }
+    );
+
+    if (error) throw error;
+    if (data?.success === false) {
+      throw new Error(data.message || "No fue posible tomar la solicitud.");
+    }
+
+    const { data: record, error: readError } = await db
+      .from("zapia_atencion_clientes")
+      .select("id,folio_solicitud,estado,tomado_por_uuid,tomado_por_nombre")
+      .eq("id", id)
+      .single();
+
+    if (readError) throw readError;
+
+    if (record.estado !== "en_linea" || record.tomado_por_uuid !== currentUser.id) {
+      throw new Error("Supabase no confirmó que la conversación esté asignada a tu usuario.");
+    }
+
+    // Aquí se actualiza el botón a FINALIZAR CHAT.
+    await loadRequests();
+
+    openWhatsApp(
+      "¡Hola! Mi número de trabajador es " +
+      worker.numero_trabajador +
+      ". Conéctame a la conversación con folio " +
+      record.folio_solicitud,
+      whatsappWindow
+    );
+
+  } catch (error) {
+    if (whatsappWindow && !whatsappWindow.closed) whatsappWindow.close();
+    alert(error.message || "No fue posible tomar la conversación.");
+    await loadRequests();
+  } finally {
+    busyRequests.delete(id);
+    await loadRequests();
+  }
+}
+
+/* FINALIZAR CHAT */
+async function finishConversation(id) {
+  if (busyRequests.has(id)) return;
+  if (!confirm("¿Deseas finalizar esta conversación?")) return;
+
+  const whatsappWindow = window.open("about:blank", "_blank");
+  busyRequests.add(id);
+
+  try {
+    const { data: record, error: readError } = await db
+      .from("zapia_atencion_clientes")
+      .select("id,folio_solicitud,estado,tomado_por_uuid")
+      .eq("id", id)
+      .single();
+
+    if (readError) throw readError;
+
+    if (record.estado !== "en_linea") {
+      throw new Error("Esta conversación ya no está en línea.");
+    }
+
+    if (record.tomado_por_uuid !== currentUser.id) {
+      throw new Error("Solamente el trabajador que tomó el chat puede finalizarlo.");
+    }
+
+    const { data, error } = await db.rpc(
+      "zapia_finalizar_conversacion",
+      { p_solicitud_id: id }
+    );
+
+    if (error) throw error;
+    if (data?.success === false) {
+      throw new Error(data.message || "No fue posible finalizar el chat.");
+    }
+
+    openWhatsApp(
+      "FINALIZAR CONVERSACIÓN " + record.folio_solicitud,
+      whatsappWindow
+    );
+
+    await loadRequests();
+
+  } catch (error) {
+    if (whatsappWindow && !whatsappWindow.closed) whatsappWindow.close();
+    alert(error.message || "Error al finalizar la conversación.");
+  } finally {
+    busyRequests.delete(id);
+    await loadRequests();
+  }
+}
+
+/* CAMBIAR PESTAÑAS */
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(tab => tab.classList.remove("active"));
+    button.classList.add("active");
+
+    ["espera","atendidos","todos"].forEach(name => {
+      $("tab-" + name).classList.toggle("hidden", name !== button.dataset.tab);
+    });
+  });
+});
+
+/* ACTUALIZAR */
+$("btnRefresh").addEventListener("click", loadRequests);
+
+/* CERRAR SESIÓN */
+$("btnLogout").addEventListener("click", async () => {
+  if (!confirm("¿Deseas cerrar sesión?")) return;
+
+  if (refreshInterval) clearInterval(refreshInterval);
+
+  await db.auth.signOut();
+  currentUser = null;
+  worker = null;
+
+  $("portalSection").classList.add("hidden");
+  $("loginSection").classList.remove("hidden");
+  $("btnLogout").classList.add("hidden");
+  $("loginForm").reset();
+});
+
+/* RECUPERAR SESIÓN */
+(async function init() {
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    showMessage("loginMessage", error.message, "error");
+    return;
+  }
+
+  if (data.session) {
+    currentUser = data.session.user;
+
+    try {
+      await verifyAuthorization();
+    } catch (error) {
+      await db.auth.signOut();
+      currentUser = null;
+      $("loginSection").classList.remove("hidden");
+      $("portalSection").classList.add("hidden");
+      $("btnLogout").classList.add("hidden");
+      showMessage("loginMessage", error.message, "error");
+    }
+  }
+})();
+</script>
+</body>
+</html>
