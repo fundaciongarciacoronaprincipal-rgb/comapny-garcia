@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>Administración General | Grupo García Corona</title>
+<link rel="icon" href="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#102b46;--blue:#175b88;--gold:#c99a32;--bg:#f2f5f8;--white:#fff;--text:#243447;--muted:#718096;--border:#dce3ea;--red:#b83232;--green:#16804a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
+header{background:var(--navy);color:white;padding:18px 25px;display:flex;align-items:center;gap:15px;box-shadow:0 3px 12px #0002}
+header img{width:58px;height:58px;object-fit:contain;background:white;border-radius:12px;padding:5px}
+header h1{font-size:19px;margin:0}header small{color:#d5e2ee}
+.container{max-width:1450px;margin:auto;padding:22px}
+.login{max-width:430px;margin:65px auto;background:white;padding:30px;border-radius:16px;box-shadow:0 8px 35px #102b4618}
+.login img{width:100px;display:block;margin:0 auto 15px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;margin:6px 0 13px;font-size:14px;background:white}
+label{font-size:13px;font-weight:bold;color:#425466}
+button{border:0;border-radius:8px;padding:11px 16px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}
+button:hover{filter:brightness(1.08)}button.gold{background:var(--gold);color:#182c40}button.red{background:var(--red)}button.green{background:var(--green)}button.gray{background:#64748b}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}
+.layout{display:grid;grid-template-columns:235px 1fr;gap:20px}
+nav{background:var(--navy);padding:15px;border-radius:13px;height:max-content;position:sticky;top:15px}
+nav button{display:block;width:100%;text-align:left;margin:5px 0;background:transparent;color:#e5edf5}
+nav button.active,nav button:hover{background:#ffffff20;color:white}
+.panel{background:white;border:1px solid var(--border);border-radius:13px;padding:20px;margin-bottom:18px}
+.panel h2{margin-top:0;color:var(--navy);font-size:19px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:13px;margin-bottom:18px}
+.stat{background:white;border:1px solid var(--border);padding:18px;border-radius:12px}
+.stat strong{font-size:27px;color:var(--blue);display:block;margin-top:7px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:11px;border-bottom:1px solid var(--border);text-align:left;font-size:13px}
+th{background:#edf3f8;color:var(--navy)}.tablewrap{overflow:auto}
+.tag{padding:4px 8px;border-radius:20px;background:#e7f4ec;color:var(--green);font-size:11px}
+.tag.off{background:#fae8e8;color:var(--red)}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.notice{padding:12px;border-radius:8px;background:#fff7e5;color:#765315;font-size:13px;margin:12px 0}
+#message{padding:12px;margin-bottom:15px;border-radius:8px;display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:static;display:grid;grid-template-columns:repeat(2,1fr)}nav button{font-size:12px}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png">
+<div><h1>Administración General Corporativa</h1><small>Grupo García Corona, S.A.S.</small></div>
+</header>
+
+<section id="loginView" class="login">
+<img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png">
+<h2 style="text-align:center;color:#102b46">Acceso administrativo</h2>
+<p class="muted" style="text-align:center">Ingresa con tu cuenta autorizada</p>
+<label>Correo electrónico</label><input id="loginEmail" type="email" autocomplete="username">
+<label>Contraseña</label><input id="loginPassword" type="password" autocomplete="current-password">
+<button style="width:100%" onclick="login()">Ingresar</button>
+<p id="loginError" style="color:#b83232;font-size:13px"></p>
+</section>
+
+<main id="app" class="container hidden">
+<div id="message"></div>
+<div class="layout">
+<nav>
+<button class="active" data-page="inicio" onclick="page('inicio',this)">▦ Resumen general</button>
+<button data-page="empresas" onclick="page('empresas',this)">▣ Empresas</button>
+<button data-page="areas" onclick="page('areas',this)">▤ Áreas</button>
+<button data-page="trabajadores" onclick="page('trabajadores',this)">♙ Trabajadores</button>
+<button data-page="registro" onclick="page('registro',this)">＋ Registrar trabajador</button>
+<button data-page="directores" onclick="page('directores',this)">♛ Directores generales</button>
+<button onclick="logout()">↪ Cerrar sesión</button>
+</nav>
+
+<div>
+<section id="inicio" class="view">
+<div class="panel"><h2>Centro de administración</h2><p class="muted">Control corporativo de empresas, áreas y personal de Grupo García Corona.</p></div>
+<div class="cards">
+<div class="stat">Trabajadores<strong id="statWorkers">—</strong></div>
+<div class="stat">Empresas<strong id="statCompanies">—</strong></div>
+<div class="stat">Áreas<strong id="statAreas">—</strong></div>
+<div class="stat">Directores autorizados<strong id="statDirectors">—</strong></div>
+</div>
+<div class="panel"><h2>Información del sistema</h2><p class="muted">Los datos se consultan desde Supabase. Las autorizaciones se validan en el servidor.</p></div>
+</section>
+
+<section id="empresas" class="view hidden">
+<div class="panel"><h2>Registrar empresa o subempresa</h2>
+<div class="grid2"><div><label>Nombre de la empresa</label><input id="companyName" placeholder="Nombre corporativo"></div><div style="display:flex;align-items:end"><button onclick="createCompany()">Registrar empresa</button></div></div>
+</div>
+<div class="panel"><h2>Empresas registradas</h2><div class="tablewrap"><table><thead><tr><th>Empresa</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="companiesBody"></tbody></table></div></div>
+</section>
+
+<section id="areas" class="view hidden">
+<div class="panel"><h2>Registrar área</h2>
+<label>Empresa</label><select id="areaCompany"></select>
+<label>Nombre del área</label><input id="areaName" placeholder="Ej. Finanzas">
+<button onclick="createArea()">Registrar área</button>
+</div>
+<div class="panel"><h2>Áreas registradas</h2><div class="tablewrap"><table><thead><tr><th>Área</th><th>Empresa</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="areasBody"></tbody></table></div></div>
+</section>
+
+<section id="trabajadores" class="view hidden">
+<div class="panel"><h2>Directorio de trabajadores</h2>
+<input id="workerSearch" placeholder="Buscar por nombre, número o correo..." oninput="renderWorkers()">
+<div class="grid2"><select id="workerCompanyFilter" onchange="renderWorkers()"><option value="">Todas las empresas</option></select>
+<select id="workerStateFilter" onchange="renderWorkers()"><option value="">Todos los estados</option><option value="activo">Activos</option><option value="bloqueado">Bloqueados</option></select></div>
+<div class="tablewrap"><table><thead><tr><th>Nombre</th><th>Número</th><th>Correo corporativo</th><th>Empresa</th><th>Área</th><th>Acciones</th></tr></thead><tbody id="workersBody"></tbody></table></div>
+</div>
+</section>
+
+<section id="registro" class="view hidden">
+<div class="panel"><h2>Registro de trabajador</h2>
+<div class="notice">El servidor generará el número de trabajador, correo corporativo y folio de seguimiento. Solo se permiten empresas y áreas activas.</div>
+<div class="grid2">
+<div><label>Nombre completo</label><input id="wName"></div>
+<div><label>Correo personal</label><input id="wEmail" type="email"></div>
+<div><label>Teléfono personal</label><input id="wPhone"></div>
+<div><label>Empresa</label><select id="wCompany" onchange="loadAreasForWorker()"></select></div>
+<div><label>Área</label><select id="wArea"></select></div>
+<div><label>Puesto</label><input id="wPosition"></div>
+<div><label>Folio de expediente</label><input id="wFolio"></div>
+</div>
+<button class="gold" onclick="registerWorker()">Registrar trabajador</button>
+<div id="registerResult" class="notice hidden"></div>
+</div>
+</section>
+
+<section id="directores" class="view hidden">
+<div class="panel"><h2>Autorizar director general</h2>
+<p class="muted">Escribe el UUID de un usuario existente en Supabase Auth. El servidor verificará su identidad antes de autorizarlo.</p>
+<label>UUID del usuario</label><input id="directorUUID" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+<button class="gold" onclick="authorizeDirector()">Verificar y autorizar</button>
+</div>
+<div class="panel"><h2>Directores autorizados</h2><div class="tablewrap"><table><thead><tr><th>Nombre</th><th>Correo</th><th>UUID</th><th>Acción</th></tr></thead><tbody id="directorsBody"></tbody></table></div></div>
+</section>
+</div>
+</div>
+</main>
+
+<script>
+const SUPABASE_URL="https://ivzvtquprndajglezrgf.supabase.co";
+const SUPABASE_KEY="sb_publishable_YAsSsAsQvoirMY_TqVi65w_V8SJ3gyt";
+const API=SUPABASE_URL+"/functions/v1/ggc-api";
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null,workers=[],companies=[],areas=[],directors=[];
+
+function msg(text,error=false){
+ const el=document.getElementById("message");el.textContent=text;
+ el.style.display="block";el.style.background=error?"#fae8e8":"#e7f4ec";
+ el.style.color=error?"#9b2525":"#17643b";
+}
+async function api(action,data={},privateCall=true){
+ const session=(await sb.auth.getSession()).data.session;
+ const headers={"Content-Type":"application/json","apikey":SUPABASE_KEY};
+ if(privateCall){if(!session)throw Error("Sesión no válida");headers.Authorization="Bearer "+session.access_token;}
+ const r=await fetch(API,{method:"POST",headers,body:JSON.stringify({action,...data})});
+ const result=await r.json().catch(()=>({}));
+ if(!r.ok||result.error)throw Error(result.error||result.message||"Error del servidor");
+ return result;
+}
+async function login(){
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+ const out=document.getElementById("loginError");out.textContent="";
+ const {data,error}=await sb.auth.signInWithPassword({email,password});
+ if(error){out.textContent=error.message;return;}
+ try{
+   // La acción requireAdmin del servidor confirma el acceso por acceso_principal.uuid.
+   await api("list_workers");
+   currentUser=data.user;showApp();
+ }catch(e){await sb.auth.signOut();out.textContent=e.message;}
+}
+async function logout(){await sb.auth.signOut();location.reload();}
+function showApp(){
+ document.getElementById("loginView").classList.add("hidden");
+ document.getElementById("app").classList.remove("hidden");
+ refreshAll();
+}
+function page(id,btn){
+ document.querySelectorAll(".view").forEach(x=>x.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.querySelectorAll("nav button[data-page]").forEach(x=>x.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+}
+async function refreshAll(){
+ try{
+  const [w,c,a,d]=await Promise.all([
+   api("list_workers"),api("list_companies"),api("list_areas"),api("list_directors")
+  ]);
+  workers=w.workers||[];companies=c.companies||[];areas=a.areas||[];directors=d.directors||[];
+  renderAll();
+ }catch(e){msg("No se pudieron cargar todos los módulos: "+e.message,true);}
+}
+function renderAll(){
+ document.getElementById("statWorkers").textContent=workers.length;
+ document.getElementById("statCompanies").textContent=companies.length;
+ document.getElementById("statAreas").textContent=areas.length;
+ document.getElementById("statDirectors").textContent=directors.length;
+ const opts=companies.map(x=>`<option value="${x.id}">${esc(x.nombre)}</option>`).join("");
+ ["areaCompany","wCompany"].forEach(id=>document.getElementById(id).innerHTML=opts);
+ document.getElementById("workerCompanyFilter").innerHTML='<option value="">Todas las empresas</option>'+opts;
+ document.getElementById("companiesBody").innerHTML=companies.map(c=>`<tr><td>${esc(c.nombre)}</td><td>${status(c.activa)}</td><td><div class="actions"><button class="${c.activa?'red':'green'}" onclick="toggleCompany('${c.id}',${!c.activa})">${c.activa?'Desactivar':'Activar'}</button></div></td></tr>`).join("");
+ document.getElementById("areasBody").innerHTML=areas.map(a=>`<tr><td>${esc(a.nombre)}</td><td>${esc(a.empresa_nombre||"")}</td><td>${status(a.activa)}</td><td><button class="${a.activa?'red':'green'}" onclick="toggleArea('${a.id}',${!a.activa})">${a.activa?'Desactivar':'Activar'}</button></td></tr>`).join("");
+ document.getElementById("directorsBody").innerHTML=directors.map(d=>`<tr><td>${esc(d.nombre||"—")}</td><td>${esc(d.email||"—")}</td><td>${esc(d.uuid)}</td><td><button class="red" onclick="revokeDirector('${d.uuid}')">Revocar</button></td></tr>`).join("");
+ renderWorkers();loadAreasForWorker();
+}
+function status(v){return `<span class="tag ${v?'':'off'}">${v?'Activa':'Inactiva'}</span>`}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderWorkers(){
+ const q=(document.getElementById("workerSearch")?.value||"").toLowerCase();
+ const company=document.getElementById("workerCompanyFilter")?.value||"";
+ const state=document.getElementById("workerStateFilter")?.value||"";
+ const list=workers.filter(w=>(!company||w.empresa_id===company)&&
+ (!q||[w.nombre_completo,w.numero_trabajador,w.correo_corporativo].some(x=>String(x||"").toLowerCase().includes(q)))&&
+ (!state||(state==="bloqueado"?w.bloqueado:w.bloqueado===false)));
+ document.getElementById("workersBody").innerHTML=list.map(w=>`<tr>
+ <td>${esc(w.nombre_completo)}</td><td>${esc(w.numero_trabajador)}</td><td>${esc(w.correo_corporativo)}</td>
+ <td>${esc(w.empresa_nombre||w.empresas?.nombre||"")}</td><td>${esc(w.area_nombre||w.areas?.nombre||"")}</td>
+ <td><div class="actions">${w.bloqueado?`<button class="green" onclick="workerAction('unblock_worker','${w.id}')">Desbloquear</button>`:`<button class="red" onclick="workerAction('block_worker','${w.id}')">Bloquear</button>`}</div></td></tr>`).join("");
+}
+async function loadAreasForWorker(){
+ const id=document.getElementById("wCompany").value;
+ const list=areas.filter(a=>a.empresa_id===id&&a.activa!==false);
+ document.getElementById("wArea").innerHTML=list.map(a=>`<option value="${a.id}">${esc(a.nombre)}</option>`).join("");
+}
+async function createCompany(){
+ const nombre=document.getElementById("companyName").value.trim();if(!nombre)return msg("Escribe el nombre de la empresa.",true);
+ try{await api("create_company",{nombre});document.getElementById("companyName").value="";msg("Empresa registrada.");await refreshAll();}catch(e){msg(e.message,true);}
+}
+async function toggleCompany(id,activa){
+ if(!confirm(`¿Deseas ${activa?"activar":"desactivar"} esta empresa?`))return;
+ try{await api("toggle_company",{empresa_id:id,activa});msg("Estado actualizado.");await refreshAll();}catch(e){msg(e.message,true);}
+}
+async function createArea(){
+ const empresa_id=document.getElementById("areaCompany").value,nombre=document.getElementById("areaName").value.trim();
+ if(!empresa_id||!nombre)return msg("Selecciona empresa e indica el área.",true);
+ try{await api("create_area",{empresa_id,nombre});document.getElementById("areaName").value="";msg("Área registrada.");await refreshAll();}catch(e){msg(e.message,true);}
+}
+async function toggleArea(id,activa){
+ if(!confirm("¿Cambiar el estado de esta área?"))return;
+ try{await api("toggle_area",{area_id:id,activa});msg("Área actualizada.");await refreshAll();}catch(e){msg(e.message,true);}
+}
+async function registerWorker(){
+ const payload={
+ nombre_completo:wName.value.trim(),correo_personal:wEmail.value.trim(),
+ telefono_personal:wPhone.value.trim(),empresa_id:wCompany.value,area_id:wArea.value,
+ puesto:wPosition.value.trim(),folio_expediente:wFolio.value.trim()
+ };
+ if(Object.values(payload).some(x=>!x))return msg("Completa todos los campos del trabajador.",true);
+ try{
+  const r=await api("register",{data:payload});
+  const box=document.getElementById("registerResult");box.classList.remove("hidden");
+  box.innerHTML=`Trabajador registrado.<br>Número: <b>${esc(r.numero_trabajador||r.worker?.numero_trabajador||"Consulta el directorio")}</b><br>Correo: <b>${esc(r.correo_corporativo||r.worker?.correo_corporativo||"")}</b><br>Folio: <b>${esc(r.folio_seguimiento||r.worker?.folio_seguimiento||"")}</b>`;
+  msg("Registro completado.");await refreshAll();
+ }catch(e){msg(e.message,true);}
+}
+async function workerAction(action,id){
+ if(!confirm("¿Confirmas esta acción sobre el trabajador?"))return;
+ try{await api(action,{trabajador_id:id});msg("Acción completada.");await refreshAll();}catch(e){msg(e.message,true);}
+}
+async function authorizeDirector(){
+ const uuid=document.getElementById("directorUUID").value.trim();
+ if(!uuid)return msg("Escribe el UUID del usuario.",true);
+ try{
+  const verified=await api("verify_director_user",{uuid});
+  const name=verified.nombre||verified.user?.user_metadata?.nombre_completo||verified.email||uuid;
+  if(!confirm(`¿Estás seguro de que quieres autorizar a ${name}?`))return;
+  await api("authorize_director",{uuid});
+  document.getElementById("directorUUID").value="";msg("Director autorizado.");await refreshAll();
+ }catch(e){msg(e.message,true);}
+}
+async function revokeDirector(uuid){
+ if(!confirm("¿Revocar el acceso de este director?"))return;
+ try{await api("revoke_director",{uuid});msg("Autorización revocada.");await refreshAll();}catch(e){msg(e.message,true);}
+}
+(async()=>{
+ const {data}=await sb.auth.getSession();
+ if(data.session){try{await api("list_workers");currentUser=data.session.user;showApp();}catch(e){await sb.auth.signOut();}}
+})();
+</script>
+</body>
+</html>
