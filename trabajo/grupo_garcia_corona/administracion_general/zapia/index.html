@@ -1,163 +1,1112 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102b46">
-<title>Zapia | Registro de atención</title>
+<title>Zapia | Atención a Clientes</title>
 <link rel="icon" href="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--navy:#102b46;--blue:#175b88;--gold:#c99a32;--bg:#f2f5f9;--line:#e1e8ef;--muted:#718096}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#24384b}
-header{background:var(--navy);color:white;border-bottom:4px solid var(--gold);padding:13px 5%;display:flex;align-items:center;gap:13px}
-header img{width:48px;height:48px;object-fit:contain;background:white;border-radius:8px;padding:3px}
-header strong{display:block;font-size:14px}header small{font-size:11px;color:#d3dfeb}
-main{max-width:1100px;margin:30px auto;padding:0 15px}
-.card{background:white;border:1px solid var(--line);border-radius:13px;padding:25px;margin-bottom:20px;box-shadow:0 8px 25px #102b460d}
-h1,h2{color:var(--navy);margin:0 0 8px}h1{font-size:23px}h2{font-size:18px}
-.sub{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 18px}
-label{display:block;font-size:12px;font-weight:bold;margin:13px 0 6px;color:#46596c}
-input{width:100%;height:43px;padding:0 12px;border:1px solid #d9e2eb;border-radius:8px;font-size:13px}
-input:focus{outline:2px solid #175b8825;border-color:var(--blue)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.full{grid-column:1/-1}
-button{border:0;border-radius:8px;padding:12px 16px;font-weight:bold;cursor:pointer;font-size:12px}
-.primary{background:var(--navy);color:white}.gold{background:var(--gold);color:#172b40}.light{background:#edf2f6;color:var(--navy)}
-button:disabled{opacity:.5;cursor:wait}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-.notice{padding:12px;border-radius:8px;font-size:12px;line-height:1.5;margin-top:14px;background:#edf4f9;color:var(--navy)}
-.error{background:#fff0f0;color:#a52f2f}.success{background:#eaf7ef;color:#17633e}
+:root{
+ --navy:#102b46;
+ --blue:#175bff;
+ --blue2:#00a8ff;
+ --gold:#c99a32;
+ --bg:#f2f5f9;
+ --line:#e1e8ef;
+ --muted:#718096;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ font-family:Arial,sans-serif;
+ color:#24384b;
+}
+button{font-family:inherit}
 .hidden{display:none!important}
-.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:720px;font-size:12px}
-th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:#f5f7fa;color:var(--navy);font-size:11px}
-.pill{display:inline-block;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:bold}
-.pendiente{background:#fff3d8;color:#805b08}.linea{background:#e5f2fb;color:#175b88}.atendido{background:#e5f5eb;color:#17633e}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-@media(max-width:650px){main{margin:16px auto}.card{padding:18px}.grid{grid-template-columns:1fr}.full{grid-column:auto}header{padding:10px 14px}}
+
+/* HEADER */
+header{
+ height:72px;
+ background:var(--navy);
+ color:white;
+ border-bottom:4px solid var(--gold);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 22px;
+ position:sticky;
+ top:0;
+ z-index:50;
+}
+.header-left{
+ display:flex;
+ align-items:center;
+ gap:13px;
+}
+.header-left img{
+ width:44px;
+ height:44px;
+ object-fit:contain;
+ background:white;
+ padding:3px;
+ border-radius:8px;
+}
+.brand strong{display:block;font-size:13px}
+.brand small{font-size:11px;color:#cbd8e6}
+
+/* HAMBURGUESA */
+.menu-btn{
+ width:44px;
+ height:44px;
+ border:1px solid #ffffff35;
+ background:#ffffff12;
+ border-radius:9px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ gap:5px;
+ cursor:pointer;
+}
+.menu-btn span{
+ display:block;
+ width:21px;
+ height:2px;
+ border-radius:5px;
+ background:white;
+ transition:.2s;
+}
+.menu-btn.active span:first-child{
+ transform:translateY(7px) rotate(45deg);
+}
+.menu-btn.active span:nth-child(2){opacity:0}
+.menu-btn.active span:last-child{
+ transform:translateY(-7px) rotate(-45deg);
+}
+
+/* MENU LATERAL */
+.menu-overlay{
+ position:fixed;
+ inset:72px 0 0;
+ background:#06152580;
+ z-index:39;
+}
+.sidebar{
+ position:fixed;
+ top:72px;
+ left:0;
+ bottom:0;
+ width:285px;
+ background:#102b46;
+ color:white;
+ z-index:40;
+ padding:20px 14px;
+ transform:translateX(-105%);
+ transition:transform .25s ease;
+ box-shadow:10px 10px 30px #0002;
+}
+.sidebar.open{transform:translateX(0)}
+.menu-heading{
+ font-size:10px;
+ letter-spacing:2px;
+ color:#91a9c0;
+ padding:12px 13px;
+}
+.menu-item{
+ width:100%;
+ border:0;
+ background:transparent;
+ color:#dce7f2;
+ padding:15px 13px;
+ border-radius:9px;
+ display:flex;
+ align-items:center;
+ gap:13px;
+ text-align:left;
+ font-size:13px;
+ font-weight:bold;
+ margin-bottom:5px;
+ cursor:pointer;
+}
+.menu-item:hover,.menu-item.active{
+ background:#175b88;
+ color:white;
+}
+.menu-icon{
+ width:23px;
+ text-align:center;
+ font-size:18px;
+}
+.sidebar-footer{
+ position:absolute;
+ bottom:22px;
+ left:18px;
+ right:18px;
+ border-top:1px solid #ffffff20;
+ padding-top:16px;
+ font-size:10px;
+ color:#9eb2c5;
+ line-height:1.6;
+}
+
+/* CONTENIDO */
+main{
+ max-width:1200px;
+ margin:30px auto;
+ padding:0 18px;
+}
+.page{display:none}
+.page.active{display:block}
+.card{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:25px;
+ margin-bottom:20px;
+ box-shadow:0 8px 25px #102b460b;
+}
+h1,h2{color:var(--navy);margin:0 0 9px}
+h1{font-size:24px}
+h2{font-size:18px}
+.sub{
+ font-size:12px;
+ color:var(--muted);
+ line-height:1.6;
+ margin:0 0 18px;
+}
+
+/* INICIO NEON */
+.home-hero{
+ min-height:390px;
+ border-radius:18px;
+ padding:45px 35px;
+ color:white;
+ background:
+ radial-gradient(ellipse at 80% 20%,#087cff40,transparent 42%),
+ radial-gradient(ellipse at 15% 90%,#00b7ff20,transparent 45%),
+ linear-gradient(135deg,#07182c,#102b46 60%,#071b35);
+ border:1px solid #167bff80;
+ box-shadow:
+ 0 0 12px #087cff65,
+ 0 0 30px #087cff35,
+ inset 0 0 25px #087cff12;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ position:relative;
+ overflow:hidden;
+}
+.home-hero:before{
+ content:"";
+ position:absolute;
+ width:300px;
+ height:300px;
+ border:1px solid #16a6ff35;
+ border-radius:50%;
+ right:-90px;
+ top:-100px;
+ box-shadow:0 0 40px #087cff25;
+}
+.home-hero:after{
+ content:"";
+ position:absolute;
+ width:210px;
+ height:210px;
+ border:1px solid #16a6ff25;
+ border-radius:50%;
+ right:-45px;
+ top:-55px;
+}
+.home-label{
+ color:#7ccaff;
+ text-transform:uppercase;
+ letter-spacing:3px;
+ font-size:11px;
+ font-weight:bold;
+ margin-bottom:22px;
+}
+.home-welcome{
+ font-size:clamp(28px,5vw,47px);
+ line-height:1.15;
+ font-weight:800;
+ color:white;
+ text-shadow:
+ 0 0 5px #fff,
+ 0 0 15px #168bff,
+ 0 0 32px #087cff;
+ max-width:800px;
+ position:relative;
+ z-index:1;
+}
+.home-name{
+ color:#83d3ff;
+ text-shadow:
+ 0 0 8px #0ba5ff,
+ 0 0 22px #087cff;
+}
+.home-description{
+ color:#c7d9ec;
+ font-size:13px;
+ margin-top:18px;
+ line-height:1.7;
+ position:relative;
+ z-index:1;
+}
+.worker-info{
+ display:flex;
+ flex-wrap:wrap;
+ gap:12px;
+ margin-top:32px;
+ position:relative;
+ z-index:1;
+}
+.info-box{
+ min-width:190px;
+ padding:15px 18px;
+ background:#ffffff0b;
+ border:1px solid #3c9dff70;
+ border-radius:11px;
+ box-shadow:0 0 15px #087cff18;
+}
+.info-box small{
+ display:block;
+ color:#83bce9;
+ font-size:10px;
+ text-transform:uppercase;
+ letter-spacing:1px;
+ margin-bottom:7px;
+}
+.info-box strong{
+ color:white;
+ font-size:14px;
+}
+
+/* FORMULARIOS */
+label{
+ display:block;
+ font-size:12px;
+ font-weight:bold;
+ margin:13px 0 6px;
+ color:#46596c;
+}
+input{
+ width:100%;
+ height:44px;
+ padding:0 12px;
+ border:1px solid #d9e2eb;
+ border-radius:8px;
+ font-size:13px;
+}
+input:focus{
+ outline:2px solid #175b8825;
+ border-color:var(--blue);
+}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:0 16px;
+}
+.full{grid-column:1/-1}
+.actions{
+ display:flex;
+ gap:9px;
+ flex-wrap:wrap;
+ margin-top:18px;
+}
+.btn{
+ border:0;
+ border-radius:8px;
+ padding:12px 17px;
+ font-size:12px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.primary{background:var(--navy);color:white}
+.primary:hover{background:var(--blue)}
+.light{background:#edf2f6;color:var(--navy)}
+.gold{background:var(--gold);color:#172b40}
+.btn:disabled{opacity:.5;cursor:wait}
+
+/* TABLAS */
+.table-wrap{overflow-x:auto}
+table{
+ width:100%;
+ border-collapse:collapse;
+ min-width:720px;
+ font-size:12px;
+}
+th,td{
+ text-align:left;
+ padding:13px 11px;
+ border-bottom:1px solid var(--line);
+ vertical-align:top;
+}
+th{
+ background:#f5f7fa;
+ color:var(--navy);
+ font-size:11px;
+}
+.pill{
+ display:inline-block;
+ border-radius:30px;
+ padding:5px 9px;
+ font-size:10px;
+ font-weight:bold;
+}
+.pendiente{background:#fff3d8;color:#805b08}
+.linea{background:#e5f2fb;color:#175b88}
+.atendido{background:#e5f5eb;color:#17633e}
+.toolbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-bottom:17px;
+}
+.notice{
+ padding:12px;
+ border-radius:8px;
+ font-size:12px;
+ line-height:1.5;
+ margin-top:14px;
+ background:#edf4f9;
+ color:var(--navy);
+}
+.error{background:#fff0f0;color:#a52f2f}
+.success{background:#eaf7ef;color:#17633e}
+
+/* LOGIN */
+.login-wrap{
+ max-width:480px;
+ margin:65px auto;
+}
+.login-card{
+ background:white;
+ padding:30px;
+ border-radius:15px;
+ border:1px solid var(--line);
+ box-shadow:0 12px 35px #102b4612;
+}
+.login-logo{
+ width:75px;
+ height:75px;
+ object-fit:contain;
+ display:block;
+ margin:0 auto 17px;
+}
+.login-card h1{text-align:center}
+.login-card .sub{text-align:center}
+
+/* RESPONSIVE */
+@media(max-width:650px){
+ header{padding:0 13px}
+ .brand strong{font-size:11px}
+ .brand small{font-size:10px}
+ main{margin:17px auto;padding:0 12px}
+ .card{padding:18px}
+ .grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .home-hero{padding:30px 22px;min-height:420px}
+ .home-welcome{font-size:31px}
+ .worker-info{flex-direction:column}
+ .info-box{width:100%}
+ .sidebar{width:min(285px,85vw)}
+}
 </style>
 </head>
+
 <body>
-<header>
-<img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Grupo García Corona">
-<div><strong>GRUPO GARCÍA CORONA, S.A.S.</strong><small>Zapia · Atención a Clientes</small></div>
+
+<!-- ENCABEZADO -->
+<header id="mainHeader" class="hidden">
+ <div class="header-left">
+  <button id="menuBtn" class="menu-btn" aria-label="Abrir menú" aria-expanded="false">
+   <span></span><span></span><span></span>
+  </button>
+  <img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Grupo García Corona">
+  <div class="brand">
+   <strong>GRUPO GARCÍA CORONA, S.A.S.</strong>
+   <small>Zapia · Atención a Clientes</small>
+  </div>
+ </div>
+ <button id="logoutBtn" class="btn light">Salir</button>
 </header>
-<main>
 
-<section id="login" class="card" style="max-width:480px;margin:45px auto">
-<h1>Inicio de sesión</h1>
-<p class="sub">Ingresa con tu número de trabajador o correo corporativo.</p>
-<label>Número de trabajador o correo corporativo</label>
-<input id="identificador" autocomplete="username" placeholder="Número o correo">
-<label>Contraseña</label>
-<input id="password" type="password" autocomplete="current-password" placeholder="Tu contraseña">
-<div class="actions"><button id="loginBtn" class="primary">Iniciar sesión</button></div>
-<div id="loginMsg" class="notice hidden"></div>
-</section>
+<!-- MENÚ -->
+<div id="menuOverlay" class="menu-overlay hidden"></div>
 
-<section id="app" class="hidden">
-<div class="card">
-<div class="toolbar">
-<div><h1>Registro de solicitudes</h1><p class="sub" style="margin:4px 0 0">Registra los datos del cliente y consulta el historial de atención.</p></div>
-<button id="logoutBtn" class="light">Cerrar sesión</button>
-</div>
-<div id="welcome" class="notice"></div>
-</div>
+<nav id="sidebar" class="sidebar">
+ <div class="menu-heading">MENÚ PRINCIPAL</div>
 
-<div class="card">
-<h2>Nueva solicitud de atención</h2>
-<p class="sub">La fecha y hora de registro se asignan automáticamente al guardar.</p>
-<form id="requestForm">
-<div class="grid">
-<div><label>Nombre del cliente</label><input id="nombre" required maxlength="160" placeholder="Nombre completo"></div>
-<div><label>Correo del cliente</label><input id="correo" type="email" required maxlength="254" placeholder="cliente@correo.com"></div>
-<div class="full"><label>Folio de solicitud</label><input id="folio" required maxlength="100" placeholder="Ingresa un folio único"></div>
-</div>
-<div class="actions"><button id="saveBtn" class="primary" type="submit">Registrar solicitud</button></div>
-<div id="formMsg" class="notice hidden"></div>
-</form>
-</div>
+ <button class="menu-item active" data-page="inicio">
+  <span class="menu-icon">⌂</span>
+  Inicio
+ </button>
 
-<div class="card">
-<div class="toolbar">
-<div><h2>Registros de atención</h2><p class="sub" style="margin:4px 0 0">Historial de solicitudes, estado y responsable de atención.</p></div>
-<button id="refreshBtn" class="light">Actualizar registros</button>
-</div>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Fecha y hora</th><th>Nombre</th><th>Correo</th><th>Folio</th><th>Estado</th><th>Responsable</th></tr></thead>
-<tbody id="recordsBody"><tr><td colspan="6">Cargando...</td></tr></tbody>
-</table>
-</div>
-<div id="recordsMsg" class="notice hidden"></div>
-</div>
-</section>
+ <button class="menu-item" data-page="registro">
+  <span class="menu-icon">＋</span>
+  Registrar solicitud
+ </button>
+
+ <button class="menu-item" data-page="registros">
+  <span class="menu-icon">▤</span>
+  Registros de atención
+ </button>
+
+ <button class="menu-item" data-page="personal">
+  <span class="menu-icon">♙</span>
+  Personal autorizado
+ </button>
+
+ <div class="sidebar-footer">
+  GRUPO GARCÍA CORONA, S.A.S.<br>
+  Zapia · Atención a Clientes<br>
+  Sistema corporativo
+ </div>
+</nav>
+
+<!-- LOGIN -->
+<main id="loginSection">
+ <section class="login-wrap">
+  <div class="login-card">
+   <img class="login-logo" src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Logo">
+   <h1>Inicio de sesión</h1>
+   <p class="sub">Ingresa con tu número de trabajador o correo corporativo.</p>
+
+   <form id="loginForm">
+    <label>Número de trabajador o correo corporativo</label>
+    <input id="identificador" autocomplete="username" placeholder="Número o correo" required>
+
+    <label>Contraseña</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+
+    <div class="actions">
+     <button id="loginBtn" class="btn primary" type="submit" style="width:100%">
+      Iniciar sesión
+     </button>
+    </div>
+   </form>
+
+   <div id="loginMsg" class="notice hidden"></div>
+  </div>
+ </section>
 </main>
+
+<!-- APLICACIÓN -->
+<main id="app" class="hidden">
+
+ <!-- SECCIÓN 1: INICIO -->
+ <section id="page-inicio" class="page active">
+  <div class="home-hero">
+   <div class="home-label">GRUPO GARCÍA CORONA · ZAPIA</div>
+
+   <div class="home-welcome">
+    Bienvenid@<br>
+    <span id="homeName" class="home-name">Trabajador</span>
+   </div>
+
+   <div class="home-description">
+    Plataforma corporativa de Atención a Clientes.<br>
+    Gestiona las solicitudes y consulta la información del equipo autorizado.
+   </div>
+
+   <div class="worker-info">
+    <div class="info-box">
+     <small>Número de trabajador</small>
+     <strong id="homeNumber">—</strong>
+    </div>
+
+    <div class="info-box">
+     <small>Puesto registrado</small>
+     <strong id="homePosition">—</strong>
+    </div>
+   </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+   <h2>Centro de atención</h2>
+   <p class="sub">
+    Utiliza el menú de navegación para registrar solicitudes,
+    consultar los registros y revisar el directorio de personal autorizado.
+   </p>
+  </div>
+ </section>
+
+ <!-- SECCIÓN 2: FORMULARIO -->
+ <section id="page-registro" class="page">
+  <div class="card">
+   <h1>Registrar solicitud</h1>
+   <p class="sub">
+    Captura los datos del cliente para registrar una nueva solicitud de atención.
+    La fecha y hora se asignan automáticamente.
+   </p>
+
+   <form id="requestForm">
+    <div class="grid">
+     <div>
+      <label>Nombre del cliente</label>
+      <input id="nombre" required maxlength="160" placeholder="Nombre completo">
+     </div>
+
+     <div>
+      <label>Correo del cliente</label>
+      <input id="correo" type="email" required maxlength="254" placeholder="cliente@correo.com">
+     </div>
+
+     <div class="full">
+      <label>Folio de solicitud</label>
+      <input id="folio" required maxlength="100" placeholder="Ingresa un folio único">
+     </div>
+    </div>
+
+    <div class="actions">
+     <button id="saveBtn" class="btn primary" type="submit">
+      Registrar solicitud
+     </button>
+     <button class="btn light" type="reset">Limpiar formulario</button>
+    </div>
+
+    <div id="formMsg" class="notice hidden"></div>
+   </form>
+  </div>
+ </section>
+
+ <!-- SECCIÓN 3: REGISTROS -->
+ <section id="page-registros" class="page">
+  <div class="card">
+   <div class="toolbar">
+    <div>
+     <h1>Registros de atención</h1>
+     <p class="sub" style="margin:4px 0 0">
+      Consulta todas las solicitudes registradas en el sistema.
+     </p>
+    </div>
+    <button id="refreshBtn" class="btn light">Actualizar registros</button>
+   </div>
+
+   <div class="table-wrap">
+    <table>
+     <thead>
+      <tr>
+       <th>Fecha y hora</th>
+       <th>Nombre del cliente</th>
+       <th>Correo</th>
+       <th>Folio</th>
+       <th>Estado</th>
+       <th>Responsable</th>
+      </tr>
+     </thead>
+     <tbody id="recordsBody">
+      <tr><td colspan="6">Selecciona esta sección para cargar los registros.</td></tr>
+     </tbody>
+    </table>
+   </div>
+
+   <div id="recordsMsg" class="notice hidden"></div>
+  </div>
+ </section>
+
+ <!-- SECCIÓN 4: PERSONAL -->
+ <section id="page-personal" class="page">
+  <div class="card">
+   <div class="toolbar">
+    <div>
+     <h1>Personal autorizado</h1>
+     <p class="sub" style="margin:4px 0 0">
+      Directorio de trabajadores que tienen permitido ingresar a Atención a Clientes.
+     </p>
+    </div>
+    <button id="refreshAuthorizedBtn" class="btn light">
+     Actualizar personal
+    </button>
+   </div>
+
+   <div class="table-wrap">
+    <table>
+     <thead>
+      <tr>
+       <th>Nombre del trabajador</th>
+       <th>Número de teléfono</th>
+       <th>Número de trabajador</th>
+       <th>Correo de trabajador</th>
+      </tr>
+     </thead>
+     <tbody id="authorizedBody">
+      <tr><td colspan="4">Selecciona esta sección para consultar el personal.</td></tr>
+     </tbody>
+    </table>
+   </div>
+
+   <div id="authorizedMsg" class="notice hidden"></div>
+  </div>
+ </section>
+
+</main>
+
 <script>
 "use strict";
+
+/* CONFIGURACIÓN SUPABASE */
 const SUPABASE_URL="https://ivzvtquprndajglezrgf.supabase.co";
 const SUPABASE_KEY="sb_publishable_YAsSsAsQvoirMY_TqVi65w_V8SJ3gyt";
 const API_URL=SUPABASE_URL+"/functions/v1/ggc-api";
+
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 
-function msg(id,text,type=""){const e=$(id);e.textContent=text;e.className="notice "+type;}
-function showApp(on){$("login").classList.toggle("hidden",on);$("app").classList.toggle("hidden",!on);}
-async function publicAPI(action,data={}){
- const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY},body:JSON.stringify({action,...data})});
- const out=await r.json();if(!r.ok||out.error)throw new Error(out.error||"No fue posible iniciar sesión.");return out;
-}
-async function iniciarSesion(){
- const identificador=$("identificador").value.trim();
- if(!identificador)throw new Error("Escribe tu número de trabajador o correo.");
- const loginData={password:$("password").value};
- if(identificador.includes("@"))loginData.correo_corporativo=identificador.toLowerCase();
- else loginData.numero_trabajador=identificador;
- const out=await publicAPI("login",loginData);
- const session={access_token:out.access_token||out.session?.access_token,refresh_token:out.refresh_token||out.session?.refresh_token,token_type:"bearer",expires_in:out.expires_in,expires_at:out.expires_at};
- if(!session.access_token||!session.refresh_token)throw new Error("ggc-api no devolvió una sesión válida.");
- const {error}=await sb.auth.setSession(session);if(error)throw error;
- const {data:{user}}=await sb.auth.getUser();
- const {data:worker,error:workerError}=await sb.from("trabajadores").select("nombre_completo,numero_trabajador").eq("id",user.id).single();
- if(workerError)throw workerError;
- $("welcome").textContent="Bienvenido/a, "+worker.nombre_completo+" · "+(worker.numero_trabajador||"");
- showApp(true);await cargarRegistros();
-}
-$("loginBtn").onclick=async()=>{const b=$("loginBtn");b.disabled=true;try{await iniciarSesion();}catch(e){msg("loginMsg",e.message,"error");}finally{b.disabled=false;}};
+let trabajadorActual=null;
+let paginaActual="inicio";
+const paginasCargadas={
+ registros:false,
+ personal:false
+};
 
+/* UTILIDADES */
+function msg(id,text,type=""){
+ const e=$(id);
+ e.textContent=text;
+ e.className="notice "+type;
+}
+
+function safe(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+function fecha(v){
+ return v
+  ?new Date(v).toLocaleString("es-MX",{
+    dateStyle:"short",
+    timeStyle:"short"
+   })
+  :"—";
+}
+
+/* MENÚ HAMBURGUESA */
+function abrirMenu(){
+ $("sidebar").classList.add("open");
+ $("menuOverlay").classList.remove("hidden");
+ $("menuBtn").classList.add("active");
+ $("menuBtn").setAttribute("aria-expanded","true");
+}
+
+function cerrarMenu(){
+ $("sidebar").classList.remove("open");
+ $("menuOverlay").classList.add("hidden");
+ $("menuBtn").classList.remove("active");
+ $("menuBtn").setAttribute("aria-expanded","false");
+}
+
+$("menuBtn").onclick=()=>{
+ if($("sidebar").classList.contains("open")){
+  cerrarMenu();
+ }else{
+  abrirMenu();
+ }
+};
+
+$("menuOverlay").onclick=cerrarMenu;
+
+document.querySelectorAll(".menu-item").forEach(button=>{
+ button.onclick=()=>{
+  mostrarPagina(button.dataset.page);
+  cerrarMenu();
+ };
+});
+
+/* CAMBIAR SECCIÓN */
+async function mostrarPagina(nombre){
+
+ paginaActual=nombre;
+
+ document.querySelectorAll(".page").forEach(page=>{
+  page.classList.remove("active");
+ });
+
+ $("page-"+nombre).classList.add("active");
+
+ document.querySelectorAll(".menu-item").forEach(button=>{
+  button.classList.toggle(
+   "active",
+   button.dataset.page===nombre
+  );
+ });
+
+ window.scrollTo({top:0,behavior:"smooth"});
+
+ if(nombre==="registros"&&!paginasCargadas.registros){
+  await cargarRegistros();
+ }
+
+ if(nombre==="personal"&&!paginasCargadas.personal){
+  await cargarPersonalAutorizado();
+ }
+}
+
+/* API DE LOGIN */
+async function publicAPI(action,data={}){
+
+ const r=await fetch(API_URL,{
+  method:"POST",
+  headers:{
+   "Content-Type":"application/json",
+   "apikey":SUPABASE_KEY
+  },
+  body:JSON.stringify({action,...data})
+ });
+
+ const out=await r.json();
+
+ if(!r.ok||out.error){
+  throw new Error(out.error||"No fue posible completar la operación.");
+ }
+
+ return out;
+}
+
+/* PERFIL DEL TRABAJADOR */
+async function cargarPerfil(){
+
+ const {data:{user},error:userError}=await sb.auth.getUser();
+
+ if(userError||!user){
+  throw new Error("No se encontró una sesión válida.");
+ }
+
+ const {data:worker,error}=await sb
+  .from("trabajadores")
+  .select("nombre_completo,numero_trabajador,puesto")
+  .eq("id",user.id)
+  .single();
+
+ if(error)throw error;
+
+ trabajadorActual={
+  id:user.id,
+  nombre:worker.nombre_completo,
+  numero:worker.numero_trabajador,
+  puesto:worker.puesto
+ };
+
+ $("homeName").textContent=worker.nombre_completo||"Trabajador";
+ $("homeNumber").textContent=worker.numero_trabajador||"No registrado";
+ $("homePosition").textContent=worker.puesto||"No registrado";
+
+ return worker;
+}
+
+/* INICIAR SESIÓN */
+async function iniciarSesion(){
+
+ const identificador=$("identificador").value.trim();
+
+ if(!identificador){
+  throw new Error("Escribe tu número de trabajador o correo.");
+ }
+
+ const loginData={
+  password:$("password").value
+ };
+
+ if(identificador.includes("@")){
+  loginData.correo_corporativo=identificador.toLowerCase();
+ }else{
+  loginData.numero_trabajador=identificador;
+ }
+
+ const out=await publicAPI("login",loginData);
+
+ const session={
+  access_token:out.access_token||out.session?.access_token,
+  refresh_token:out.refresh_token||out.session?.refresh_token,
+  token_type:"bearer",
+  expires_in:out.expires_in,
+  expires_at:out.expires_at
+ };
+
+ if(!session.access_token||!session.refresh_token){
+  throw new Error("ggc-api no devolvió una sesión válida.");
+ }
+
+ const {error}=await sb.auth.setSession(session);
+
+ if(error)throw error;
+
+ await cargarPerfil();
+
+ $("loginSection").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ $("mainHeader").classList.remove("hidden");
+
+ paginasCargadas.registros=false;
+ paginasCargadas.personal=false;
+
+ await mostrarPagina("inicio");
+}
+
+$("loginForm").onsubmit=async e=>{
+ e.preventDefault();
+
+ const b=$("loginBtn");
+ b.disabled=true;
+ b.textContent="Verificando...";
+
+ try{
+  await iniciarSesion();
+ }catch(e){
+  msg("loginMsg",e.message,"error");
+ }finally{
+  b.disabled=false;
+  b.textContent="Iniciar sesión";
+ }
+};
+
+/* REGISTROS DE SOLICITUDES */
 function estadoHTML(r){
- if(r.estado==="atendido")return '<span class="pill atendido">Atendido</span>';
- if(r.estado==="en_linea")return '<span class="pill linea">En línea</span>';
+
+ if(r.estado==="atendido"){
+  return '<span class="pill atendido">Atendido</span>';
+ }
+
+ if(r.estado==="en_linea"){
+  return '<span class="pill linea">En línea</span>';
+ }
+
  return '<span class="pill pendiente">En espera</span>';
 }
-function fecha(v){return v?new Date(v).toLocaleString("es-MX",{dateStyle:"short",timeStyle:"short"}):"—";}
-function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
 async function cargarRegistros(){
- $("recordsBody").innerHTML='<tr><td colspan="6">Cargando registros...</td></tr>';
- const {data,error}=await sb.from("zapia_atencion_clientes").select("*").order("fecha_registro",{ascending:false});
- if(error){$("recordsBody").innerHTML="";msg("recordsMsg",error.message,"error");return;}
- $("recordsMsg").classList.add("hidden");
- if(!data.length){$("recordsBody").innerHTML='<tr><td colspan="6">Todavía no hay solicitudes registradas.</td></tr>';return;}
- $("recordsBody").innerHTML=data.map(r=>`<tr>
- <td>${safe(fecha(r.fecha_registro))}</td><td>${safe(r.nombre)}</td>
- <td>${safe(r.correo_cliente)}</td><td>${safe(r.folio_solicitud)}</td>
- <td>${estadoHTML(r)}</td><td>${r.estado==="atendido"?"Atendido por: ":r.estado==="en_linea"?"En línea con: ":"—"}${safe(r.atendido_por_nombre||"")}</td>
- </tr>`).join("");
-}
-$("requestForm").onsubmit=async e=>{
- e.preventDefault();const b=$("saveBtn");b.disabled=true;
+
+ $("recordsBody").innerHTML=
+  '<tr><td colspan="6">Cargando registros...</td></tr>';
+
+ $("refreshBtn").disabled=true;
+
  try{
-  const {data:{user},error:userError}=await sb.auth.getUser();if(userError||!user)throw new Error("Tu sesión expiró. Inicia sesión nuevamente.");
-  const payload={nombre:$("nombre").value.trim(),correo_cliente:$("correo").value.trim().toLowerCase(),folio_solicitud:$("folio").value.trim(),estado:"pendiente"};
-  const {error}=await sb.from("zapia_atencion_clientes").insert(payload);
+
+  const {data,error}=await sb
+   .from("zapia_atencion_clientes")
+   .select("*")
+   .order("fecha_registro",{ascending:false});
+
   if(error)throw error;
-  $("requestForm").reset();msg("formMsg","Solicitud registrada correctamente.","success");await cargarRegistros();
- }catch(err){msg("formMsg",err.message,"error");}
- finally{b.disabled=false;}
+
+  if(!data||data.length===0){
+   $("recordsBody").innerHTML=
+    '<tr><td colspan="6">Todavía no hay solicitudes registradas.</td></tr>';
+
+   paginasCargadas.registros=true;
+   $("recordsMsg").classList.add("hidden");
+   return;
+  }
+
+  $("recordsBody").innerHTML=data.map(r=>`
+   <tr>
+    <td>${safe(fecha(r.fecha_registro))}</td>
+    <td>${safe(r.nombre)}</td>
+    <td>${safe(r.correo_cliente)}</td>
+    <td>${safe(r.folio_solicitud)}</td>
+    <td>${estadoHTML(r)}</td>
+    <td>${
+     r.estado==="atendido"
+      ?"Atendido por: "+safe(r.atendido_por_nombre||"")
+      :r.estado==="en_linea"
+       ?"En línea con: "+safe(r.tomado_por_nombre||"Sin asignar")
+       :"—"
+    }</td>
+   </tr>
+  `).join("");
+
+  paginasCargadas.registros=true;
+  $("recordsMsg").classList.add("hidden");
+
+ }catch(error){
+
+  paginasCargadas.registros=false;
+  msg("recordsMsg",error.message,"error");
+
+  $("recordsBody").innerHTML=
+   '<tr><td colspan="6">No fue posible cargar los registros.</td></tr>';
+
+ }finally{
+  $("refreshBtn").disabled=false;
+ }
+}
+
+/* PERSONAL AUTORIZADO */
+async function cargarPersonalAutorizado(){
+
+ const body=$("authorizedBody");
+ const button=$("refreshAuthorizedBtn");
+
+ body.innerHTML=
+  '<tr><td colspan="4">Cargando personal autorizado...</td></tr>';
+
+ button.disabled=true;
+
+ try{
+
+  const {data,error}=await sb.rpc(
+   "zapia_listar_personal_autorizado"
+  );
+
+  if(error)throw error;
+
+  if(!data||data.length===0){
+
+   body.innerHTML=
+    '<tr><td colspan="4">No hay trabajadores autorizados activos.</td></tr>';
+
+   paginasCargadas.personal=true;
+   $("authorizedMsg").classList.add("hidden");
+   return;
+  }
+
+  body.innerHTML=data.map(w=>`
+   <tr>
+    <td>${safe(w.nombre_completo||"—")}</td>
+    <td>${safe(w.telefono_personal||"—")}</td>
+    <td>${safe(w.numero_trabajador||"—")}</td>
+    <td>${safe(w.correo_corporativo||"—")}</td>
+   </tr>
+  `).join("");
+
+  paginasCargadas.personal=true;
+  $("authorizedMsg").classList.add("hidden");
+
+ }catch(error){
+
+  paginasCargadas.personal=false;
+
+  body.innerHTML=
+   '<tr><td colspan="4">No fue posible cargar el personal autorizado.</td></tr>';
+
+  msg(
+   "authorizedMsg",
+   error.message||"Error al consultar el personal autorizado.",
+   "error"
+  );
+
+ }finally{
+  button.disabled=false;
+ }
+}
+
+/* REGISTRAR SOLICITUD */
+$("requestForm").onsubmit=async e=>{
+
+ e.preventDefault();
+
+ const b=$("saveBtn");
+ b.disabled=true;
+ b.textContent="Registrando...";
+
+ try{
+
+  const {data:{user},error:userError}=await sb.auth.getUser();
+
+  if(userError||!user){
+   throw new Error("Tu sesión expiró. Inicia sesión nuevamente.");
+  }
+
+  const payload={
+   nombre:$("nombre").value.trim(),
+   correo_cliente:$("correo").value.trim().toLowerCase(),
+   folio_solicitud:$("folio").value.trim(),
+   estado:"pendiente"
+  };
+
+  const {error}=await sb
+   .from("zapia_atencion_clientes")
+   .insert(payload);
+
+  if(error)throw error;
+
+  $("requestForm").reset();
+
+  msg(
+   "formMsg",
+   "Solicitud registrada correctamente.",
+   "success"
+  );
+
+  paginasCargadas.registros=false;
+
+ }catch(error){
+
+  msg("formMsg",error.message,"error");
+
+ }finally{
+
+  b.disabled=false;
+  b.textContent="Registrar solicitud";
+ }
 };
+
+/* ACTUALIZAR */
 $("refreshBtn").onclick=cargarRegistros;
-$("logoutBtn").onclick=async()=>{await sb.auth.signOut();showApp(false);};
-(async()=>{const {data:{session}}=await sb.auth.getSession();if(session){try{const {data:{user}}=await sb.auth.getUser();const {data:w,error}=await sb.from("trabajadores").select("nombre_completo,numero_trabajador").eq("id",user.id).single();if(error)throw error;$("welcome").textContent="Bienvenido/a, "+w.nombre_completo+" · "+(w.numero_trabajador||"");showApp(true);await cargarRegistros();}catch(e){await sb.auth.signOut();}}})();
+$("refreshAuthorizedBtn").onclick=cargarPersonalAutorizado;
+
+/* CERRAR SESIÓN */
+$("logoutBtn").onclick=async()=>{
+
+ await sb.auth.signOut();
+
+ trabajadorActual=null;
+ paginasCargadas.registros=false;
+ paginasCargadas.personal=false;
+
+ cerrarMenu();
+
+ $("mainHeader").classList.add("hidden");
+ $("app").classList.add("hidden");
+ $("loginSection").classList.remove("hidden");
+
+ $("password").value="";
+ $("identificador").value="";
+ $("loginMsg").classList.add("hidden");
+};
+
+/* RESTAURAR SESIÓN */
+(async()=>{
+
+ const {data:{session}}=await sb.auth.getSession();
+
+ if(!session)return;
+
+ try{
+
+  await cargarPerfil();
+
+  $("loginSection").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("mainHeader").classList.remove("hidden");
+
+  await mostrarPagina("inicio");
+
+ }catch(error){
+
+  console.error("Error al restaurar sesión:",error);
+  await sb.auth.signOut();
+
+  $("loginSection").classList.remove("hidden");
+  $("app").classList.add("hidden");
+  $("mainHeader").classList.add("hidden");
+ }
+
+})();
 </script>
+
 </body>
 </html>
