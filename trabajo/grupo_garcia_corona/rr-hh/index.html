@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,134 +8,1156 @@
 <title>Recursos Humanos | Grupo García Corona</title>
 <link rel="icon" href="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-:root{--navy:#102b46;--blue:#175b88;--gold:#c99a32;--light:#f3f6fa;--border:#e1e7ef;--muted:#748397;--neon:#00bfff;--neon2:#42dcff;--red:#b83232;--green:#198754}
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,sans-serif;min-height:100vh;background:var(--light);color:#24364a}button,input,select{font:inherit}button{cursor:pointer} .hidden{display:none!important}
+:root{
+--navy:#102b46;
+--blue:#175b88;
+--gold:#c99a32;
+--light:#f3f6fa;
+--border:#e1e7ef;
+--muted:#748397;
+--neon:#00bfff;
+--neon2:#42dcff;
+--red:#b83232;
+--green:#198754
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;min-height:100vh;background:var(--light);color:#24364a}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
 .top-line{height:5px;background:linear-gradient(90deg,var(--navy),var(--blue),var(--gold))}
-header{height:76px;background:#fff;border-bottom:1px solid var(--border);padding:10px clamp(14px,4vw,45px);display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;box-shadow:0 3px 16px #102b4610}
-.brand{display:flex;align-items:center;gap:11px;min-width:0}.brand img{width:48px;height:48px;object-fit:contain}.brand-name{font-size:15px;font-weight:900;color:var(--navy)}.brand-subtitle{font-size:9px;color:var(--muted);letter-spacing:1.4px;margin-top:3px}.header-label{margin-left:auto;font-size:11px;font-weight:800;letter-spacing:1px;color:var(--navy)}
-.menu-toggle{width:43px;height:43px;border:0;border-radius:10px;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex-shrink:0}.menu-toggle span{width:21px;height:2px;background:#fff;border-radius:4px}
-.menu-overlay{position:fixed;inset:0;background:#07192b99;z-index:190;opacity:0;visibility:hidden;transition:.25s}.sidebar{position:fixed;top:0;bottom:0;left:0;width:min(310px,86vw);background:linear-gradient(180deg,#102b46,#07192b);z-index:200;color:white;transform:translateX(-105%);transition:transform .28s;display:flex;flex-direction:column;overflow-y:auto;box-shadow:15px 0 45px #0003}body.menu-open .sidebar{transform:translateX(0)}body.menu-open .menu-overlay{opacity:1;visibility:visible}
-.sidebar-head{display:flex;align-items:center;gap:12px;padding:24px 18px;border-bottom:1px solid #ffffff20}.sidebar-head img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:10px;padding:4px}.sidebar-head strong{font-size:13px}.sidebar-head small{display:block;color:#a9c0d5;font-size:10px;margin-top:4px}.sidebar-label{padding:20px 19px 8px;font-size:10px;letter-spacing:1.5px;color:#8eabc4;font-weight:800}.sidebar nav{padding:5px 11px;display:grid;gap:5px}.sidebar nav button,.sidebar-bottom button{border:0;background:transparent;color:#e6f0f8;text-align:left;padding:13px 14px;border-radius:9px;font-size:13px;font-weight:650;display:flex;gap:12px;align-items:center}.sidebar nav button.active,.sidebar nav button:hover{background:#175b88;color:#fff}.nav-icon{width:22px;text-align:center;font-size:17px}.sidebar-bottom{margin-top:auto;padding:14px;border-top:1px solid #ffffff20}.sidebar-bottom button{width:100%;color:#ffb8b8;background:#ffffff0d}
-main{max-width:1250px;margin:0 auto;padding:clamp(15px,3vw,32px)}.view{animation:appear .3s ease}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.login-layout{width:100%;max-width:1020px;min-height:560px;margin:25px auto;display:grid;grid-template-columns:1fr 430px;background:#fff;border-radius:17px;overflow:hidden;box-shadow:0 18px 55px #102b461a;border:1px solid #e8edf3}.welcome-panel{background:linear-gradient(145deg,#102b46,#164e75 75%,#175b88);color:white;padding:55px 45px;display:flex;align-items:center;position:relative;overflow:hidden}.welcome-panel:before,.welcome-panel:after{content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%}.welcome-panel:before{width:330px;height:330px;right:-130px;top:-100px}.welcome-panel:after{width:250px;height:250px;right:-75px;bottom:-125px;border-color:#c99a3240}.welcome-content{position:relative;z-index:1}.welcome-tag{display:inline-block;border:1px solid #ffffff40;color:#e9c978;border-radius:30px;padding:8px 13px;font-size:10px;font-weight:700;letter-spacing:1.5px;margin-bottom:25px}.welcome-panel h1{font-size:clamp(30px,4vw,43px);line-height:1.15;font-weight:900;margin-bottom:20px}.welcome-panel h1 span{color:#e3bd64}.welcome-panel p{color:#d4e0eb;font-size:14px;line-height:1.9;max-width:390px}.welcome-divider{width:55px;height:3px;background:var(--gold);margin:28px 0;border-radius:5px}.welcome-note{font-size:11px;color:#b9cddd;line-height:1.8}
-.form-panel{padding:45px 38px;display:flex;flex-direction:column;justify-content:center}.form-logo{text-align:center;margin-bottom:20px}.form-logo img{width:76px;height:76px;object-fit:contain}.form-panel h2{color:var(--navy);font-size:23px;text-align:center;font-weight:900}.form-description{color:var(--muted);font-size:12px;text-align:center;line-height:1.7;margin:10px 0 25px}.field{margin-bottom:16px}.field label,label{display:block;font-size:11px;font-weight:800;color:var(--navy);margin-bottom:8px;letter-spacing:.3px}.field input,input,select{width:100%;height:46px;border:1px solid var(--border);background:#fbfcfe;border-radius:8px;padding:0 13px;font-size:13px;color:#24364a;outline:none}.field input:focus,input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #175b8818;background:#fff}.input-wrap{position:relative}.password-input{padding-right:75px!important}.show-password{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--blue);font-size:11px;font-weight:800}.submit-btn{width:100%;height:48px;border:0;border-radius:8px;background:var(--navy);color:#fff;font-size:12px;font-weight:800;margin-top:5px}.submit-btn:hover{background:var(--blue)}.submit-btn:disabled{opacity:.6;cursor:wait}.message{display:none;padding:12px 14px;border-radius:8px;font-size:12px;line-height:1.6;margin:0 0 15px}.message.error{display:block;color:#9b2929;background:#fff0f0;border:1px solid #f1cccc}.message.success{display:block;color:#17643b;background:#eaf7ef;border:1px solid #c7e8d2}.security-note{text-align:center;color:var(--muted);font-size:10px;margin-top:20px}
-#welcomeAnimation{display:none;position:fixed;inset:0;z-index:10000;background:radial-gradient(ellipse at center,#175b8859,transparent 65%),linear-gradient(140deg,#07192b,#102b46,#07192b);overflow:hidden;align-items:center;justify-content:center}#welcomeAnimation.active{display:flex}.welcome-lights{position:absolute;inset:0;background:linear-gradient(90deg,transparent,#00bfff15,transparent);animation:lightMove 3s linear infinite}@keyframes lightMove{from{transform:translateX(-100%)}to{transform:translateX(100%)}}.welcome-track{position:relative;width:100%;overflow:hidden;min-height:210px;display:flex;align-items:center;justify-content:center}#welcomeText{position:absolute;left:0;transform:translateX(-110%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:max-content;max-width:94%;white-space:normal;color:#fff;font-size:clamp(28px,5.5vw,65px);font-weight:900;letter-spacing:2px;text-align:center;text-shadow:0 0 8px #00bfff,0 0 20px #00bfff,0 0 45px #008cff;animation:welcomeJourney 5.5s ease-in-out forwards}#welcomeText .welcome-heading{color:#fff}#welcomeText .welcome-name{color:#00c8ff;font-size:.72em;max-width:90vw;overflow-wrap:anywhere;text-shadow:0 0 8px #00bfff,0 0 22px #008cff}@keyframes welcomeJourney{0%{left:0;transform:translateX(-110%)}30%{left:50%;transform:translateX(-50%)}63%{left:50%;transform:translateX(-50%)}100%{left:110%;transform:translateX(0)}}.welcome-small{position:absolute;bottom:16%;color:#a8dfff;font-size:10px;letter-spacing:3px;text-align:center;width:100%}
-.profile-card{background:#081b2e;border:1px solid #00bfff55;border-radius:16px;overflow:hidden;box-shadow:0 0 15px #00bfff20,0 15px 45px #0002}.profile-banner{min-height:155px;background:radial-gradient(circle at 80% 20%,#00bfff30,transparent 40%),linear-gradient(110deg,#102b46,#0b3655);padding:27px 32px;display:flex;align-items:center;gap:18px;border-bottom:1px solid #00bfff33}.profile-logo{width:78px;height:78px;object-fit:contain;background:#fff;border-radius:12px;padding:6px}.profile-banner h2{color:#fff;font-size:clamp(20px,3vw,29px);font-weight:900;text-shadow:0 0 14px #00bfff80}.profile-banner p{color:#9ddfff;font-size:10px;margin-top:7px;letter-spacing:1.5px;font-weight:700}.profile-content{padding:clamp(18px,3vw,32px)}.profile-section-title{color:#fff;font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:18px}.profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.profile-item{background:#00bfff0e;border:1px solid #00bfff33;border-radius:10px;padding:17px;min-width:0}.profile-item label{color:#83a9c1;font-size:9px;letter-spacing:1.2px;margin-bottom:10px}.profile-item strong{display:block;color:var(--neon2);font-size:clamp(12px,1.5vw,16px);line-height:1.5;overflow-wrap:anywhere;text-shadow:0 0 5px #00bfffaa,0 0 15px #00bfff4d}.profile-footer{margin-top:23px;padding-top:19px;border-top:1px solid #00bfff29;display:flex;justify-content:space-between;align-items:center;gap:12px}.profile-status{color:#7ee7b1;font-size:10px;font-weight:700}.logout-btn,.secondary-btn{background:transparent;border:1px solid #00bfff66;color:#6edcff;border-radius:7px;padding:10px 16px;font-size:10px;font-weight:800}.logout-btn:hover,.secondary-btn:hover{background:#00bfff20}
-.panel{background:#fff;border:1px solid var(--border);border-radius:14px;padding:clamp(16px,2.5vw,25px);margin-bottom:18px;box-shadow:0 8px 28px #102b460c}.panel h2{font-size:18px;color:var(--navy);margin-bottom:9px}.muted{font-size:12px;color:var(--muted);line-height:1.65}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid2>div{min-width:0}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 15px;margin-top:16px}.form-grid>div{min-width:0}.form-grid input,.form-grid select{margin-top:7px}.action-btn{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:12px 17px;font-size:12px;font-weight:800}.action-btn.gold{background:var(--gold);color:#1b2d40}.action-btn.red{background:var(--red)}.action-btn.green{background:var(--green)}.action-btn.gray{background:#64748b}.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.notice{padding:13px 15px;border-radius:9px;background:#fff7e5;border:1px solid #f3e1b7;color:#765315;font-size:11px;line-height:1.6;margin:13px 0}.result{margin-top:13px}.filter-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:11px;margin:16px 0}.worker-list{display:grid;gap:8px}.worker-row{width:100%;border:1px solid var(--border);background:#fff;border-radius:10px;padding:10px 13px;display:flex;align-items:center;gap:13px;text-align:left;color:#24364a;transition:.18s}.worker-row:hover{border-color:#175b88;box-shadow:0 4px 15px #175b8814;transform:translateY(-1px)}.worker-row img{width:48px;height:48px;object-fit:cover;border-radius:50%;background:#edf2f7;border:1px solid var(--border);flex-shrink:0}.worker-row strong{display:block;color:var(--navy);font-size:13px}.worker-row small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.empty{padding:25px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--border);border-radius:10px}.detail-head{display:flex;align-items:center;gap:16px;margin:16px 0}.detail-head img{width:92px;height:92px;object-fit:cover;border-radius:13px;border:2px solid #dce6ef;background:#f4f7fa}.detail-head h3{color:var(--navy);font-size:18px}.detail-head p{color:var(--muted);font-size:11px;margin-top:5px}.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.detail-field{padding:13px;background:#f6f9fc;border:1px solid #e8eef4;border-radius:9px;min-width:0}.detail-field small{display:block;color:#77889a;font-size:9px;font-weight:800;letter-spacing:.7px;margin-bottom:7px}.detail-field b{font-size:12px;color:#24364a;overflow-wrap:anywhere}.status-line{padding:11px 13px;border-radius:8px;background:#f1f5f9;color:#3c5268;font-size:11px;margin:14px 0}.footer{text-align:center;color:#94a1ae;font-size:10px;padding:20px}
-@media(max-width:800px){.login-layout{max-width:500px;grid-template-columns:1fr}.welcome-panel{padding:32px}.welcome-panel h1{font-size:30px}.welcome-panel p{font-size:12px}.form-panel{padding:35px 28px}.profile-grid{grid-template-columns:1fr}.filter-grid{grid-template-columns:1fr 1fr}.filter-grid input{grid-column:1/-1}}
-@media(max-width:520px){header{height:66px;padding:8px 12px;gap:9px}.brand img{width:40px;height:40px}.brand-name{font-size:11px}.brand-subtitle{font-size:8px}.header-label{font-size:9px}.menu-toggle{width:39px;height:39px}.login-layout{margin:14px auto}.welcome-panel{padding:27px 23px}.form-panel{padding:29px 21px}.form-grid,.grid2,.detail-grid{grid-template-columns:1fr}.profile-banner{flex-direction:column;text-align:center;padding:22px}.profile-footer{flex-direction:column;align-items:stretch;text-align:center}.logout-btn{width:100%}.filter-grid{grid-template-columns:1fr}.filter-grid input{grid-column:auto}.worker-row{padding:9px}.worker-row img{width:43px;height:43px}.welcome-small{font-size:8px;letter-spacing:1.5px}}
-@media(prefers-reduced-motion:reduce){.welcome-lights{animation:none}*{scroll-behavior:auto!important}}
+header{
+height:76px;background:#fff;border-bottom:1px solid var(--border);
+padding:10px clamp(14px,4vw,45px);display:flex;align-items:center;
+gap:14px;position:sticky;top:0;z-index:100;
+box-shadow:0 3px 16px #102b4610
+}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand img{width:48px;height:48px;object-fit:contain}
+.brand-name{font-size:15px;font-weight:900;color:var(--navy)}
+.brand-subtitle{font-size:9px;color:var(--muted);letter-spacing:1.4px;margin-top:3px}
+.header-label{margin-left:auto;font-size:11px;font-weight:800;letter-spacing:1px;color:var(--navy)}
+.menu-toggle{
+width:43px;height:43px;border:0;border-radius:10px;background:var(--navy);
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+gap:5px;flex-shrink:0
+}
+.menu-toggle span{width:21px;height:2px;background:#fff;border-radius:4px}
+.menu-overlay{
+position:fixed;inset:0;background:#07192b99;z-index:190;
+opacity:0;visibility:hidden;transition:.25s
+}
+.sidebar{
+position:fixed;top:0;bottom:0;left:0;width:min(310px,86vw);
+background:linear-gradient(180deg,#102b46,#07192b);z-index:200;color:white;
+transform:translateX(-105%);transition:transform .28s;
+display:flex;flex-direction:column;overflow-y:auto;box-shadow:15px 0 45px #0003
+}
+body.menu-open .sidebar{transform:translateX(0)}
+body.menu-open .menu-overlay{opacity:1;visibility:visible}
+.sidebar-head{
+display:flex;align-items:center;gap:12px;padding:24px 18px;
+border-bottom:1px solid #ffffff20
+}
+.sidebar-head img{
+width:48px;height:48px;object-fit:contain;background:#fff;
+border-radius:10px;padding:4px
+}
+.sidebar-head strong{font-size:13px}
+.sidebar-head small{display:block;color:#a9c0d5;font-size:10px;margin-top:4px}
+.sidebar-label{
+padding:20px 19px 8px;font-size:10px;letter-spacing:1.5px;
+color:#8eabc4;font-weight:800
+}
+.sidebar nav{padding:5px 11px;display:grid;gap:5px}
+.sidebar nav button,.sidebar-bottom button{
+border:0;background:transparent;color:#e6f0f8;text-align:left;
+padding:13px 14px;border-radius:9px;font-size:13px;font-weight:650;
+display:flex;gap:12px;align-items:center
+}
+.sidebar nav button.active,.sidebar nav button:hover{background:#175b88;color:#fff}
+.nav-icon{width:22px;text-align:center;font-size:17px}
+.sidebar-bottom{margin-top:auto;padding:14px;border-top:1px solid #ffffff20}
+.sidebar-bottom button{
+width:100%;color:#ffb8b8;background:#ffffff0d
+}
+main{max-width:1250px;margin:0 auto;padding:clamp(15px,3vw,32px)}
+.view{animation:appear .3s ease}
+@keyframes appear{
+from{opacity:0;transform:translateY(8px)}
+to{opacity:1;transform:translateY(0)}
+}
+.login-layout{
+width:100%;max-width:1020px;min-height:560px;margin:25px auto;
+display:grid;grid-template-columns:1fr 430px;background:#fff;
+border-radius:17px;overflow:hidden;box-shadow:0 18px 55px #102b461a;
+border:1px solid #e8edf3
+}
+.welcome-panel{
+background:linear-gradient(145deg,#102b46,#164e75 75%,#175b88);
+color:white;padding:55px 45px;display:flex;align-items:center;position:relative;overflow:hidden
+}
+.welcome-panel:before,.welcome-panel:after{
+content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%
+}
+.welcome-panel:before{width:330px;height:330px;right:-130px;top:-100px}
+.welcome-panel:after{
+width:250px;height:250px;right:-75px;bottom:-125px;border-color:#c99a3240
+}
+.welcome-content{position:relative;z-index:1}
+.welcome-tag{
+display:inline-block;border:1px solid #ffffff40;color:#e9c978;
+border-radius:30px;padding:8px 13px;font-size:10px;font-weight:700;
+letter-spacing:1.5px;margin-bottom:25px
+}
+.welcome-panel h1{
+font-size:clamp(30px,4vw,43px);line-height:1.15;
+font-weight:900;margin-bottom:20px
+}
+.welcome-panel h1 span{color:#e3bd64}
+.welcome-panel p{
+color:#d4e0eb;font-size:14px;line-height:1.9;max-width:390px
+}
+.welcome-divider{
+width:55px;height:3px;background:var(--gold);
+margin:28px 0;border-radius:5px
+}
+.welcome-note{font-size:11px;color:#b9cddd;line-height:1.8}
+.form-panel{
+padding:45px 38px;display:flex;flex-direction:column;justify-content:center
+}
+.form-logo{text-align:center;margin-bottom:20px}
+.form-logo img{width:76px;height:76px;object-fit:contain}
+.form-panel h2{color:var(--navy);font-size:23px;text-align:center;font-weight:900}
+.form-description{
+color:var(--muted);font-size:12px;text-align:center;
+line-height:1.7;margin:10px 0 25px
+}
+.field{margin-bottom:16px}
+.field label,label{
+display:block;font-size:11px;font-weight:800;color:var(--navy);
+margin-bottom:8px;letter-spacing:.3px
+}
+.field input,input,select{
+width:100%;height:46px;border:1px solid var(--border);
+background:#fbfcfe;border-radius:8px;padding:0 13px;
+font-size:13px;color:#24364a;outline:none
+}
+.field input:focus,input:focus,select:focus{
+border-color:var(--blue);box-shadow:0 0 0 3px #175b8818;background:#fff
+}
+.input-wrap{position:relative}
+.password-input{padding-right:75px!important}
+.show-password{
+position:absolute;right:8px;top:50%;transform:translateY(-50%);
+border:0;background:none;color:var(--blue);font-size:11px;font-weight:800
+}
+.submit-btn{
+width:100%;height:48px;border:0;border-radius:8px;background:var(--navy);
+color:#fff;font-size:12px;font-weight:800;margin-top:5px
+}
+.submit-btn:hover{background:var(--blue)}
+.submit-btn:disabled{opacity:.6;cursor:wait}
+.message{
+display:none;padding:12px 14px;border-radius:8px;font-size:12px;
+line-height:1.6;margin:0 0 15px
+}
+.message.error{
+display:block;color:#9b2929;background:#fff0f0;border:1px solid #f1cccc
+}
+.message.success{
+display:block;color:#17643b;background:#eaf7ef;border:1px solid #c7e8d2
+}
+.security-note{text-align:center;color:var(--muted);font-size:10px;margin-top:20px}
+
+#welcomeAnimation{
+display:none;position:fixed;inset:0;z-index:10000;
+background:radial-gradient(ellipse at center,#175b8859,transparent 65%),
+linear-gradient(140deg,#07192b,#102b46,#07192b);
+overflow:hidden;align-items:center;justify-content:center
+}
+#welcomeAnimation.active{display:flex}
+.welcome-lights{
+position:absolute;inset:0;
+background:linear-gradient(90deg,transparent,#00bfff15,transparent);
+animation:lightMove 3s linear infinite
+}
+@keyframes lightMove{
+from{transform:translateX(-100%)}
+to{transform:translateX(100%)}
+}
+.welcome-track{
+position:relative;width:100%;overflow:hidden;min-height:210px;
+display:flex;align-items:center;justify-content:center
+}
+#welcomeText{
+position:absolute;left:0;transform:translateX(-110%);
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+gap:12px;width:max-content;max-width:94%;white-space:normal;color:#fff;
+font-size:clamp(28px,5.5vw,65px);font-weight:900;letter-spacing:2px;
+text-align:center;text-shadow:0 0 8px #00bfff,0 0 20px #00bfff,0 0 45px #008cff;
+animation:welcomeJourney 5.5s ease-in-out forwards
+}
+#welcomeText .welcome-heading{color:#fff}
+#welcomeText .welcome-name{
+color:#00c8ff;font-size:.72em;max-width:90vw;overflow-wrap:anywhere;
+text-shadow:0 0 8px #00bfff,0 0 22px #008cff
+}
+@keyframes welcomeJourney{
+0%{left:0;transform:translateX(-110%)}
+30%{left:50%;transform:translateX(-50%)}
+63%{left:50%;transform:translateX(-50%)}
+100%{left:110%;transform:translateX(0)}
+}
+.welcome-small{
+position:absolute;bottom:16%;color:#a8dfff;font-size:10px;
+letter-spacing:3px;text-align:center;width:100%
+}
+.profile-card{
+background:#081b2e;border:1px solid #00bfff55;border-radius:16px;
+overflow:hidden;box-shadow:0 0 15px #00bfff20,0 15px 45px #0002
+}
+.profile-banner{
+min-height:155px;
+background:radial-gradient(circle at 80% 20%,#00bfff30,transparent 40%),
+linear-gradient(110deg,#102b46,#0b3655);
+padding:27px 32px;display:flex;align-items:center;gap:18px;
+border-bottom:1px solid #00bfff33
+}
+.profile-logo{
+width:78px;height:78px;object-fit:contain;background:#fff;
+border-radius:12px;padding:6px
+}
+.profile-banner h2{
+color:#fff;font-size:clamp(20px,3vw,29px);font-weight:900;
+text-shadow:0 0 14px #00bfff80
+}
+.profile-banner p{
+color:#9ddfff;font-size:10px;margin-top:7px;
+letter-spacing:1.5px;font-weight:700
+}
+.profile-content{padding:clamp(18px,3vw,32px)}
+.profile-section-title{
+color:#fff;font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:18px
+}
+.profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.profile-item{
+background:#00bfff0e;border:1px solid #00bfff33;
+border-radius:10px;padding:17px;min-width:0
+}
+.profile-item label{
+color:#83a9c1;font-size:9px;letter-spacing:1.2px;margin-bottom:10px
+}
+.profile-item strong{
+display:block;color:var(--neon2);
+font-size:clamp(12px,1.5vw,16px);line-height:1.5;
+overflow-wrap:anywhere;text-shadow:0 0 5px #00bfffaa,0 0 15px #00bfff4d
+}
+.profile-footer{
+margin-top:23px;padding-top:19px;border-top:1px solid #00bfff29;
+display:flex;justify-content:space-between;align-items:center;gap:12px
+}
+.profile-status{color:#7ee7b1;font-size:10px;font-weight:700}
+.logout-btn,.secondary-btn{
+background:transparent;border:1px solid #00bfff66;color:#6edcff;
+border-radius:7px;padding:10px 16px;font-size:10px;font-weight:800
+}
+.logout-btn:hover,.secondary-btn:hover{background:#00bfff20}
+.panel{
+background:#fff;border:1px solid var(--border);border-radius:14px;
+padding:clamp(16px,2.5vw,25px);margin-bottom:18px;
+box-shadow:0 8px 28px #102b460c
+}
+.panel h2{font-size:18px;color:var(--navy);margin-bottom:9px}
+.muted{font-size:12px;color:var(--muted);line-height:1.65}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid2>div{min-width:0}
+.form-grid{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px 15px;margin-top:16px
+}
+.form-grid>div{min-width:0}
+.form-grid input,.form-grid select{margin-top:7px}
+.action-btn{
+border:0;background:var(--blue);color:#fff;border-radius:8px;
+padding:12px 17px;font-size:12px;font-weight:800
+}
+.action-btn.gold{background:var(--gold);color:#1b2d40}
+.action-btn.red{background:var(--red)}
+.action-btn.green{background:var(--green)}
+.action-btn.gray{background:#64748b}
+.action-btn:disabled{opacity:.45;cursor:not-allowed}
+.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.notice{
+padding:13px 15px;border-radius:9px;background:#fff7e5;
+border:1px solid #f3e1b7;color:#765315;font-size:11px;
+line-height:1.6;margin:13px 0
+}
+.result{margin-top:13px}
+.filter-grid{
+display:grid;grid-template-columns:1.4fr 1fr 1fr;
+gap:11px;margin:16px 0
+}
+.worker-list{display:grid;gap:8px}
+.worker-row{
+width:100%;border:1px solid var(--border);background:#fff;
+border-radius:10px;padding:10px 13px;display:flex;
+align-items:center;gap:13px;text-align:left;color:#24364a;transition:.18s
+}
+.worker-row:hover{
+border-color:#175b88;box-shadow:0 4px 15px #175b8814;transform:translateY(-1px)
+}
+.worker-row img{
+width:48px;height:48px;object-fit:cover;border-radius:50%;
+background:#edf2f7;border:1px solid var(--border);flex-shrink:0
+}
+.worker-row strong{display:block;color:var(--navy);font-size:13px}
+.worker-row small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.empty{
+padding:25px;text-align:center;color:var(--muted);font-size:12px;
+border:1px dashed var(--border);border-radius:10px
+}
+.detail-head{display:flex;align-items:center;gap:16px;margin:16px 0}
+.detail-head img{
+width:92px;height:92px;object-fit:cover;border-radius:13px;
+border:2px solid #dce6ef;background:#f4f7fa
+}
+.detail-head h3{color:var(--navy);font-size:18px}
+.detail-head p{color:var(--muted);font-size:11px;margin-top:5px}
+.detail-grid{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;margin:16px 0
+}
+.detail-field{
+padding:13px;background:#f6f9fc;border:1px solid #e8eef4;
+border-radius:9px;min-width:0
+}
+.detail-field small{
+display:block;color:#77889a;font-size:9px;font-weight:800;
+letter-spacing:.7px;margin-bottom:7px
+}
+.detail-field b{font-size:12px;color:#24364a;overflow-wrap:anywhere}
+.status-line{
+padding:11px 13px;border-radius:8px;background:#f1f5f9;
+color:#3c5268;font-size:11px;margin:14px 0
+}
+.footer{text-align:center;color:#94a1ae;font-size:10px;padding:20px}
+@media(max-width:800px){
+.login-layout{max-width:500px;grid-template-columns:1fr}
+.welcome-panel{padding:32px}
+.welcome-panel h1{font-size:30px}
+.welcome-panel p{font-size:12px}
+.form-panel{padding:35px 28px}
+.profile-grid{grid-template-columns:1fr}
+.filter-grid{grid-template-columns:1fr 1fr}
+.filter-grid input{grid-column:1/-1}
+}
+@media(max-width:520px){
+header{height:66px;padding:8px 12px;gap:9px}
+.brand img{width:40px;height:40px}
+.brand-name{font-size:11px}
+.brand-subtitle{font-size:8px}
+.header-label{font-size:9px}
+.menu-toggle{width:39px;height:39px}
+.login-layout{margin:14px auto}
+.welcome-panel{padding:27px 23px}
+.form-panel{padding:29px 21px}
+.form-grid,.grid2,.detail-grid{grid-template-columns:1fr}
+.profile-banner{flex-direction:column;text-align:center;padding:22px}
+.profile-footer{flex-direction:column;align-items:stretch;text-align:center}
+.logout-btn{width:100%}
+.filter-grid{grid-template-columns:1fr}
+.filter-grid input{grid-column:auto}
+.worker-row{padding:9px}
+.worker-row img{width:43px;height:43px}
+.welcome-small{font-size:8px;letter-spacing:1.5px}
+}
+@media(prefers-reduced-motion:reduce){
+.welcome-lights{animation:none}
+*{scroll-behavior:auto!important}
+}
 </style>
 </head>
+
 <body>
 <div class="top-line"></div>
+
 <header id="mainHeader" class="hidden">
- <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" onclick="toggleMenu()"><span></span><span></span><span></span></button>
- <div class="brand"><img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Grupo García Corona"><div><div class="brand-name">GRUPO GARCÍA CORONA</div><div class="brand-subtitle">S.A.S. · CORPORATIVO</div></div></div>
- <div class="header-label">PORTAL DE RRHH</div>
+<button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" onclick="toggleMenu()">
+<span></span><span></span><span></span>
+</button>
+<div class="brand">
+<img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Grupo García Corona">
+<div>
+<div class="brand-name">GRUPO GARCÍA CORONA</div>
+<div class="brand-subtitle">S.A.S. · CORPORATIVO</div>
+</div>
+</div>
+<div class="header-label">PORTAL DE RRHH</div>
 </header>
+
 <div id="menuOverlay" class="menu-overlay" onclick="closeMenu()"></div>
+
 <aside id="sidebar" class="sidebar">
- <div class="sidebar-head"><img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Logo"><div><strong>GRUPO GARCÍA CORONA</strong><small>Recursos Humanos</small></div></div>
- <div class="sidebar-label">MENÚ PRINCIPAL</div>
- <nav>
-  <button class="active" data-page="inicio" onclick="showPage('inicio',this)"><span class="nav-icon">⌂</span>Inicio</button>
-  <button data-page="registro" onclick="showPage('registro',this)"><span class="nav-icon">＋</span>Registrar trabajadores</button>
-  <button data-page="personal" onclick="showPage('personal',this)"><span class="nav-icon">♙</span>Personal</button>
- </nav>
- <div class="sidebar-bottom"><button onclick="logout()"><span class="nav-icon">↪</span>Cerrar sesión</button></div>
+<div class="sidebar-head">
+<img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Logo">
+<div><strong>GRUPO GARCÍA CORONA</strong><small>Recursos Humanos</small></div>
+</div>
+<div class="sidebar-label">MENÚ PRINCIPAL</div>
+<nav>
+<button class="active" data-page="inicio" onclick="showPage('inicio',this)"><span class="nav-icon">⌂</span>Inicio</button>
+<button data-page="registro" onclick="showPage('registro',this)"><span class="nav-icon">＋</span>Registrar trabajadores</button>
+<button data-page="personal" onclick="showPage('personal',this)"><span class="nav-icon">♙</span>Personal</button>
+</nav>
+<div class="sidebar-bottom">
+<button onclick="logout()"><span class="nav-icon">↪</span>Cerrar sesión</button>
+</div>
 </aside>
 
 <section id="loginLayout" class="login-layout">
- <div class="welcome-panel"><div class="welcome-content"><div class="welcome-tag">SISTEMA CORPORATIVO</div><h1>Recursos<br><span>Humanos</span></h1><p>Plataforma institucional para la administración, organización y gestión del capital humano de Grupo García Corona.</p><div class="welcome-divider"></div><div class="welcome-note">Acceso exclusivo para cuentas institucionales previamente autorizadas.<br>La seguridad y confidencialidad de la información son nuestra prioridad.</div></div></div>
- <div class="form-panel"><div class="form-logo"><img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Logotipo corporativo"></div><h2>Iniciar sesión</h2><p class="form-description">Ingresa tus credenciales institucionales para acceder al portal de Recursos Humanos.</p><div id="loginMessage" class="message"></div>
-  <form id="loginForm"><div class="field"><label for="email">CORREO ELECTRÓNICO</label><input id="email" type="email" placeholder="usuario@empresa.com" autocomplete="username" required></div><div class="field"><label for="password">CONTRASEÑA</label><div class="input-wrap"><input id="password" class="password-input" type="password" placeholder="Ingresa tu contraseña" autocomplete="current-password" required><button type="button" class="show-password" id="togglePassword">Mostrar</button></div></div><button type="submit" class="submit-btn" id="loginButton">INGRESAR AL PORTAL</button></form>
-  <div class="security-note">● Acceso protegido y verificado por el sistema</div>
- </div>
+<div class="welcome-panel">
+<div class="welcome-content">
+<div class="welcome-tag">SISTEMA CORPORATIVO</div>
+<h1>Recursos<br><span>Humanos</span></h1>
+<p>Plataforma institucional para la administración, organización y gestión del capital humano de Grupo García Corona.</p>
+<div class="welcome-divider"></div>
+<div class="welcome-note">
+Acceso exclusivo para cuentas institucionales previamente autorizadas.<br>
+La seguridad y confidencialidad de la información son nuestra prioridad.
+</div>
+</div>
+</div>
+
+<div class="form-panel">
+<div class="form-logo">
+<img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Logotipo corporativo">
+</div>
+<h2>Iniciar sesión</h2>
+<p class="form-description">Ingresa tus credenciales institucionales para acceder al portal de Recursos Humanos.</p>
+<div id="loginMessage" class="message"></div>
+
+<form id="loginForm">
+<div class="field">
+<label for="email">CORREO ELECTRÓNICO</label>
+<input id="email" type="email" placeholder="usuario@empresa.com" autocomplete="username" required>
+</div>
+<div class="field">
+<label for="password">CONTRASEÑA</label>
+<div class="input-wrap">
+<input id="password" class="password-input" type="password" placeholder="Ingresa tu contraseña" autocomplete="current-password" required>
+<button type="button" class="show-password" id="togglePassword">Mostrar</button>
+</div>
+</div>
+<button type="submit" class="submit-btn" id="loginButton">INGRESAR AL PORTAL</button>
+</form>
+<div class="security-note">● Acceso protegido y verificado por el sistema</div>
+</div>
 </section>
 
 <main id="appMain" class="hidden">
- <div id="appMessage" class="message"></div>
- <section id="inicio" class="view">
-  <div class="profile-card"><div class="profile-banner"><img class="profile-logo" src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Grupo García Corona"><div><h2 id="bannerName">TRABAJADOR</h2><p>GRUPO GARCÍA CORONA · RECURSOS HUMANOS</p></div></div>
-   <div class="profile-content"><div class="profile-section-title">INFORMACIÓN INSTITUCIONAL</div><div class="profile-grid">
-    <div class="profile-item"><label>NOMBRE COMPLETO</label><strong id="workerName">Cargando...</strong></div>
-    <div class="profile-item"><label>NÚMERO DE TRABAJADOR</label><strong id="workerNumber">Cargando...</strong></div>
-    <div class="profile-item"><label>CORREO CORPORATIVO</label><strong id="workerEmail">Cargando...</strong></div>
-   </div><div class="profile-footer"><div class="profile-status">SESIÓN INSTITUCIONAL ACTIVA</div><button class="logout-btn" onclick="logout()">CERRAR SESIÓN</button></div></div>
-  </div>
- </section>
+<div id="appMessage" class="message"></div>
 
- <section id="registro" class="view hidden">
-  <div class="panel"><h2>Registrar trabajador</h2><p class="muted">Incorpora un nuevo integrante a Grupo García Corona. El servidor generará el número de trabajador, correo corporativo y folio de seguimiento.</p>
-   <div class="notice">Completa todos los campos. Solo se permiten empresas y áreas activas. Esta sección conserva los campos y la acción <b>register</b> del formulario de Administración General.</div>
-   <div class="form-grid">
-    <div><label for="wName">NOMBRE COMPLETO</label><input id="wName" placeholder="Nombre y apellidos"></div>
-    <div><label for="wEmail">CORREO PERSONAL</label><input id="wEmail" type="email" placeholder="correo@ejemplo.com"></div>
-    <div><label for="wPhone">TELÉFONO PERSONAL</label><input id="wPhone" type="tel" placeholder="Número telefónico"></div>
-    <div><label for="wCompany">EMPRESA</label><select id="wCompany"><option value="">Cargando empresas...</option></select></div>
-    <div><label for="wArea">ÁREA</label><select id="wArea"><option value="">Selecciona primero una empresa</option></select></div>
-    <div><label for="wPosition">PUESTO</label><input id="wPosition" placeholder="Puesto del trabajador"></div>
-    <div><label for="wFolio">FOLIO DE EXPEDIENTE</label><input id="wFolio" placeholder="Folio de expediente"></div>
-   </div>
-   <div class="form-actions"><button class="action-btn gold" id="registerButton" onclick="registerWorker()">REGISTRAR TRABAJADOR</button></div>
-   <div id="registerResult" class="notice result hidden"></div>
-  </div>
- </section>
+<section id="inicio" class="view">
+<div class="profile-card">
+<div class="profile-banner">
+<img class="profile-logo" src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Grupo García Corona">
+<div>
+<h2 id="bannerName">TRABAJADOR</h2>
+<p>GRUPO GARCÍA CORONA · RECURSOS HUMANOS</p>
+</div>
+</div>
+<div class="profile-content">
+<div class="profile-section-title">INFORMACIÓN INSTITUCIONAL</div>
+<div class="profile-grid">
+<div class="profile-item"><label>NOMBRE COMPLETO</label><strong id="workerName">Cargando...</strong></div>
+<div class="profile-item"><label>NÚMERO DE TRABAJADOR</label><strong id="workerNumber">Cargando...</strong></div>
+<div class="profile-item"><label>CORREO CORPORATIVO</label><strong id="workerEmail">Cargando...</strong></div>
+</div>
+<div class="profile-footer">
+<div class="profile-status">SESIÓN INSTITUCIONAL ACTIVA</div>
+<button class="logout-btn" onclick="logout()">CERRAR SESIÓN</button>
+</div>
+</div>
+</div>
+</section>
 
- <section id="personal" class="view hidden">
-  <div id="personalListView" class="panel"><h2>Personal registrado</h2><p class="muted">Busca trabajadores y filtra por empresa o área. Puedes usar cualquiera de los filtros por separado o combinarlos.</p>
-   <div class="filter-grid"><input id="personalSearch" placeholder="Buscar por nombre, número o correo..." oninput="renderPersonal()"><select id="filterCompany" onchange="renderPersonal()"><option value="">Todas las empresas</option></select><select id="filterArea" onchange="renderPersonal()"><option value="">Todas las áreas</option></select></div>
-   <div id="personalCount" class="muted" style="margin-bottom:12px"></div><div id="personalRows" class="worker-list"><div class="empty">Cargando personal...</div></div>
-  </div>
-  <div id="workerDetailView" class="panel hidden"><button class="action-btn gray" onclick="backToPersonal()">← REGRESAR A LA LISTA</button><div id="workerDetailContent"></div></div>
- </section>
- <div class="footer">GRUPO GARCÍA CORONA, S.A.S. · Sistema institucional de Recursos Humanos</div>
+<section id="registro" class="view hidden">
+<div class="panel">
+<h2>Registrar trabajador</h2>
+<p class="muted">Incorpora un nuevo integrante a Grupo García Corona. El servidor generará el número de trabajador, correo corporativo y folio de seguimiento.</p>
+<div class="notice">
+Completa todos los campos. Solo se permiten empresas y áreas activas.
+</div>
+<div class="form-grid">
+<div><label for="wName">NOMBRE COMPLETO</label><input id="wName" placeholder="Nombre y apellidos"></div>
+<div><label for="wEmail">CORREO PERSONAL</label><input id="wEmail" type="email" placeholder="correo@ejemplo.com"></div>
+<div><label for="wPhone">TELÉFONO PERSONAL</label><input id="wPhone" type="tel" placeholder="Número telefónico"></div>
+<div><label for="wCompany">EMPRESA</label><select id="wCompany"><option value="">Cargando empresas...</option></select></div>
+<div><label for="wArea">ÁREA</label><select id="wArea"><option value="">Selecciona primero una empresa</option></select></div>
+<div><label for="wPosition">PUESTO</label><input id="wPosition" placeholder="Puesto del trabajador"></div>
+<div><label for="wFolio">FOLIO DE EXPEDIENTE</label><input id="wFolio" placeholder="Folio de expediente"></div>
+</div>
+<div class="form-actions">
+<button class="action-btn gold" id="registerButton" onclick="registerWorker()">REGISTRAR TRABAJADOR</button>
+</div>
+<div id="registerResult" class="notice result hidden"></div>
+</div>
+</section>
+
+<section id="personal" class="view hidden">
+<div id="personalListView" class="panel">
+<h2>Personal registrado</h2>
+<p class="muted">Busca trabajadores y filtra por empresa o área. Puedes usar cualquiera de los filtros por separado o combinarlos.</p>
+<div class="filter-grid">
+<input id="personalSearch" placeholder="Buscar por nombre, número o correo..." oninput="renderPersonal()">
+<select id="filterCompany" onchange="renderPersonal()"><option value="">Todas las empresas</option></select>
+<select id="filterArea" onchange="renderPersonal()"><option value="">Todas las áreas</option></select>
+</div>
+<div id="personalCount" class="muted" style="margin-bottom:12px"></div>
+<div id="personalRows" class="worker-list"><div class="empty">Cargando personal...</div></div>
+</div>
+
+<div id="workerDetailView" class="panel hidden">
+<button class="action-btn gray" onclick="backToPersonal()">← REGRESAR A LA LISTA</button>
+<div id="workerDetailContent"></div>
+</div>
+</section>
+
+<div class="footer">GRUPO GARCÍA CORONA, S.A.S. · Sistema institucional de Recursos Humanos</div>
 </main>
 
-<div id="welcomeAnimation"><div class="welcome-lights"></div><div class="welcome-track"><div id="welcomeText"><span class="welcome-heading">BIENVENIDO</span><span id="welcomeName" class="welcome-name">TRABAJADOR</span></div></div><div class="welcome-small">GRUPO GARCÍA CORONA · RECURSOS HUMANOS</div></div>
+<div id="welcomeAnimation">
+<div class="welcome-lights"></div>
+<div class="welcome-track">
+<div id="welcomeText">
+<span class="welcome-heading">BIENVENIDO</span>
+<span id="welcomeName" class="welcome-name">TRABAJADOR</span>
+</div>
+</div>
+<div class="welcome-small">GRUPO GARCÍA CORONA · RECURSOS HUMANOS</div>
+</div>
 
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-const SUPABASE_URL="https://ivzvtquprndajglezrgf.supabase.co";
-const SUPABASE_KEY="sb_publishable_YAsSsAsQvoirMY_TqVi65w_V8SJ3gyt";
-const API=SUPABASE_URL+"/functions/v1/ggc-api";
-const sb=createClient(SUPABASE_URL,SUPABASE_KEY);
-const LOGO="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png";
-let currentProfile=null,currentUser=null,workers=[],companies=[],areas=[],loginInProgress=false;
-const $=id=>document.getElementById(id);
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function notify(text,error=false){const el=$("appMessage");el.textContent=text;el.className="message "+(error?"error":"success");el.style.display="block";el.scrollIntoView({behavior:"smooth",block:"nearest"});}
-function loginError(text){const el=$("loginMessage");el.textContent=text;el.className="message error";}
-function clearLoginError(){$("loginMessage").textContent="";$("loginMessage").className="message";}
-async function api(action,data={},privateCall=true){const {data:{session}}=await sb.auth.getSession();const headers={"Content-Type":"application/json","apikey":SUPABASE_KEY};if(privateCall){if(!session)throw Error("La sesión no está activa.");headers.Authorization="Bearer "+session.access_token;}const response=await fetch(API,{method:"POST",headers,body:JSON.stringify({action,...data})});const result=await response.json().catch(()=>({}));if(!response.ok||result.error)throw Error(result.error||result.message||"Error al comunicarse con el servidor.");return result;}
-async function verifyRRHHAccess(){const {data,error}=await sb.rpc("rrhh_verificar_acceso");if(error)throw Error("No fue posible verificar los permisos de RRHH. Revisa la función rrhh_verificar_acceso en Supabase.");if(data!==true)throw Error("Tu cuenta no está autorizada para ingresar a RRHH o su estado está INACTIVO.");}
-async function getMyProfile(user){const {data,error}=await sb.from("trabajadores").select("nombre_completo,numero_trabajador,correo_corporativo").eq("id",user.id).maybeSingle();if(error)throw Error("No se pudo consultar tu expediente. Verifica las políticas RLS de trabajadores.");if(!data)throw Error("No se encontró un expediente vinculado con esta cuenta.");return data;}
-function showLogin(){ $("loginLayout").classList.remove("hidden");$("appMain").classList.add("hidden");$("mainHeader").classList.add("hidden");closeMenu();$("welcomeAnimation").classList.remove("active");}
-function showApp(){ $("loginLayout").classList.add("hidden");$("mainHeader").classList.remove("hidden");$("appMain").classList.remove("hidden");closeMenu(); }
-function displayMyProfile(profile,user){const name=profile.nombre_completo||"Trabajador";$ ("bannerName").textContent=name.toLocaleUpperCase("es-MX");$("workerName").textContent=name;$("workerNumber").textContent=profile.numero_trabajador||"No disponible";$("workerEmail").textContent=profile.correo_corporativo||user.email||"No disponible";}
-function playWelcome(name){return new Promise(resolve=>{const text=$("welcomeText");$("welcomeName").textContent=(name||"TRABAJADOR").toLocaleUpperCase("es-MX");$("welcomeAnimation").classList.add("active");text.style.animation="none";void text.offsetWidth;text.style.animation="welcomeJourney 5.5s ease-in-out forwards";text.addEventListener("animationend",()=>{$("welcomeAnimation").classList.remove("active");resolve();},{once:true});});}
-async function enterRRHH(user){if(loginInProgress)return;loginInProgress=true;try{await verifyRRHHAccess();const profile=await getMyProfile(user);currentUser=user;currentProfile=profile;displayMyProfile(profile,user);await playWelcome(profile.nombre_completo);showApp();await loadDirectoryData();}catch(error){console.error(error);await sb.auth.signOut();showLogin();loginError(error.message||"No fue posible ingresar.");}finally{loginInProgress=false;}}
-$("togglePassword").addEventListener("click",()=>{const visible=$("password").type==="text";$("password").type=visible?"password":"text";$("togglePassword").textContent=visible?"Mostrar":"Ocultar";});
-$("loginForm").addEventListener("submit",async e=>{e.preventDefault();clearLoginError();const email=$("email").value.trim(),password=$("password").value;if(!email||!password)return loginError("Completa tu correo y contraseña.");const button=$("loginButton");button.disabled=true;button.textContent="VERIFICANDO ACCESO...";try{const {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw Error("Credenciales incorrectas. Verifica tu correo y contraseña.");if(!data.user)throw Error("No se pudo identificar tu cuenta.");await enterRRHH(data.user);}catch(error){await sb.auth.signOut();showLogin();loginError(error.message);}finally{button.disabled=false;button.textContent="INGRESAR AL PORTAL";}});
-window.toggleMenu=()=>{document.body.classList.toggle("menu-open");$("menuToggle").setAttribute("aria-expanded",String(document.body.classList.contains("menu-open")));};
-window.closeMenu=()=>{document.body.classList.remove("menu-open");$("menuToggle").setAttribute("aria-expanded","false");};
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu();});
-window.showPage=(id,button)=>{document.querySelectorAll(".view").forEach(v=>v.classList.add("hidden"));$(id).classList.remove("hidden");document.querySelectorAll(".sidebar nav button").forEach(b=>b.classList.remove("active"));if(button)button.classList.add("active");closeMenu();if(id==="personal"){$("personalListView").classList.remove("hidden");$("workerDetailView").classList.add("hidden");renderPersonal();}window.scrollTo({top:0,behavior:"smooth"});};
-window.logout=async()=>{closeMenu();await sb.auth.signOut();currentUser=null;currentProfile=null;$ ("email").value="";$("password").value="";clearLoginError();showLogin();};
-async function loadDirectoryData(){try{const [w,c,a]=await Promise.all([api("list_workers"),api("list_companies"),api("list_areas")]);workers=w.workers||[];companies=c.companies||[];areas=a.areas||[];fillSelectors();renderPersonal();}catch(error){console.error(error);notify("No se pudieron cargar los directorios de personal, empresas y áreas: "+error.message,true);}}
-function fillSelectors(){const companyOptions=companies.map(c=>`<option value="${esc(c.id)}">${esc(c.nombre)}</option>`).join("");$("wCompany").innerHTML='<option value="">Selecciona una empresa</option>'+companyOptions;$("filterCompany").innerHTML='<option value="">Todas las empresas</option>'+companyOptions;$("filterArea").innerHTML='<option value="">Todas las áreas</option>'+areas.map(a=>`<option value="${esc(a.id)}">${esc(a.nombre)}</option>`).join("");}
-$("wCompany").addEventListener("change",()=>{const companyId=$("wCompany").value;const filtered=areas.filter(a=>a.empresa_id===companyId&&a.activa!==false);$("wArea").innerHTML='<option value="">Selecciona un área</option>'+filtered.map(a=>`<option value="${esc(a.id)}">${esc(a.nombre)}</option>`).join("");});
-window.registerWorker=async()=>{const payload={nombre_completo:$("wName").value.trim(),correo_personal:$("wEmail").value.trim(),telefono_personal:$("wPhone").value.trim(),empresa_id:$("wCompany").value,area_id:$("wArea").value,puesto:$("wPosition").value.trim(),folio_expediente:$("wFolio").value.trim()};if(Object.values(payload).some(x=>!x)){notify("Completa todos los campos del trabajador.",true);return;}const button=$("registerButton");button.disabled=true;button.textContent="REGISTRANDO...";try{const r=await api("register",{data:payload});const box=$("registerResult");box.classList.remove("hidden");box.innerHTML=`Trabajador registrado correctamente.<br>Número: <b>${esc(r.numero_trabajador||r.worker?.numero_trabajador||"Consulta el directorio")}</b><br>Correo: <b>${esc(r.correo_corporativo||r.worker?.correo_corporativo||"")}</b><br>Folio: <b>${esc(r.folio_seguimiento||r.worker?.folio_seguimiento||"")}</b>`;notify("Registro completado.");["wName","wEmail","wPhone","wPosition","wFolio"].forEach(id=>$(id).value="");$("wCompany").value="";$("wArea").innerHTML='<option value="">Selecciona primero una empresa</option>';await loadDirectoryData();}catch(error){notify(error.message,true);}finally{button.disabled=false;button.textContent="REGISTRAR TRABAJADOR";}};
-window.renderPersonal=()=>{const q=$("personalSearch").value.trim().toLocaleLowerCase("es-MX"),co=$("filterCompany").value,ar=$("filterArea").value;const list=workers.filter(w=>(!co||String(w.empresa_id)===co)&&(!ar||String(w.area_id)===ar)&&(!q||[w.nombre_completo,w.numero_trabajador,w.correo_corporativo].some(v=>String(v||"").toLocaleLowerCase("es-MX").includes(q))));$("personalCount").textContent=`${list.length} trabajador(es) encontrado(s)`;$("personalRows").innerHTML=list.length?list.map(w=>`<button class="worker-row" onclick="openWorker('${esc(w.id)}')"><img src="${esc(w.foto_url||LOGO)}" alt="Foto" onerror="this.src='${LOGO}'"><span><strong>${esc(w.nombre_completo||"Sin nombre")}</strong><small>Número de trabajador: ${esc(w.numero_trabajador||"No disponible")}</small></span></button>`).join(""):'<div class="empty">No se encontraron trabajadores con esos criterios.</div>';};
-window.backToPersonal=()=>{$("workerDetailView").classList.add("hidden");$("personalListView").classList.remove("hidden");};
-function detailField(label,value){return `<div class="detail-field"><small>${esc(label)}</small><b>${esc(value||"—")}</b></div>`;}
-window.openWorker=async id=>{try{$("personalListView").classList.add("hidden");$("workerDetailView").classList.remove("hidden");$("workerDetailContent").innerHTML='<div class="empty">Consultando expediente del trabajador...</div>';const r=await api("director_worker_detail",{trabajador_id:id});const w=r.worker||{};const estado=w.estado_laboral||"ACTIVO";const isActive=estado!=="INACTIVO";const isRetired=estado==="JUBILADO";$("workerDetailContent").innerHTML=`<div class="detail-head"><img src="${esc(w.foto_url||LOGO)}" alt="Fotografía" onerror="this.src='${LOGO}'"><div><h3>${esc(w.nombre_completo||"Trabajador")}</h3><p>Expediente de personal · ${esc(w.numero_trabajador||"Sin número")}</p></div></div><div class="status-line">Estado laboral: <b>${esc(estado)}</b> · Perfil: <b>${isActive?"ACTIVO":"INACTIVO"}</b></div><div class="detail-grid">${detailField("UUID",w.id)}${detailField("Número de trabajador",w.numero_trabajador)}${detailField("Correo corporativo",w.correo_corporativo)}${detailField("Correo personal",w.correo_personal)}${detailField("Teléfono personal",w.telefono_personal)}${detailField("Empresa",w.empresa_nombre)}${detailField("Área",w.area_nombre)}${detailField("Puesto",w.puesto)}${detailField("Folio de expediente",w.folio_expediente)}${detailField("Folio de seguimiento",w.folio_seguimiento)}${detailField("Fecha de registro",w.fecha_registro)}${detailField("Primer acceso completado",w.primer_acceso_completado?"Sí":"No")}${detailField("Fecha de baja",w.fecha_baja)}${detailField("Fecha de jubilación",w.fecha_jubilacion)}</div><h3 style="font-size:13px;color:var(--navy);margin:18px 0 8px">SISTEMAS CON ACCESO</h3><p class="muted">${(r.systems||[]).map(x=>esc(x.nombre)).join(", ")||"No hay sistemas adicionales vinculados."}</p><div class="form-actions"><button class="action-btn red" onclick="changeWorkerStatus('${esc(w.id)}','INACTIVO')" ${estado==="INACTIVO"?"disabled":""}>DESACTIVAR PERFIL</button><button class="action-btn gold" onclick="changeWorkerStatus('${esc(w.id)}','JUBILADO')" ${isRetired?"disabled":""}>MARCAR COMO JUBILADO</button>${estado!=="ACTIVO"?`<button class="action-btn green" onclick="changeWorkerStatus('${esc(w.id)}','ACTIVO')">REACTIVAR PERFIL</button>`:""}</div>`;}catch(error){$("workerDetailContent").innerHTML=`<div class="empty">No fue posible consultar el expediente: ${esc(error.message)}</div>`;}};
-window.changeWorkerStatus=async(id,status)=>{const labels={INACTIVO:"desactivar el perfil",JUBILADO:"marcar como personal jubilado",ACTIVO:"reactivar el perfil"};if(!confirm(`¿Confirmas ${labels[status]}? El cambio se guardará en Supabase.`))return;try{const {error}=await sb.rpc("rrhh_actualizar_estado_trabajador",{p_trabajador_id:id,p_estado:status});if(error)throw error;notify("Estado del trabajador actualizado correctamente.");await loadDirectoryData();await openWorker(id);}catch(error){notify("No se pudo guardar el estado. Verifica que hayas ejecutado el SQL de actualización de estados RRHH. Detalle: "+error.message,true);}};
-async function restoreSession(){const {data,error}=await sb.auth.getSession();if(error||!data.session){showLogin();return;}await enterRRHH(data.session.user);}
-sb.auth.onAuthStateChange(event=>{if(event==="SIGNED_OUT")showLogin();});
+
+const SUPABASE_URL = "https://ivzvtquprndajglezrgf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_YAsSsAsQvoirMY_TqVi65w_V8SJ3gyt";
+const API = SUPABASE_URL + "/functions/v1/rrhh-api";
+
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const LOGO = "https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png";
+
+let currentProfile = null;
+let currentUser = null;
+let workers = [];
+let companies = [];
+let areas = [];
+let loginInProgress = false;
+
+const $ = id => document.getElementById(id);
+
+function esc(v){
+return String(v ?? "").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+}
+
+function notify(text,error=false){
+const el=$("appMessage");
+el.textContent=text;
+el.className="message "+(error?"error":"success");
+el.style.display="block";
+el.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function loginError(text){
+const el=$("loginMessage");
+el.textContent=text;
+el.className="message error";
+}
+
+function clearLoginError(){
+$("loginMessage").textContent="";
+$("loginMessage").className="message";
+}
+
+// =====================================================
+// CONEXIÓN CON LA NUEVA EDGE FUNCTION rrhh-api
+// =====================================================
+
+async function api(action,data={},privateCall=true){
+const {data:{session}}=await sb.auth.getSession();
+
+const headers={
+"Content-Type":"application/json",
+"apikey":SUPABASE_KEY
+};
+
+if(privateCall){
+if(!session)throw Error("La sesión no está activa.");
+headers.Authorization="Bearer "+session.access_token;
+}
+
+const response=await fetch(API,{
+method:"POST",
+headers,
+body:JSON.stringify({action,...data})
+});
+
+const result=await response.json().catch(()=>({}));
+
+if(!response.ok || result.error){
+throw Error(result.error||result.message||"Error al comunicarse con rrhh-api.");
+}
+
+return result;
+}
+
+// =====================================================
+// LOGIN Y AUTORIZACIÓN
+// La autorización real se valida en rrhh-api.
+// No se depende de la RPC anterior.
+// =====================================================
+
+async function loadInitialData(){
+const [w,c,a]=await Promise.all([
+api("list_workers"),
+api("list_companies"),
+api("list_areas")
+]);
+
+workers=w.workers||[];
+companies=c.companies||[];
+areas=a.areas||[];
+
+fillSelectors();
+renderPersonal();
+
+return workers;
+}
+
+function showLogin(){
+$("loginLayout").classList.remove("hidden");
+$("appMain").classList.add("hidden");
+$("mainHeader").classList.add("hidden");
+closeMenu();
+$("welcomeAnimation").classList.remove("active");
+}
+
+function showApp(){
+$("loginLayout").classList.add("hidden");
+$("mainHeader").classList.remove("hidden");
+$("appMain").classList.remove("hidden");
+closeMenu();
+}
+
+function displayMyProfile(profile,user){
+const name=profile.nombre_completo||"Trabajador";
+
+$("bannerName").textContent=name.toLocaleUpperCase("es-MX");
+$("workerName").textContent=name;
+$("workerNumber").textContent=profile.numero_trabajador||"No disponible";
+$("workerEmail").textContent=profile.correo_corporativo||user.email||"No disponible";
+}
+
+function playWelcome(name){
+return new Promise(resolve=>{
+const text=$("welcomeText");
+
+$("welcomeName").textContent=(name||"TRABAJADOR").toLocaleUpperCase("es-MX");
+$("welcomeAnimation").classList.add("active");
+
+text.style.animation="none";
+void text.offsetWidth;
+text.style.animation="welcomeJourney 5.5s ease-in-out forwards";
+
+text.addEventListener("animationend",()=>{
+$("welcomeAnimation").classList.remove("active");
+resolve();
+},{once:true});
+});
+}
+
+async function enterRRHH(user){
+if(loginInProgress)return;
+
+loginInProgress=true;
+
+try{
+// La primera llamada protegida verifica el JWT y la autorización RRHH.
+const loadedWorkers=await loadInitialData();
+
+const profile=loadedWorkers.find(w=>w.id===user.id);
+
+if(!profile){
+throw Error("Tu cuenta está autorizada, pero no se encontró un expediente de trabajador vinculado con este UUID.");
+}
+
+currentUser=user;
+currentProfile=profile;
+
+displayMyProfile(profile,user);
+
+await playWelcome(profile.nombre_completo);
+
+showApp();
+
+}catch(error){
+console.error(error);
+
+await sb.auth.signOut();
+currentUser=null;
+currentProfile=null;
+
+showLogin();
+loginError(error.message||"No fue posible ingresar al portal.");
+
+}finally{
+loginInProgress=false;
+}
+}
+
+// =====================================================
+// CONTROLES DE INICIO DE SESIÓN
+// =====================================================
+
+$("togglePassword").addEventListener("click",()=>{
+const visible=$("password").type==="text";
+
+$("password").type=visible?"password":"text";
+$("togglePassword").textContent=visible?"Mostrar":"Ocultar";
+});
+
+$("loginForm").addEventListener("submit",async e=>{
+e.preventDefault();
+clearLoginError();
+
+const email=$("email").value.trim();
+const password=$("password").value;
+
+if(!email||!password){
+return loginError("Completa tu correo y contraseña.");
+}
+
+const button=$("loginButton");
+button.disabled=true;
+button.textContent="VERIFICANDO ACCESO...";
+
+try{
+const {data,error}=await sb.auth.signInWithPassword({
+email,
+password
+});
+
+if(error){
+throw Error("Credenciales incorrectas. Verifica tu correo y contraseña.");
+}
+
+if(!data.user){
+throw Error("No se pudo identificar tu cuenta.");
+}
+
+await enterRRHH(data.user);
+
+}catch(error){
+await sb.auth.signOut();
+showLogin();
+loginError(error.message||"No fue posible iniciar sesión.");
+
+}finally{
+button.disabled=false;
+button.textContent="INGRESAR AL PORTAL";
+}
+});
+
+// =====================================================
+// MENÚ
+// =====================================================
+
+window.toggleMenu=()=>{
+document.body.classList.toggle("menu-open");
+
+$("menuToggle").setAttribute(
+"aria-expanded",
+String(document.body.classList.contains("menu-open"))
+);
+};
+
+window.closeMenu=()=>{
+document.body.classList.remove("menu-open");
+$("menuToggle").setAttribute("aria-expanded","false");
+};
+
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape")closeMenu();
+});
+
+window.showPage=(id,button)=>{
+document.querySelectorAll(".view").forEach(v=>v.classList.add("hidden"));
+
+$(id).classList.remove("hidden");
+
+document.querySelectorAll(".sidebar nav button").forEach(b=>b.classList.remove("active"));
+
+if(button)button.classList.add("active");
+
+closeMenu();
+
+if(id==="personal"){
+$("personalListView").classList.remove("hidden");
+$("workerDetailView").classList.add("hidden");
+renderPersonal();
+}
+
+window.scrollTo({top:0,behavior:"smooth"});
+};
+
+// =====================================================
+// CERRAR SESIÓN
+// =====================================================
+
+window.logout=async()=>{
+closeMenu();
+
+await sb.auth.signOut();
+
+currentUser=null;
+currentProfile=null;
+workers=[];
+companies=[];
+areas=[];
+
+$("email").value="";
+$("password").value="";
+
+clearLoginError();
+showLogin();
+};
+
+// =====================================================
+// DIRECTORIOS
+// =====================================================
+
+async function loadDirectoryData(){
+try{
+await loadInitialData();
+}catch(error){
+console.error(error);
+notify("No se pudieron cargar los directorios: "+error.message,true);
+throw error;
+}
+}
+
+function fillSelectors(){
+const companyOptions=companies
+.filter(c=>c.activa!==false)
+.map(c=>`<option value="${esc(c.id)}">${esc(c.nombre)}</option>`)
+.join("");
+
+$("wCompany").innerHTML=
+'<option value="">Selecciona una empresa</option>'+companyOptions;
+
+$("filterCompany").innerHTML=
+'<option value="">Todas las empresas</option>'+companyOptions;
+
+$("filterArea").innerHTML=
+'<option value="">Todas las áreas</option>'+
+areas.map(a=>`<option value="${esc(a.id)}">${esc(a.nombre)}</option>`).join("");
+}
+
+$("wCompany").addEventListener("change",()=>{
+const companyId=$("wCompany").value;
+
+const filtered=areas.filter(a=>
+a.empresa_id===companyId && a.activa!==false
+);
+
+$("wArea").innerHTML=
+'<option value="">Selecciona un área</option>'+
+filtered.map(a=>`<option value="${esc(a.id)}">${esc(a.nombre)}</option>`).join("");
+});
+
+// =====================================================
+// REGISTRO DE TRABAJADORES
+// =====================================================
+
+window.registerWorker=async()=>{
+const payload={
+nombre_completo:$("wName").value.trim(),
+correo_personal:$("wEmail").value.trim(),
+telefono_personal:$("wPhone").value.trim(),
+empresa_id:$("wCompany").value,
+area_id:$("wArea").value,
+puesto:$("wPosition").value.trim(),
+folio_expediente:$("wFolio").value.trim()
+};
+
+if(Object.values(payload).some(x=>!x)){
+notify("Completa todos los campos del trabajador.",true);
+return;
+}
+
+const button=$("registerButton");
+button.disabled=true;
+button.textContent="REGISTRANDO...";
+
+try{
+const r=await api("register",{data:payload});
+
+const box=$("registerResult");
+box.classList.remove("hidden");
+
+box.innerHTML=`
+Trabajador registrado correctamente.<br>
+UUID: <b>${esc(r.trabajador_id||"")}</b><br>
+Nombre: <b>${esc(r.nombre_completo||"")}</b><br>
+Número: <b>${esc(r.numero_trabajador||"")}</b><br>
+Correo: <b>${esc(r.correo_corporativo||"")}</b><br>
+Folio: <b>${esc(r.folio_seguimiento||"")}</b>
+`;
+
+notify("Registro completado correctamente.");
+
+["wName","wEmail","wPhone","wPosition","wFolio"].forEach(id=>{
+$(id).value="";
+});
+
+$("wCompany").value="";
+$("wArea").innerHTML='<option value="">Selecciona primero una empresa</option>';
+
+await loadDirectoryData();
+
+}catch(error){
+notify(error.message,true);
+
+}finally{
+button.disabled=false;
+button.textContent="REGISTRAR TRABAJADOR";
+}
+};
+
+// =====================================================
+// BÚSQUEDA Y FILTROS DE PERSONAL
+// =====================================================
+
+window.renderPersonal=()=>{
+const q=$("personalSearch").value.trim().toLocaleLowerCase("es-MX");
+const co=$("filterCompany").value;
+const ar=$("filterArea").value;
+
+const list=workers.filter(w=>
+(!co||String(w.empresa_id)===co)&&
+(!ar||String(w.area_id)===ar)&&
+(!q||[
+w.nombre_completo,
+w.numero_trabajador,
+w.correo_corporativo
+].some(v=>String(v||"").toLocaleLowerCase("es-MX").includes(q)))
+);
+
+$("personalCount").textContent=`${list.length} trabajador(es) encontrado(s)`;
+
+$("personalRows").innerHTML=list.length
+?list.map(w=>`
+<button class="worker-row" onclick="openWorker('${esc(w.id)}')">
+<img src="${esc(w.foto_url||LOGO)}" alt="Foto de trabajador" onerror="this.src='${LOGO}'">
+<span>
+<strong>${esc(w.nombre_completo||"Sin nombre")}</strong>
+<small>Número de trabajador: ${esc(w.numero_trabajador||"No disponible")}</small>
+</span>
+</button>
+`).join("")
+:'<div class="empty">No se encontraron trabajadores con esos criterios.</div>';
+};
+
+// =====================================================
+// EXPEDIENTE INDIVIDUAL
+// =====================================================
+
+window.backToPersonal=()=>{
+$("workerDetailView").classList.add("hidden");
+$("personalListView").classList.remove("hidden");
+};
+
+function detailField(label,value){
+return `
+<div class="detail-field">
+<small>${esc(label)}</small>
+<b>${esc(value||"—")}</b>
+</div>`;
+}
+
+function formatDate(value){
+if(!value)return "—";
+
+const date=new Date(value);
+
+if(Number.isNaN(date.getTime()))return value;
+
+return date.toLocaleString("es-MX",{
+dateStyle:"medium",
+timeStyle:"short"
+});
+}
+
+window.openWorker=async id=>{
+try{
+$("personalListView").classList.add("hidden");
+$("workerDetailView").classList.remove("hidden");
+
+$("workerDetailContent").innerHTML=
+'<div class="empty">Consultando expediente del trabajador...</div>';
+
+const r=await api("rrhh_worker_detail",{trabajador_id:id});
+const w=r.worker||{};
+
+const estado=w.estado_laboral||"ACTIVO";
+
+const perfilActivo=w.perfil_activo===true && estado==="ACTIVO";
+const isRetired=estado==="JUBILADO";
+
+let statusColor=estado==="ACTIVO"?"#198754":estado==="JUBILADO"?"#b88619":"#b83232";
+
+$("workerDetailContent").innerHTML=`
+<div class="detail-head">
+<img src="${esc(w.foto_url||LOGO)}" alt="Fotografía" onerror="this.src='${LOGO}'">
+<div>
+<h3>${esc(w.nombre_completo||"Trabajador")}</h3>
+<p>Expediente de personal · ${esc(w.numero_trabajador||"Sin número")}</p>
+</div>
+</div>
+
+<div class="status-line">
+Estado laboral:
+<b style="color:${statusColor}">${esc(estado)}</b>
+· Perfil:
+<b>${perfilActivo?"ACTIVO":"INACTIVO"}</b>
+</div>
+
+<div class="detail-grid">
+${detailField("UUID",w.id)}
+${detailField("Número de trabajador",w.numero_trabajador)}
+${detailField("Correo corporativo",w.correo_corporativo)}
+${detailField("Correo personal",w.correo_personal)}
+${detailField("Teléfono personal",w.telefono_personal)}
+${detailField("Empresa",w.empresa_nombre)}
+${detailField("Área",w.area_nombre)}
+${detailField("Puesto",w.puesto)}
+${detailField("Folio de expediente",w.folio_expediente)}
+${detailField("Folio de seguimiento",w.folio_seguimiento)}
+${detailField("Fecha de registro",formatDate(w.fecha_registro))}
+${detailField("Primer acceso completado",w.primer_acceso_completado?"Sí":"No")}
+${detailField("Fecha de baja",formatDate(w.fecha_baja))}
+${detailField("Fecha de jubilación",formatDate(w.fecha_jubilacion))}
+</div>
+
+<h3 style="font-size:13px;color:var(--navy);margin:18px 0 8px">
+SISTEMAS CON ACCESO
+</h3>
+
+<p class="muted">
+${(r.systems||[]).map(x=>esc(x.nombre)).join(", ")||"No hay sistemas adicionales vinculados."}
+</p>
+
+<div class="form-actions">
+<button class="action-btn red"
+onclick="changeWorkerStatus('${esc(w.id)}','INACTIVO')"
+${estado==="INACTIVO"||isRetired?"disabled":""}>
+DESACTIVAR PERFIL
+</button>
+
+<button class="action-btn gold"
+onclick="changeWorkerStatus('${esc(w.id)}','JUBILADO')"
+${isRetired?"disabled":""}>
+MARCAR COMO JUBILADO
+</button>
+
+${estado!=="ACTIVO"?`
+<button class="action-btn green"
+onclick="changeWorkerStatus('${esc(w.id)}','ACTIVO')">
+REACTIVAR PERFIL
+</button>
+`:""}
+</div>
+`;
+
+}catch(error){
+$("workerDetailContent").innerHTML=`
+<div class="empty">
+No fue posible consultar el expediente: ${esc(error.message)}
+</div>`;
+}
+};
+
+// =====================================================
+// ACTUALIZAR ESTADO LABORAL
+// Utiliza la acción de rrhh-api.
+// No utiliza la RPC anterior.
+// =====================================================
+
+window.changeWorkerStatus=async(id,status)=>{
+const labels={
+INACTIVO:"desactivar el perfil",
+JUBILADO:"marcar como personal jubilado",
+ACTIVO:"reactivar el perfil"
+};
+
+if(!confirm(`¿Confirmas ${labels[status]}? El cambio se guardará en Supabase.`)){
+return;
+}
+
+try{
+const result=await api("rrhh_update_worker_status",{
+trabajador_id:id,
+estado_laboral:status
+});
+
+if(!result.success){
+throw Error(result.error||"El servidor no confirmó la actualización.");
+}
+
+notify("Estado del trabajador actualizado correctamente.");
+
+await loadDirectoryData();
+await openWorker(id);
+
+}catch(error){
+notify("No se pudo guardar el estado: "+error.message,true);
+}
+};
+
+// =====================================================
+// RECUPERAR SESIÓN ACTIVA
+// =====================================================
+
+async function restoreSession(){
+const {data,error}=await sb.auth.getSession();
+
+if(error||!data.session){
+showLogin();
+return;
+}
+
+await enterRRHH(data.session.user);
+}
+
+sb.auth.onAuthStateChange(event=>{
+if(event==="SIGNED_OUT"){
+currentUser=null;
+currentProfile=null;
+showLogin();
+}
+});
+
 restoreSession();
+
 </script>
 </body>
 </html>
