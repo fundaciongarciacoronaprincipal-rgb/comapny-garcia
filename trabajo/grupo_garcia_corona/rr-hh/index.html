@@ -1,0 +1,1460 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+<title>Recursos Humanos | Grupo García Corona</title>
+
+<link rel="icon" href="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy:#102b46;
+    --blue:#175b88;
+    --gold:#c99a32;
+    --light:#f3f6fa;
+    --border:#e1e7ef;
+    --muted:#748397;
+    --neon:#00bfff;
+    --neon2:#42dcff;
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html {
+    width:100%;
+    min-height:100%;
+    overflow-x:hidden;
+    -webkit-text-size-adjust:100%;
+}
+
+body {
+    font-family:Inter,sans-serif;
+    width:100%;
+    min-width:320px;
+    min-height:100vh;
+    min-height:100dvh;
+    background:var(--light);
+    color:#24364a;
+    overflow-x:hidden;
+}
+
+.top-line {
+    height:5px;
+    background:linear-gradient(90deg,var(--navy),var(--blue),var(--gold));
+}
+
+header {
+    width:100%;
+    background:white;
+    border-bottom:1px solid var(--border);
+    padding:15px 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    min-width:0;
+}
+
+.brand img {
+    width:55px;
+    height:55px;
+    object-fit:contain;
+    flex-shrink:0;
+}
+
+.brand-name {
+    color:var(--navy);
+    font-size:16px;
+    font-weight:900;
+}
+
+.brand-subtitle {
+    color:var(--muted);
+    font-size:9px;
+    letter-spacing:1.5px;
+    margin-top:4px;
+}
+
+.header-label {
+    color:var(--navy);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1px;
+    text-align:right;
+}
+
+main {
+    width:100%;
+    min-height:calc(100vh - 145px);
+    min-height:calc(100dvh - 145px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:clamp(12px,3vw,35px);
+}
+
+/* INICIO DE SESIÓN */
+
+.login-layout {
+    width:min(100%,1020px);
+    min-width:0;
+    min-height:570px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,430px);
+    background:white;
+    border-radius:17px;
+    overflow:hidden;
+    box-shadow:0 18px 55px rgba(16,43,70,.10);
+    border:1px solid #e8edf3;
+}
+
+.welcome-panel {
+    background:linear-gradient(145deg,#102b46,#164e75 75%,#175b88);
+    color:white;
+    padding:clamp(22px,5vw,60px);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    min-width:0;
+}
+
+.welcome-panel::before {
+    content:"";
+    position:absolute;
+    width:330px;
+    height:330px;
+    border:1px solid rgba(255,255,255,.10);
+    border-radius:50%;
+    right:-130px;
+    top:-100px;
+}
+
+.welcome-panel::after {
+    content:"";
+    position:absolute;
+    width:250px;
+    height:250px;
+    border:1px solid rgba(201,154,50,.25);
+    border-radius:50%;
+    right:-75px;
+    bottom:-125px;
+}
+
+.welcome-content {
+    position:relative;
+    z-index:1;
+}
+
+.welcome-tag {
+    display:inline-block;
+    border:1px solid rgba(255,255,255,.25);
+    color:#e9c978;
+    border-radius:30px;
+    padding:8px 13px;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    margin-bottom:25px;
+}
+
+.welcome-panel h1 {
+    font-size:clamp(27px,4vw,43px);
+    line-height:1.15;
+    font-weight:900;
+    margin-bottom:20px;
+    overflow-wrap:break-word;
+}
+
+.welcome-panel h1 span {
+    color:#e3bd64;
+}
+
+.welcome-panel p {
+    color:#d4e0eb;
+    font-size:14px;
+    line-height:1.9;
+    max-width:390px;
+}
+
+.welcome-divider {
+    width:55px;
+    height:3px;
+    background:var(--gold);
+    margin:28px 0;
+    border-radius:5px;
+}
+
+.welcome-note {
+    font-size:11px;
+    color:#b9cddd;
+    line-height:1.8;
+}
+
+/* FORMULARIO */
+
+.form-panel {
+    padding:clamp(20px,4vw,48px);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    min-width:0;
+}
+
+.form-logo {
+    text-align:center;
+    margin-bottom:23px;
+}
+
+.form-logo img {
+    width:76px;
+    height:76px;
+    object-fit:contain;
+}
+
+.form-panel h2 {
+    color:var(--navy);
+    font-size:clamp(20px,3vw,23px);
+    text-align:center;
+    font-weight:900;
+}
+
+.form-description {
+    color:var(--muted);
+    font-size:12px;
+    text-align:center;
+    line-height:1.7;
+    margin:10px 0 30px;
+}
+
+.field {
+    margin-bottom:19px;
+}
+
+.field label {
+    display:block;
+    font-size:12px;
+    font-weight:800;
+    color:var(--navy);
+    margin-bottom:9px;
+}
+
+.input-wrap {
+    position:relative;
+}
+
+.field input {
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    height:48px;
+    border:1px solid var(--border);
+    background:#fbfcfe;
+    border-radius:8px;
+    padding:0 14px;
+    font-family:inherit;
+    font-size:16px;
+    color:#24364a;
+    outline:none;
+    transition:.2s;
+}
+
+.field input:focus {
+    border-color:var(--blue);
+    box-shadow:0 0 0 3px rgba(23,91,136,.10);
+    background:white;
+}
+
+.password-input {
+    padding-right:70px!important;
+}
+
+.show-password {
+    position:absolute;
+    right:11px;
+    top:50%;
+    transform:translateY(-50%);
+    border:none;
+    background:none;
+    color:var(--blue);
+    font-size:11px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.submit-btn {
+    width:100%;
+    height:49px;
+    border:none;
+    border-radius:8px;
+    background:var(--navy);
+    color:white;
+    font-family:inherit;
+    font-size:13px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.2s;
+    margin-top:5px;
+}
+
+.submit-btn:hover {
+    background:var(--blue);
+    transform:translateY(-1px);
+}
+
+.submit-btn:disabled {
+    opacity:.65;
+    cursor:wait;
+    transform:none;
+}
+
+.message {
+    display:none;
+    padding:12px 13px;
+    border-radius:7px;
+    font-size:11px;
+    line-height:1.6;
+    margin-bottom:17px;
+}
+
+.message.error {
+    display:block;
+    color:#9b2929;
+    background:#fff0f0;
+    border:1px solid #f1cccc;
+}
+
+.security-note {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    color:var(--muted);
+    font-size:10px;
+    margin-top:23px;
+    text-align:center;
+}
+
+.security-note span {
+    color:#25804c;
+    font-size:14px;
+}
+
+/* ANIMACIÓN DE BIENVENIDA */
+
+#welcomeAnimation {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:10000;
+    width:100%;
+    height:100vh;
+    height:100dvh;
+    background:
+        radial-gradient(ellipse at center,rgba(23,91,136,.35),transparent 65%),
+        linear-gradient(140deg,#07192b,#102b46,#07192b);
+    overflow:hidden;
+    align-items:center;
+    justify-content:center;
+}
+
+#welcomeAnimation.active {
+    display:flex;
+}
+
+.welcome-lights {
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg,transparent,rgba(0,191,255,.08),transparent);
+    animation:lightMove 3s linear infinite;
+}
+
+@keyframes lightMove {
+    from {transform:translateX(-100%);}
+    to {transform:translateX(100%);}
+}
+
+.welcome-track {
+    position:relative;
+    width:100%;
+    min-width:0;
+    overflow:hidden;
+    min-height:180px;
+    display:flex;
+    align-items:center;
+}
+
+#welcomeText {
+    position:absolute;
+    white-space:nowrap;
+    left:0;
+    max-width:none;
+    transform:translateX(-110%);
+    color:white;
+    font-size:clamp(22px,5.5vw,65px);
+    font-weight:900;
+    letter-spacing:clamp(0px,.25vw,2px);
+    text-shadow:
+        0 0 8px #00bfff,
+        0 0 20px #00bfff,
+        0 0 45px #008cff;
+    animation:welcomeJourney 5.5s ease-in-out forwards;
+}
+
+#welcomeText span {
+    color:#00c8ff;
+}
+
+@keyframes welcomeJourney {
+    0% {
+        left:0;
+        transform:translateX(-110%);
+    }
+    30% {
+        left:50%;
+        transform:translateX(-50%);
+    }
+    63% {
+        left:50%;
+        transform:translateX(-50%);
+    }
+    100% {
+        left:110%;
+        transform:translateX(0);
+    }
+}
+
+.welcome-small {
+    position:absolute;
+    bottom:18%;
+    color:#a8dfff;
+    font-size:11px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    text-align:center;
+    width:100%;
+}
+
+/* PERFIL DEL TRABAJADOR */
+
+#workerDashboard {
+    display:none;
+    width:min(100%,1020px);
+    min-width:0;
+    animation:profileAppear .9s ease forwards;
+}
+
+@keyframes profileAppear {
+    from {opacity:0;transform:translateY(22px);}
+    to {opacity:1;transform:translateY(0);}
+}
+
+.profile-card {
+    background:#081b2e;
+    border:1px solid rgba(0,191,255,.30);
+    border-radius:17px;
+    overflow:hidden;
+    width:100%;
+    min-width:0;
+    box-shadow:
+        0 0 15px rgba(0,191,255,.12),
+        0 15px 45px rgba(0,0,0,.15);
+}
+
+.profile-banner {
+    min-height:175px;
+    background:
+        radial-gradient(circle at 80% 20%,rgba(0,191,255,.18),transparent 40%),
+        linear-gradient(110deg,#102b46,#0b3655);
+    padding:30px 35px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+    border-bottom:1px solid rgba(0,191,255,.2);
+    min-width:0;
+}
+
+.profile-logo {
+    width:85px;
+    height:85px;
+    object-fit:contain;
+    background:white;
+    border-radius:13px;
+    padding:7px;
+    flex-shrink:0;
+}
+
+.profile-banner > div {
+    min-width:0;
+    flex:1;
+}
+
+.profile-banner h2 {
+    color:#fff;
+    font-size:clamp(21px,3vw,31px);
+    font-weight:900;
+    text-shadow:0 0 14px rgba(0,191,255,.5);
+    overflow-wrap:anywhere;
+}
+
+.profile-banner p {
+    color:#9ddfff;
+    font-size:11px;
+    margin-top:8px;
+    letter-spacing:2px;
+    font-weight:700;
+}
+
+.profile-content {
+    padding:35px;
+    min-width:0;
+}
+
+.profile-section-title {
+    color:#fff;
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:2px;
+    margin-bottom:22px;
+}
+
+.profile-grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:17px;
+    width:100%;
+}
+
+.profile-item {
+    background:rgba(0,191,255,.055);
+    border:1px solid rgba(0,191,255,.20);
+    border-radius:11px;
+    padding:20px 17px;
+    min-width:0;
+    overflow:hidden;
+}
+
+.profile-item label {
+    display:block;
+    color:#83a9c1;
+    font-size:10px;
+    letter-spacing:1.4px;
+    font-weight:800;
+    margin-bottom:12px;
+}
+
+.profile-item strong {
+    display:block;
+    color:var(--neon2);
+    font-size:clamp(13px,1.6vw,17px);
+    line-height:1.5;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+    text-shadow:
+        0 0 5px rgba(0,191,255,.75),
+        0 0 15px rgba(0,191,255,.3);
+}
+
+.profile-footer {
+    margin-top:27px;
+    padding-top:22px;
+    border-top:1px solid rgba(0,191,255,.16);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+}
+
+.profile-status {
+    color:#7ee7b1;
+    font-size:11px;
+    font-weight:700;
+}
+
+.profile-status::before {
+    content:"●";
+    margin-right:8px;
+    text-shadow:0 0 8px #00ff9d;
+}
+
+.logout-btn {
+    background:transparent;
+    border:1px solid rgba(0,191,255,.4);
+    color:#6edcff;
+    border-radius:7px;
+    padding:11px 19px;
+    font-family:inherit;
+    font-size:11px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.logout-btn:hover {
+    background:rgba(0,191,255,.12);
+    border-color:#00bfff;
+}
+
+.loading-profile {
+    color:#8bdfff;
+    font-size:12px;
+    text-align:center;
+    padding:20px;
+}
+
+/* PIE */
+
+footer {
+    background:white;
+    border-top:1px solid var(--border);
+    padding:17px 20px;
+    text-align:center;
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.8;
+}
+
+footer strong {
+    color:var(--navy);
+}
+
+/* TABLET */
+
+@media(max-width:900px) {
+    .login-layout {
+        max-width:650px;
+        grid-template-columns:1fr;
+    }
+
+    .welcome-panel {
+        padding:30px;
+    }
+
+    .welcome-panel h1 {
+        font-size:32px;
+    }
+
+    .welcome-panel p {
+        max-width:100%;
+    }
+
+    .form-panel {
+        padding:35px;
+    }
+
+    .profile-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}
+
+/* CELULARES */
+
+@media(max-width:600px) {
+    header {
+        padding:11px 14px;
+        gap:8px;
+    }
+
+    .brand {
+        gap:8px;
+    }
+
+    .brand img {
+        width:42px;
+        height:42px;
+    }
+
+    .brand-name {
+        font-size:clamp(10px,3vw,13px);
+    }
+
+    .brand-subtitle {
+        font-size:7px;
+        letter-spacing:1px;
+    }
+
+    .header-label {
+        font-size:8px;
+    }
+
+    main {
+        min-height:calc(100vh - 125px);
+        min-height:calc(100dvh - 125px);
+        padding:14px 10px;
+        align-items:flex-start;
+    }
+
+    .login-layout {
+        border-radius:12px;
+        min-height:auto;
+    }
+
+    .welcome-panel {
+        padding:25px 22px;
+    }
+
+    .welcome-tag {
+        font-size:9px;
+        margin-bottom:15px;
+    }
+
+    .welcome-panel h1 {
+        font-size:29px;
+        margin-bottom:12px;
+    }
+
+    .welcome-panel p {
+        font-size:12px;
+        line-height:1.7;
+    }
+
+    .welcome-divider {
+        margin:16px 0;
+    }
+
+    .welcome-note {
+        font-size:10px;
+    }
+
+    .form-panel {
+        padding:26px 20px;
+    }
+
+    .form-logo img {
+        width:60px;
+        height:60px;
+    }
+
+    .form-description {
+        margin-bottom:22px;
+    }
+
+    .field {
+        margin-bottom:15px;
+    }
+
+    .submit-btn {
+        height:47px;
+    }
+
+    .profile-banner {
+        padding:22px 16px;
+        flex-direction:column;
+        text-align:center;
+        gap:13px;
+    }
+
+    .profile-logo {
+        width:68px;
+        height:68px;
+    }
+
+    .profile-banner h2 {
+        font-size:19px;
+    }
+
+    .profile-banner p {
+        font-size:9px;
+        letter-spacing:1px;
+    }
+
+    .profile-content {
+        padding:20px 15px;
+    }
+
+    .profile-grid {
+        grid-template-columns:1fr;
+        gap:12px;
+    }
+
+    .profile-item {
+        padding:16px;
+    }
+
+    .profile-item strong {
+        font-size:14px;
+    }
+
+    .profile-footer {
+        flex-direction:column;
+        align-items:stretch;
+        gap:16px;
+    }
+
+    .profile-status {
+        text-align:center;
+        font-size:10px;
+    }
+
+    .logout-btn {
+        width:100%;
+        min-height:44px;
+    }
+
+    footer {
+        padding:14px 12px;
+        font-size:9px;
+    }
+
+    .welcome-track {
+        min-height:140px;
+    }
+
+    .welcome-small {
+        font-size:9px;
+        letter-spacing:2px;
+    }
+}
+
+/* CELULARES PEQUEÑOS */
+
+@media(max-width:360px) {
+    .brand-name {
+        font-size:9px;
+    }
+
+    .header-label {
+        font-size:7px;
+    }
+
+    .welcome-panel {
+        padding:21px 17px;
+    }
+
+    .form-panel {
+        padding:22px 15px;
+    }
+
+    .profile-content {
+        padding:16px 11px;
+    }
+}
+
+/* PANTALLA HORIZONTAL */
+
+@media(max-height:500px) and (orientation:landscape) {
+    main {
+        align-items:flex-start;
+        padding-top:12px;
+        padding-bottom:12px;
+    }
+
+    .login-layout {
+        grid-template-columns:1fr 1fr;
+    }
+
+    .welcome-panel {
+        padding:20px;
+    }
+
+    .welcome-panel h1 {
+        font-size:25px;
+        margin-bottom:8px;
+    }
+
+    .welcome-panel p {
+        font-size:11px;
+    }
+
+    .welcome-divider {
+        margin:10px 0;
+    }
+
+    .form-panel {
+        padding:18px;
+    }
+
+    .form-logo {
+        margin-bottom:8px;
+    }
+
+    .form-logo img {
+        width:45px;
+        height:45px;
+    }
+
+    .form-description {
+        margin:6px 0 13px;
+    }
+
+    .profile-banner {
+        min-height:110px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .welcome-lights {
+        animation:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-line"></div>
+
+<header>
+    <div class="brand">
+        <img
+            src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png"
+            alt="Grupo García Corona"
+        >
+        <div>
+            <div class="brand-name">GRUPO GARCÍA CORONA</div>
+            <div class="brand-subtitle">S.A.S. · Corporativo</div>
+        </div>
+    </div>
+
+    <div class="header-label">PORTAL DE RRHH</div>
+</header>
+
+<main>
+
+    <!-- INICIO DE SESIÓN -->
+    <section class="login-layout" id="loginLayout">
+
+        <div class="welcome-panel">
+            <div class="welcome-content">
+                <div class="welcome-tag">SISTEMA CORPORATIVO</div>
+
+                <h1>
+                    Recursos<br>
+                    <span>Humanos</span>
+                </h1>
+
+                <p>
+                    Plataforma institucional para la administración,
+                    organización y gestión del capital humano de
+                    Grupo García Corona.
+                </p>
+
+                <div class="welcome-divider"></div>
+
+                <div class="welcome-note">
+                    Acceso exclusivo para cuentas institucionales
+                    previamente autorizadas.
+                    <br>
+                    La seguridad y confidencialidad de la información
+                    son nuestra prioridad.
+                </div>
+            </div>
+        </div>
+
+        <div class="form-panel">
+
+            <div class="form-logo">
+                <img
+                    src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png"
+                    alt="Logotipo corporativo"
+                >
+            </div>
+
+            <h2>Iniciar sesión</h2>
+
+            <p class="form-description">
+                Ingresa tus credenciales institucionales
+                para acceder al portal de Recursos Humanos.
+            </p>
+
+            <div id="message" class="message"></div>
+
+            <form id="loginForm">
+
+                <div class="field">
+                    <label for="email">CORREO ELECTRÓNICO</label>
+                    <input
+                        id="email"
+                        type="email"
+                        placeholder="usuario@empresa.com"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="password">CONTRASEÑA</label>
+
+                    <div class="input-wrap">
+                        <input
+                            id="password"
+                            class="password-input"
+                            type="password"
+                            placeholder="Ingresa tu contraseña"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            id="togglePassword"
+                        >Mostrar</button>
+                    </div>
+                </div>
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                    id="loginButton"
+                >
+                    INGRESAR AL PORTAL
+                </button>
+            </form>
+
+            <div class="security-note">
+                <span>●</span>
+                Acceso protegido y verificado por el sistema
+            </div>
+        </div>
+    </section>
+
+    <!-- PERFIL DEL TRABAJADOR -->
+    <section id="workerDashboard">
+
+        <div class="profile-card">
+
+            <div class="profile-banner">
+                <img
+                    class="profile-logo"
+                    src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png"
+                    alt="Grupo García Corona"
+                >
+
+                <div>
+                    <h2 id="bannerName">TRABAJADOR</h2>
+                    <p>GRUPO GARCÍA CORONA · RECURSOS HUMANOS</p>
+                </div>
+            </div>
+
+            <div class="profile-content">
+
+                <div class="profile-section-title">
+                    INFORMACIÓN INSTITUCIONAL
+                </div>
+
+                <div class="profile-grid">
+
+                    <div class="profile-item">
+                        <label>NOMBRE COMPLETO</label>
+                        <strong id="workerName">Cargando...</strong>
+                    </div>
+
+                    <div class="profile-item">
+                        <label>NÚMERO DE TRABAJADOR</label>
+                        <strong id="workerNumber">Cargando...</strong>
+                    </div>
+
+                    <div class="profile-item">
+                        <label>CORREO CORPORATIVO</label>
+                        <strong id="workerEmail">Cargando...</strong>
+                    </div>
+
+                </div>
+
+                <div id="profileLoading" class="loading-profile" style="display:none">
+                    Consultando información institucional...
+                </div>
+
+                <div class="profile-footer">
+                    <div class="profile-status">
+                        SESIÓN INSTITUCIONAL ACTIVA
+                    </div>
+
+                    <button class="logout-btn" id="logoutButton">
+                        CERRAR SESIÓN
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <strong>GRUPO GARCÍA CORONA, S.A.S.</strong>
+    <br>
+    Sistema institucional de Recursos Humanos · Todos los derechos reservados
+</footer>
+
+<!-- ANIMACIÓN DE BIENVENIDA -->
+<div id="welcomeAnimation">
+    <div class="welcome-lights"></div>
+
+    <div class="welcome-track">
+        <div id="welcomeText">
+            BIENVENIDO <span id="welcomeName">TRABAJADOR</span>
+        </div>
+    </div>
+
+    <div class="welcome-small">
+        GRUPO GARCÍA CORONA · RECURSOS HUMANOS
+    </div>
+</div>
+
+<script type="module">
+
+import { createClient } from
+"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+/* ======================================
+   CONFIGURACIÓN SUPABASE
+====================================== */
+
+const SUPABASE_URL =
+"https://ivzvtquprndajglezrgf.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_YAsSsAsQvoirMY_TqVi65w_V8SJ3gyt";
+
+const sb = createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+/* ======================================
+   ELEMENTOS
+====================================== */
+
+const loginLayout = document.getElementById("loginLayout");
+const dashboard = document.getElementById("workerDashboard");
+const welcomeAnimation = document.getElementById("welcomeAnimation");
+
+const loginForm = document.getElementById("loginForm");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const loginButton = document.getElementById("loginButton");
+const message = document.getElementById("message");
+
+/* ======================================
+   MENSAJES
+====================================== */
+
+function showMessage(text) {
+    message.textContent = text;
+    message.className = "message error";
+}
+
+function clearMessage() {
+    message.textContent = "";
+    message.className = "message";
+}
+
+function showLogin() {
+    loginLayout.style.display = "grid";
+    dashboard.style.display = "none";
+    welcomeAnimation.classList.remove("active");
+}
+
+function showDashboard() {
+    loginLayout.style.display = "none";
+    dashboard.style.display = "block";
+}
+
+/* ======================================
+   CONTRASEÑA VISIBLE
+====================================== */
+
+document.getElementById("togglePassword")
+.addEventListener("click", () => {
+
+    const visible = passwordInput.type === "text";
+
+    passwordInput.type = visible ? "password" : "text";
+
+    document.getElementById("togglePassword").textContent =
+        visible ? "Mostrar" : "Ocultar";
+});
+
+/* ======================================
+   VALIDAR PERMISO RRHH
+====================================== */
+
+async function verifyRRHHAccess() {
+
+    const { data, error } = await sb.rpc(
+        "rrhh_verificar_acceso"
+    );
+
+    if (error) {
+        console.error(error);
+
+        throw new Error(
+            "No fue posible verificar los permisos de RRHH. " +
+            "Revisa la función rrhh_verificar_acceso en Supabase."
+        );
+    }
+
+    if (data !== true) {
+        throw new Error(
+            "Tu cuenta no está autorizada para ingresar a RRHH " +
+            "o su estado se encuentra INACTIVO."
+        );
+    }
+}
+
+/* ======================================
+   CONSULTAR DATOS DEL TRABAJADOR
+====================================== */
+
+async function getWorkerProfile(user) {
+
+    const { data, error } = await sb
+        .from("trabajadores")
+        .select(`
+            nombre_completo,
+            numero_trabajador,
+            correo_corporativo
+        `)
+        .eq("id", user.id)
+        .maybeSingle();
+
+    if (error) {
+        console.error("Error consultando trabajador:", error);
+
+        throw new Error(
+            "Tu acceso fue validado, pero no se pudo consultar " +
+            "tu expediente de trabajador. Verifica las políticas RLS " +
+            "de la tabla trabajadores."
+        );
+    }
+
+    if (!data) {
+        throw new Error(
+            "No se encontró un expediente en la tabla trabajadores " +
+            "vinculado con esta cuenta."
+        );
+    }
+
+    return data;
+}
+
+/* ======================================
+   ANIMACIÓN DE BIENVENIDA
+====================================== */
+
+function playWelcomeAnimation(name) {
+
+    return new Promise((resolve) => {
+
+        const safeName = name || "TRABAJADOR";
+
+        document.getElementById("welcomeName").textContent =
+            safeName.toLocaleUpperCase("es-MX");
+
+        welcomeAnimation.classList.add("active");
+
+        const welcomeText = document.getElementById("welcomeText");
+
+        welcomeText.style.animation = "none";
+        void welcomeText.offsetWidth;
+        welcomeText.style.animation =
+            "welcomeJourney 5.5s ease-in-out forwards";
+
+        welcomeText.addEventListener(
+            "animationend",
+            () => {
+                welcomeAnimation.classList.remove("active");
+                resolve();
+            },
+            { once:true }
+        );
+
+    });
+}
+
+/* ======================================
+   MOSTRAR DATOS DEL TRABAJADOR
+====================================== */
+
+function displayWorker(profile, user) {
+
+    const name =
+        profile.nombre_completo || "Trabajador";
+
+    const number =
+        profile.numero_trabajador || "No disponible";
+
+    const corporateEmail =
+        profile.correo_corporativo || user.email || "No disponible";
+
+    document.getElementById("bannerName").textContent =
+        name.toLocaleUpperCase("es-MX");
+
+    document.getElementById("workerName").textContent =
+        name;
+
+    document.getElementById("workerNumber").textContent =
+        number;
+
+    document.getElementById("workerEmail").textContent =
+        corporateEmail;
+}
+
+/* ======================================
+   PROCESO COMPLETO DE ACCESO
+====================================== */
+
+let loginInProgress = false;
+
+async function enterRRHH(user) {
+
+    if (loginInProgress) return;
+
+    loginInProgress = true;
+
+    try {
+
+        await verifyRRHHAccess();
+
+        const profile = await getWorkerProfile(user);
+
+        displayWorker(profile, user);
+
+        loginLayout.style.display = "none";
+
+        await playWelcomeAnimation(profile.nombre_completo);
+
+        showDashboard();
+
+    } catch (error) {
+
+        console.error(error);
+
+        await sb.auth.signOut();
+
+        showLogin();
+
+        clearMessage();
+        showMessage(error.message || "No fue posible ingresar.");
+
+    } finally {
+
+        loginInProgress = false;
+    }
+}
+
+/* ======================================
+   INICIAR SESIÓN
+====================================== */
+
+loginForm.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    clearMessage();
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!email || !password) {
+        showMessage("Completa tu correo y contraseña.");
+        return;
+    }
+
+    loginButton.disabled = true;
+    loginButton.textContent = "VERIFICANDO ACCESO...";
+
+    try {
+
+        const { data, error } = await sb.auth.signInWithPassword({
+            email,
+            password
+        });
+
+        if (error) {
+            throw new Error(
+                "Credenciales incorrectas. Verifica tu correo y contraseña."
+            );
+        }
+
+        if (!data.user) {
+            throw new Error("No se pudo identificar tu cuenta.");
+        }
+
+        await enterRRHH(data.user);
+
+    } catch (error) {
+
+        console.error(error);
+
+        await sb.auth.signOut();
+
+        showLogin();
+        showMessage(error.message);
+
+    } finally {
+
+        loginButton.disabled = false;
+        loginButton.textContent = "INGRESAR AL PORTAL";
+    }
+});
+
+/* ======================================
+   CERRAR SESIÓN
+====================================== */
+
+document.getElementById("logoutButton")
+.addEventListener("click", async () => {
+
+    await sb.auth.signOut();
+
+    emailInput.value = "";
+    passwordInput.value = "";
+
+    clearMessage();
+    showLogin();
+});
+
+/* ======================================
+   RESTAURAR SESIÓN
+====================================== */
+
+async function restoreSession() {
+
+    const { data, error } = await sb.auth.getSession();
+
+    if (error || !data.session) {
+        showLogin();
+        return;
+    }
+
+    await enterRRHH(data.session.user);
+}
+
+restoreSession();
+
+/* ======================================
+   CAMBIOS DE AUTENTICACIÓN
+====================================== */
+
+sb.auth.onAuthStateChange((event) => {
+
+    if (event === "SIGNED_OUT") {
+        showLogin();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
