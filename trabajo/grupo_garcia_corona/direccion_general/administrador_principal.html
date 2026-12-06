@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -57,6 +58,7 @@ th,td{padding:14px 13px;border-bottom:1px solid var(--border);text-align:left;fo
 th{background:#f1f5f9;color:#30475e;font-size:11px;text-transform:uppercase;letter-spacing:.4px;font-weight:800}
 tbody tr:hover{background:#f8fbff}tbody tr:last-child td{border-bottom:0}
 .actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:8px 11px;font-size:11px}
+.actions button.delete-worker{background:#a61f2b}
 .tag{display:inline-block;padding:6px 10px;border-radius:30px;background:#e7f4ec;color:var(--green);font-size:10px;font-weight:800}.tag.off{background:#fae8e8;color:var(--red)}
 .notice{padding:15px;border-radius:11px;background:#fff7e5;border:1px solid #f3e1b7;color:#765315;font-size:13px;line-height:1.6;margin:13px 0 18px}
 #message{padding:14px 16px;margin-bottom:18px;border-radius:11px;display:none;font-size:13px;line-height:1.5;border:1px solid transparent}
@@ -85,7 +87,6 @@ tbody tr:hover{background:#f8fbff}tbody tr:last-child td{border-bottom:0}
 </head>
 <body>
 
-<!-- Encabezado y menú: ocultos hasta validar el inicio de sesión -->
 <header id="mainHeader" class="hidden">
  <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()" aria-label="Abrir menú" aria-expanded="false">
   <span></span><span></span><span></span>
@@ -118,15 +119,12 @@ tbody tr:hover{background:#f8fbff}tbody tr:last-child td{border-bottom:0}
  </div>
 </aside>
 
-<!-- ACCESO -->
 <section id="loginView" class="login">
  <img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Grupo García Corona">
  <h2>Acceso administrativo</h2>
  <p class="muted">Ingresa con tu cuenta autorizada para continuar.</p>
-
  <label for="loginEmail">Correo electrónico</label>
  <input id="loginEmail" type="email" autocomplete="username" placeholder="correo@empresa.com">
-
  <label for="loginPassword">Contraseña</label>
  <div class="password-box">
   <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Tu contraseña">
@@ -136,13 +134,11 @@ tbody tr:hover{background:#f8fbff}tbody tr:last-child td{border-bottom:0}
    </svg>
   </button>
  </div>
-
  <button class="login-submit" onclick="login()">Ingresar al sistema</button>
  <p id="loginError" style="color:#b83232;font-size:13px;text-align:center"></p>
  <div class="login-footer">Grupo García Corona · Administración corporativa</div>
 </section>
 
-<!-- APLICACIÓN -->
 <main id="app" class="container hidden">
  <div id="message"></div>
  <div class="layout">
@@ -192,6 +188,7 @@ tbody tr:hover{background:#f8fbff}tbody tr:last-child td{border-bottom:0}
   <section id="trabajadores" class="view hidden">
    <div class="panel">
     <h2>Directorio de trabajadores</h2><p class="muted">Consulta, busca y administra al personal registrado.</p>
+    <div class="notice">La opción Eliminar realiza una eliminación definitiva. Verifica cuidadosamente los datos antes de confirmar.</div>
     <label for="workerSearch">Buscar trabajador</label>
     <input id="workerSearch" placeholder="Nombre, número o correo..." oninput="renderWorkers()">
     <div class="grid2">
@@ -242,6 +239,10 @@ tbody tr:hover{background:#f8fbff}tbody tr:last-child td{border-bottom:0}
 const SUPABASE_URL="https://ivzvtquprndajglezrgf.supabase.co";
 const SUPABASE_KEY="sb_publishable_YAsSsAsQvoirMY_TqVi65w_V8SJ3gyt";
 const API=SUPABASE_URL+"/functions/v1/ggc-api";
+
+/* NUEVA EDGE FUNCTION EXCLUSIVA PARA ELIMINAR TRABAJADORES */
+const DELETE_API=SUPABASE_URL+"/functions/v1/eliminar-trabajador";
+
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let currentUser=null,workers=[],companies=[],areas=[],directors=[];
 
@@ -267,7 +268,7 @@ function togglePassword(){
  button.setAttribute("aria-label",visible?"Ocultar contraseña":"Mostrar contraseña");
  button.title=visible?"Ocultar contraseña":"Mostrar contraseña";
  button.innerHTML=visible
- ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 002.8 2.8"/><path d="M9.9 5.2A11 11 0 0112 5c6.4 0 10 7 10 7a15 15 0 01-4 4.8"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/></svg>`
+ ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 002.8 2.8"/><path d="M9.9 5.2A11 11 0 0112 5c6.4 0 10 7 10 7s-3.6 7-10 7-10-7-10-7"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/></svg>`
  : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
 }
 
@@ -281,7 +282,7 @@ function msg(text,error=false){
  el.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
-/* API */
+/* API GENERAL EXISTENTE */
 async function api(action,data={},privateCall=true){
  const session=(await sb.auth.getSession()).data.session;
  const headers={"Content-Type":"application/json","apikey":SUPABASE_KEY};
@@ -292,6 +293,33 @@ async function api(action,data={},privateCall=true){
  const r=await fetch(API,{method:"POST",headers,body:JSON.stringify({action,...data})});
  const result=await r.json().catch(()=>({}));
  if(!r.ok||result.error)throw Error(result.error||result.message||"Error del servidor");
+ return result;
+}
+
+/* API DE ELIMINACIÓN: USA LA NUEVA EDGE FUNCTION */
+async function deleteWorkerAPI(trabajadorId){
+ const {data,error}=await sb.auth.getSession();
+ if(error)throw Error("No se pudo recuperar la sesión.");
+ const session=data.session;
+ if(!session)throw Error("Tu sesión expiró. Inicia sesión nuevamente.");
+
+ const response=await fetch(DELETE_API,{
+  method:"POST",
+  headers:{
+   "Content-Type":"application/json",
+   "apikey":SUPABASE_KEY,
+   "Authorization":"Bearer "+session.access_token
+  },
+  body:JSON.stringify({
+   action:"delete_worker",
+   trabajador_id:trabajadorId
+  })
+ });
+
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok||result.error||result.success===false){
+  throw Error(result.error||result.message||"No se pudo eliminar al trabajador.");
+ }
  return result;
 }
 
@@ -307,7 +335,6 @@ async function login(){
  try{
   const {data,error}=await sb.auth.signInWithPassword({email,password});
   if(error)throw error;
-  // El servidor confirma que la cuenta tiene permisos administrativos.
   await api("list_workers");
   currentUser=data.user;
   showApp();
@@ -371,12 +398,76 @@ function renderWorkers(){
  const company=document.getElementById("workerCompanyFilter")?.value||"";
  const state=document.getElementById("workerStateFilter")?.value||"";
  const list=workers.filter(w=>(!company||w.empresa_id===company)&&(!q||[w.nombre_completo,w.numero_trabajador,w.correo_corporativo].some(x=>String(x||"").toLowerCase().includes(q)))&&(!state||(state==="bloqueado"?w.bloqueado:w.bloqueado===false)));
- document.getElementById("workersBody").innerHTML=list.map(w=>`<tr><td>${esc(w.nombre_completo)}</td><td>${esc(w.numero_trabajador)}</td><td>${esc(w.correo_corporativo)}</td><td>${esc(w.empresa_nombre||w.empresas?.nombre||"")}</td><td>${esc(w.area_nombre||w.areas?.nombre||"")}</td><td><div class="actions">${w.bloqueado?`<button class="green" onclick="workerAction('unblock_worker','${esc(w.id)}')">Desbloquear</button>`:`<button class="red" onclick="workerAction('block_worker','${esc(w.id)}')">Bloquear</button>`}</div></td></tr>`).join("");
+
+ document.getElementById("workersBody").innerHTML=list.map(w=>`
+ <tr>
+  <td>${esc(w.nombre_completo)}</td>
+  <td>${esc(w.numero_trabajador)}</td>
+  <td>${esc(w.correo_corporativo)}</td>
+  <td>${esc(w.empresa_nombre||w.empresas?.nombre||"")}</td>
+  <td>${esc(w.area_nombre||w.areas?.nombre||"")}</td>
+  <td>
+   <div class="actions">
+    ${w.bloqueado
+     ? `<button class="green" onclick="workerAction('unblock_worker','${esc(w.id)}')">Desbloquear</button>`
+     : `<button class="red" onclick="workerAction('block_worker','${esc(w.id)}')">Bloquear</button>`}
+    <button class="delete-worker" onclick="deleteWorker('${esc(w.id)}')">Eliminar</button>
+   </div>
+  </td>
+ </tr>`).join("");
+ if(!list.length){
+  document.getElementById("workersBody").innerHTML='<tr><td colspan="6" style="text-align:center;color:#718096;padding:25px">No se encontraron trabajadores.</td></tr>';
+ }
 }
 function loadAreasForWorker(){
  const id=document.getElementById("wCompany").value;
  const list=areas.filter(a=>a.empresa_id===id&&a.activa!==false);
  document.getElementById("wArea").innerHTML='<option value="">Selecciona un área</option>'+list.map(a=>`<option value="${esc(a.id)}">${esc(a.nombre)}</option>`).join("");
+}
+
+/* ELIMINACIÓN DEFINITIVA DE TRABAJADORES */
+async function deleteWorker(id){
+ const worker=workers.find(w=>String(w.id)===String(id));
+ if(!worker){
+  msg("No se encontró al trabajador en el directorio.",true);
+  return;
+ }
+
+ const nombre=worker.nombre_completo||"Sin nombre";
+ const numero=worker.numero_trabajador||"No disponible";
+ const correo=worker.correo_corporativo||"No disponible";
+
+ const confirmation=confirm(
+  "ELIMINACIÓN DEFINITIVA DE TRABAJADOR\n\n"+
+  "Nombre: "+nombre+"\n"+
+  "Número: "+numero+"\n"+
+  "Correo: "+correo+"\n\n"+
+  "Se solicitará al servidor eliminar el expediente del trabajador, su cuenta de acceso y su fotografía de perfil, según las operaciones configuradas en la Edge Function.\n\n"+
+  "Esta acción no se puede deshacer.\n\n"+
+  "¿Confirmas que deseas continuar?"
+ );
+
+ if(!confirmation)return;
+
+ const buttons=document.querySelectorAll("#workersBody button");
+ buttons.forEach(b=>b.disabled=true);
+
+ try{
+  msg("Procesando eliminación del trabajador...");
+  const result=await deleteWorkerAPI(id);
+
+  if(result.success===false){
+   throw Error(result.error||"La eliminación no se completó.");
+  }
+
+  msg("Trabajador eliminado correctamente.");
+  await refreshAll();
+
+ }catch(error){
+  msg("No se pudo eliminar al trabajador: "+error.message,true);
+ }finally{
+  document.querySelectorAll("#workersBody button").forEach(b=>b.disabled=false);
+ }
 }
 
 /* EMPRESAS */
