@@ -1,0 +1,756 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+<title>Editor de Documentos | Grupo García Corona</title>
+
+<style>
+:root{
+ --navy:#102b46;
+ --blue:#175b88;
+ --gold:#c99a32;
+ --bg:#edf1f6;
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:var(--bg);
+ color:#253447;
+}
+
+/* ENCABEZADO */
+
+header{
+ background:linear-gradient(120deg,#102b46,#1d4c70);
+ color:white;
+ padding:14px 20px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:12px;
+ position:sticky;
+ top:0;
+ z-index:100;
+ box-shadow:0 3px 15px #0002;
+}
+
+.brand{
+ font-size:17px;
+ font-weight:bold;
+}
+
+.brand small{
+ display:block;
+ font-size:11px;
+ font-weight:normal;
+ opacity:.8;
+ margin-top:4px;
+}
+
+.actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:7px;
+}
+
+button{
+ border:none;
+ border-radius:8px;
+ padding:10px 13px;
+ cursor:pointer;
+ font-weight:bold;
+}
+
+.btn-white{
+ background:white;
+ color:var(--navy);
+}
+
+.btn-gold{
+ background:var(--gold);
+ color:#172638;
+}
+
+.btn-blue{
+ background:#244761;
+ color:white;
+}
+
+button:hover{
+ opacity:.85;
+}
+
+/* DISTRIBUCIÓN */
+
+main{
+ max-width:1400px;
+ margin:20px auto;
+ padding:0 15px;
+ display:grid;
+ grid-template-columns:250px 1fr;
+ gap:18px;
+}
+
+.panel{
+ background:white;
+ padding:16px;
+ border-radius:13px;
+ height:max-content;
+ position:sticky;
+ top:95px;
+ box-shadow:0 4px 18px #0000000b;
+}
+
+.panel h3{
+ margin:0 0 14px;
+ color:var(--navy);
+}
+
+.panel label{
+ display:block;
+ font-size:12px;
+ color:#68798c;
+ margin:13px 0 5px;
+}
+
+.panel select,
+.panel input{
+ width:100%;
+ padding:9px;
+ border:1px solid #d8e0e8;
+ border-radius:7px;
+ background:white;
+}
+
+.tools{
+ display:flex;
+ flex-wrap:wrap;
+ gap:6px;
+ margin-bottom:10px;
+}
+
+.tools button{
+ background:#edf2f7;
+ color:#18344d;
+ min-width:37px;
+ padding:9px;
+}
+
+.tools button:hover{
+ background:#dce7f0;
+}
+
+.panel hr{
+ border:none;
+ border-top:1px solid #e8edf2;
+ margin:15px 0;
+}
+
+.help{
+ font-size:12px;
+ line-height:1.5;
+ color:#758398;
+}
+
+/* DOCUMENTOS */
+
+.pages{
+ min-width:0;
+}
+
+.pagebar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ max-width:816px;
+ margin:0 auto 8px;
+ font-size:12px;
+ color:#64748b;
+}
+
+.paper{
+ width:min(100%,816px);
+ aspect-ratio:816 / 1056;
+ margin:0 auto 25px;
+ position:relative;
+ overflow:hidden;
+ background:white url("plantilla.jpg") center center / 100% 100% no-repeat;
+ box-shadow:0 6px 25px #102b4620;
+}
+
+/* ÁREA DE ESCRITURA */
+
+.editor{
+ position:absolute;
+ top:18%;
+ left:13.5%;
+ right:13.5%;
+ bottom:18%;
+ padding:0;
+ outline:none;
+ overflow:hidden;
+ overflow-wrap:anywhere;
+ color:#222;
+ font-family:Arial,sans-serif;
+ font-size:14px;
+ line-height:1.5;
+}
+
+.editor:empty:before{
+ content:"Escribe aquí tu documento...";
+ color:#a5aeb8;
+ pointer-events:none;
+}
+
+.editor p{
+ margin:0 0 10px;
+}
+
+.editor img{
+ max-width:100%;
+ height:auto;
+}
+
+.page-number{
+ position:absolute;
+ bottom:6%;
+ right:13.5%;
+ font-size:10px;
+ color:#7b8794;
+ pointer-events:none;
+}
+
+.status{
+ font-size:12px;
+ color:#6b7b8d;
+ margin-top:12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+
+ main{
+  grid-template-columns:1fr;
+ }
+
+ .panel{
+  position:static;
+ }
+
+ header{
+  position:relative;
+ }
+
+ .paper{
+  width:100%;
+ }
+
+}
+
+/* IMPRESIÓN Y PDF */
+
+@media print{
+
+ @page{
+  size:letter;
+  margin:0;
+ }
+
+ html,body{
+  margin:0!important;
+  padding:0!important;
+  background:white!important;
+ }
+
+ header,
+ .panel,
+ .pagebar{
+  display:none!important;
+ }
+
+ main{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  max-width:none!important;
+ }
+
+ .pages{
+  display:block!important;
+ }
+
+ .paper{
+  width:8.5in!important;
+  height:11in!important;
+  aspect-ratio:auto!important;
+  margin:0!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  break-after:page;
+  page-break-after:always;
+  -webkit-print-color-adjust:exact!important;
+  print-color-adjust:exact!important;
+  background-size:100% 100%!important;
+ }
+
+ .paper:last-child{
+  break-after:auto;
+  page-break-after:auto;
+ }
+
+ .editor{
+  overflow:hidden!important;
+  outline:none!important;
+ }
+
+ .editor:empty:before{
+  content:"";
+ }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+ <div class="brand">
+  GRUPO GARCÍA CORONA
+  <small>Editor de Documentos Corporativos</small>
+ </div>
+
+ <div class="actions">
+  <button class="btn-white" onclick="newPage()">
+   ＋ Nueva página
+  </button>
+
+  <button class="btn-white" onclick="saveDraft()">
+   Guardar
+  </button>
+
+  <button class="btn-white" onclick="openDraft()">
+   Abrir
+  </button>
+
+  <button class="btn-gold" onclick="downloadPDF()">
+   Descargar PDF
+  </button>
+ </div>
+
+</header>
+
+<main>
+
+<!-- PANEL DE HERRAMIENTAS -->
+
+<aside class="panel">
+
+ <h3>Formato de documento</h3>
+
+ <label>Tipo de letra</label>
+
+ <select id="font" onchange="format('fontName',this.value)">
+  <option value="Arial">Arial</option>
+  <option value="Times New Roman">Times New Roman</option>
+  <option value="Calibri">Calibri</option>
+  <option value="Georgia">Georgia</option>
+  <option value="Verdana">Verdana</option>
+ </select>
+
+ <label>Tamaño de letra</label>
+
+ <select id="fontSize" onchange="format('fontSize',this.value)">
+  <option value="2">10 pt</option>
+  <option value="3" selected>12 pt</option>
+  <option value="4">14 pt</option>
+  <option value="5">18 pt</option>
+  <option value="6">24 pt</option>
+  <option value="7">36 pt</option>
+ </select>
+
+ <label>Estilo de texto</label>
+
+ <div class="tools">
+  <button onclick="format('bold')" title="Negrita"><b>B</b></button>
+  <button onclick="format('italic')" title="Cursiva"><i>I</i></button>
+  <button onclick="format('underline')" title="Subrayado"><u>U</u></button>
+  <button onclick="format('strikeThrough')" title="Tachado"><s>S</s></button>
+ </div>
+
+ <label>Alineación</label>
+
+ <div class="tools">
+  <button onclick="format('justifyLeft')">☰</button>
+  <button onclick="format('justifyCenter')">≡</button>
+  <button onclick="format('justifyRight')">☷</button>
+  <button onclick="format('justifyFull')">▤</button>
+ </div>
+
+ <label>Listas</label>
+
+ <div class="tools">
+  <button onclick="format('insertUnorderedList')">• Lista</button>
+  <button onclick="format('insertOrderedList')">1. Lista</button>
+ </div>
+
+ <label>Color de texto</label>
+
+ <input type="color" value="#222222"
+ onchange="format('foreColor',this.value)">
+
+ <hr>
+
+ <button class="btn-blue" style="width:100%"
+ onclick="insertImage()">
+  🖼 Insertar imagen
+ </button>
+
+ <button class="btn-blue" style="width:100%;margin-top:7px"
+ onclick="format('removeFormat')">
+  Quitar formato
+ </button>
+
+ <button class="btn-blue" style="width:100%;margin-top:7px"
+ onclick="clearPage()">
+  Limpiar página
+ </button>
+
+ <hr>
+
+ <button class="btn-gold" style="width:100%"
+ onclick="newPage()">
+  ＋ Agregar otra hoja
+ </button>
+
+ <div class="status" id="status">
+  Documento nuevo · 1 página
+ </div>
+
+ <p class="help">
+  Selecciona el texto que quieras modificar y utiliza las herramientas.
+  Cada hoja conserva automáticamente la plantilla institucional.
+ </p>
+
+</aside>
+
+<!-- ÁREA DE DOCUMENTOS -->
+
+<section class="pages" id="pages">
+
+ <div class="pagebar">
+  <span>Página 1</span>
+  <span>Plantilla oficial GGC</span>
+ </div>
+
+ <div class="paper">
+
+  <div class="editor"
+   contenteditable="true"
+   spellcheck="true">
+  </div>
+
+  <div class="page-number">1</div>
+
+ </div>
+
+</section>
+
+</main>
+
+<input
+ type="file"
+ id="imageInput"
+ accept="image/*"
+ hidden
+>
+
+<script>
+
+/* VARIABLES */
+
+let activeEditor=null;
+
+const pagesContainer=document.getElementById("pages");
+
+function getEditors(){
+ return [...document.querySelectorAll(".editor")];
+}
+
+function setActive(editor){
+ activeEditor=editor;
+}
+
+document.addEventListener("focusin",function(e){
+
+ if(e.target.classList.contains("editor")){
+  setActive(e.target);
+ }
+
+});
+
+/* FORMATO DE TEXTO */
+
+function format(command,value=null){
+
+ if(!activeEditor){
+  activeEditor=getEditors()[0];
+ }
+
+ activeEditor.focus();
+
+ document.execCommand(command,false,value);
+
+}
+
+/* ACTUALIZAR INFORMACIÓN */
+
+function updateStatus(){
+
+ const total=getEditors().length;
+
+ document.getElementById("status").textContent=
+ "Documento · "+total+" página(s)";
+
+}
+
+/* CREAR NUEVA PÁGINA */
+
+function newPage(content=""){
+
+ const number=getEditors().length+1;
+
+ const bar=document.createElement("div");
+
+ bar.className="pagebar";
+
+ bar.innerHTML=`
+  <span>Página ${number}</span>
+  <span>Plantilla oficial GGC</span>
+ `;
+
+ const paper=document.createElement("div");
+
+ paper.className="paper";
+
+ const editor=document.createElement("div");
+
+ editor.className="editor";
+ editor.contentEditable="true";
+ editor.spellcheck=true;
+ editor.innerHTML=content;
+
+ editor.addEventListener("focus",function(){
+  setActive(editor);
+ });
+
+ const pageNumber=document.createElement("div");
+
+ pageNumber.className="page-number";
+ pageNumber.textContent=number;
+
+ paper.appendChild(editor);
+ paper.appendChild(pageNumber);
+
+ pagesContainer.appendChild(bar);
+ pagesContainer.appendChild(paper);
+
+ setActive(editor);
+
+ editor.focus();
+
+ updateStatus();
+
+}
+
+/* INSERTAR IMAGEN */
+
+function insertImage(){
+
+ document.getElementById("imageInput").click();
+
+}
+
+document.getElementById("imageInput").addEventListener("change",function(e){
+
+ const file=e.target.files[0];
+
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+  alert("Selecciona una imagen válida.");
+  return;
+ }
+
+ const reader=new FileReader();
+
+ reader.onload=function(){
+
+  if(!activeEditor){
+   activeEditor=getEditors()[0];
+  }
+
+  activeEditor.focus();
+
+  document.execCommand(
+   "insertImage",
+   false,
+   reader.result
+  );
+
+ };
+
+ reader.readAsDataURL(file);
+
+ e.target.value="";
+
+});
+
+/* LIMPIAR PÁGINA */
+
+function clearPage(){
+
+ if(!activeEditor){
+  activeEditor=getEditors()[0];
+ }
+
+ if(confirm("¿Deseas borrar el contenido de esta página?")){
+
+  activeEditor.innerHTML="";
+
+ }
+
+}
+
+/* GUARDAR BORRADOR */
+
+function saveDraft(){
+
+ const data={
+  pages:getEditors().map(editor=>editor.innerHTML),
+  date:new Date().toISOString()
+ };
+
+ try{
+
+  localStorage.setItem(
+   "ggc_documento",
+   JSON.stringify(data)
+  );
+
+  alert("Documento guardado correctamente en este dispositivo.");
+
+ }catch(error){
+
+  alert("No se pudo guardar. Puede que el documento tenga imágenes demasiado grandes.");
+
+ }
+
+}
+
+/* ABRIR BORRADOR */
+
+function openDraft(){
+
+ const saved=localStorage.getItem("ggc_documento");
+
+ if(!saved){
+
+  alert("No hay documentos guardados.");
+
+  return;
+
+ }
+
+ if(!confirm("¿Deseas abrir el borrador guardado?")){
+  return;
+ }
+
+ const data=JSON.parse(saved);
+
+ pagesContainer.innerHTML="";
+
+ const contents=data.pages||[""];
+
+ contents.forEach((content,index)=>{
+
+  const number=index+1;
+
+  const bar=document.createElement("div");
+
+  bar.className="pagebar";
+
+  bar.innerHTML=`
+   <span>Página ${number}</span>
+   <span>Plantilla oficial GGC</span>
+  `;
+
+  const paper=document.createElement("div");
+
+  paper.className="paper";
+
+  const editor=document.createElement("div");
+
+  editor.className="editor";
+  editor.contentEditable="true";
+  editor.spellcheck=true;
+  editor.innerHTML=content;
+
+  editor.addEventListener("focus",function(){
+   setActive(editor);
+  });
+
+  const pageNumber=document.createElement("div");
+
+  pageNumber.className="page-number";
+  pageNumber.textContent=number;
+
+  paper.append(editor,pageNumber);
+
+  pagesContainer.append(bar,paper);
+
+ });
+
+ activeEditor=getEditors()[0];
+
+ updateStatus();
+
+ alert("Documento abierto correctamente.");
+
+}
+
+/* DESCARGAR PDF */
+
+function downloadPDF(){
+
+ // Abre la ventana de impresión.
+ // Selecciona "Guardar como PDF" para descargar.
+
+ window.print();
+
+}
+
+/* INICIALIZACIÓN */
+
+activeEditor=getEditors()[0];
+
+activeEditor.addEventListener("focus",function(){
+
+ setActive(activeEditor);
+
+});
+
+updateStatus();
+
+</script>
+
+</body>
+</html>
