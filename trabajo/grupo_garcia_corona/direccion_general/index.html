@@ -7,6 +7,994 @@
 <title>Dirección General | Grupo García Corona</title>
 <link rel="icon" href="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>Dirección General | Grupo García Corona</title>
+<link rel="icon" href="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#102b46;--blue:#175b88;--gold:#c99a32;--bg:#f2f5f8;--border:#dce3ea;--text:#26384a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
+header{background:var(--navy);color:white;padding:18px 25px;display:flex;gap:15px;align-items:center}
+header img{width:58px;height:58px;object-fit:contain;background:white;border-radius:12px;padding:5px}
+header h1{font-size:19px;margin:0}
+header small{color:#d5e2ee}
+.login{max-width:420px;margin:65px auto;background:white;padding:30px;border-radius:15px;box-shadow:0 8px 35px #102b4618}
+.login img{width:100px;display:block;margin:auto}
+input,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;margin:6px 0 13px}
+label{font-size:13px;font-weight:bold}
+button{padding:11px 15px;border:0;border-radius:8px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}
+button.gold{background:var(--gold);color:#172b40}
+button.red{background:#b83232}
+button.green{background:#16804a}
+button.gray{background:#64748b}
+button:disabled{opacity:.55;cursor:wait}
+.hidden{display:none!important}
+.container{max-width:1450px;margin:auto;padding:22px}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:20px}
+nav{background:var(--navy);padding:15px;border-radius:13px;height:max-content;position:sticky;top:15px}
+nav button{width:100%;display:block;text-align:left;background:transparent;color:#e5edf5;margin:5px 0}
+nav button.active,nav button:hover{background:#ffffff20}
+.panel{background:white;border:1px solid var(--border);padding:20px;border-radius:13px;margin-bottom:17px}
+.panel h2{font-size:19px;color:var(--navy);margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px;margin-bottom:17px}
+.stat{background:white;border:1px solid var(--border);padding:17px;border-radius:12px}
+.stat strong{display:block;font-size:27px;color:var(--blue);margin-top:8px}
+.muted{font-size:13px;color:#718096}
+table{width:100%;border-collapse:collapse;min-width:600px}
+td,th{padding:11px;border-bottom:1px solid var(--border);text-align:left;font-size:13px}
+th{background:#edf3f8;color:var(--navy)}
+.tablewrap{overflow:auto}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.profile{display:grid;grid-template-columns:140px 1fr;gap:20px}
+.profile img{width:130px;height:130px;object-fit:cover;border-radius:14px;background:#e8edf2}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.info div{padding:11px;background:#f4f7fa;border-radius:8px;overflow-wrap:anywhere}
+.info small{display:block;color:#718096;margin-bottom:5px}
+#message{display:none;padding:12px;border-radius:8px;margin-bottom:14px}
+.file{padding:13px;border:1px solid var(--border);border-radius:9px;margin:9px 0}
+.inline-check{display:flex;align-items:center;gap:8px;font-weight:normal}
+.inline-check input{width:auto;margin:0}
+
+/* Recursos Humanos */
+.uuid-field{
+ background:#f4f7fa;
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:15px;
+ margin:12px 0;
+}
+.uuid-field input{
+ font-family:monospace;
+ letter-spacing:.3px;
+}
+.hr-status{
+ padding:12px;
+ border-radius:8px;
+ margin:12px 0;
+ font-size:13px;
+ display:none;
+}
+.hr-status.success{display:block;background:#e7f4ec;color:#17643b}
+.hr-status.error{display:block;background:#fae8e8;color:#9b2525}
+.hr-status.info{display:block;background:#eaf2f8;color:#175b88}
+.hr-worker-preview{
+ padding:14px;
+ background:#f4f7fa;
+ border:1px solid var(--border);
+ border-radius:9px;
+ margin:12px 0;
+ overflow-wrap:anywhere;
+}
+.hr-worker-preview strong{color:var(--navy)}
+.hr-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.hr-actions button{flex:1;min-width:180px}
+
+@media(max-width:850px){
+ .container{padding:16px}
+ .layout{grid-template-columns:minmax(0,1fr);gap:14px}
+ nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ nav button{font-size:13px;margin:0;min-width:0;white-space:normal;overflow-wrap:anywhere}
+ .profile{grid-template-columns:1fr}
+ .info,.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+html{width:100%;overflow-x:hidden}
+body{min-width:320px;width:100%;overflow-x:hidden}
+.container,.layout,.layout>div,.view,.panel{min-width:0;max-width:100%}
+header{min-width:0;flex-wrap:wrap;padding:clamp(12px,3vw,18px) clamp(12px,4vw,25px)}
+header>div{min-width:0;flex:1}
+header h1{font-size:clamp(16px,2.4vw,19px);line-height:1.25;overflow-wrap:anywhere}
+header small{display:block;line-height:1.35}
+.welcome-panel h2{font-size:clamp(18px,3vw,22px);line-height:1.3;overflow-wrap:anywhere}
+.welcome-panel p{line-height:1.5;margin-bottom:0}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}
+.stat{min-width:0;overflow-wrap:anywhere}
+.tablewrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{min-width:600px}
+input,select{min-width:0;max-width:100%;font-size:16px}
+button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:560px){
+ .container{padding:10px}
+ .panel{padding:14px;border-radius:11px}
+ nav{padding:10px;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ nav button{padding:10px 8px;font-size:12px;line-height:1.3}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .stat{padding:12px;font-size:13px}
+ .stat strong{font-size:clamp(21px,7vw,27px)}
+ .info,.grid2{grid-template-columns:minmax(0,1fr)}
+ .profile img{max-width:120px;height:120px}
+ .login{margin:25px 12px;padding:22px}
+ header img{width:48px;height:48px}
+ .hr-actions{flex-direction:column}
+ .hr-actions button{width:100%}
+}
+@media(max-width:360px){
+ nav{grid-template-columns:minmax(0,1fr)}
+ .cards{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+
+<body>
+<header>
+<img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Grupo García Corona">
+<div>
+<h1>Portal de Dirección General</h1>
+<small>Grupo García Corona, S.A.S.</small>
+</div>
+</header>
+
+<section id="loginView" class="login">
+<img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Logo">
+<h2 style="text-align:center;color:#102b46">Acceso de Dirección General</h2>
+<label for="email">Número de trabajador o correo corporativo</label>
+<input id="email" type="text" autocomplete="username" placeholder="Número de trabajador o correo@grupogarciacorona.com.mx">
+<label for="password">Contraseña</label>
+<input id="password" type="password" autocomplete="current-password">
+<button id="loginButton" style="width:100%" onclick="login()">Iniciar sesión</button>
+<p id="loginError" style="color:#b83232;font-size:13px"></p>
+</section>
+
+<main id="app" class="container hidden">
+<div id="message"></div>
+<div class="layout">
+
+<nav>
+<button class="active" onclick="page('inicio',this)">▦ Resumen ejecutivo</button>
+<button onclick="page('empresas',this)">▣ Empresas</button>
+<button onclick="page('personal',this)">♙ Trabajadores</button>
+<button onclick="page('areas',this)">▤ Áreas</button>
+<button onclick="page('archivos',this)">▤ Archivos corporativos</button>
+<button onclick="page('recursosHumanos',this)">♙ Recursos Humanos</button>
+<button onclick="page('historial',this)">◷ Historial</button>
+<button onclick="page('miPerfil',this)">♙ Mi perfil</button>
+<button onclick="logout()">↪ Cerrar sesión</button>
+</nav>
+
+<div>
+
+<section id="inicio" class="view">
+<div class="panel welcome-panel">
+<h2 id="welcomeTitle">Bienvenido</h2>
+<p class="muted">Director General de Grupo García Corona</p>
+</div>
+<div class="cards">
+<div class="stat">Empresas<strong id="totalCompanies">—</strong></div>
+<div class="stat">Empresas activas<strong id="activeCompanies">—</strong></div>
+<div class="stat">Trabajadores<strong id="totalWorkers">—</strong></div>
+<div class="stat">Áreas<strong id="totalAreas">—</strong></div>
+</div>
+<div class="panel">
+<h2>Indicadores disponibles</h2>
+<p class="muted">Los indicadores se mostrarán únicamente cuando existan datos reales disponibles en los sistemas corporativos conectados.</p>
+<div id="indicators"></div>
+</div>
+</section>
+
+<section id="empresas" class="view hidden">
+<div class="panel">
+<h2>Administración de empresas</h2>
+<p class="muted">Dirección General puede activar o desactivar empresas. No puede eliminarlas ni modificar sus datos de registro.</p>
+<input id="companySearch" placeholder="Buscar empresa..." oninput="renderCompanies()">
+<div class="tablewrap">
+<table>
+<thead><tr><th>Empresa</th><th>Estado</th><th>Acción</th></tr></thead>
+<tbody id="companiesBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="personal" class="view hidden">
+<div class="panel">
+<h2>Directorio corporativo</h2>
+<input id="searchWorker" placeholder="Buscar por nombre, número o correo..." oninput="renderWorkers()">
+<div class="grid2">
+<select id="filterCompany" onchange="renderWorkers()"><option value="">Todas las empresas</option></select>
+<select id="filterArea" onchange="renderWorkers()"><option value="">Todas las áreas</option></select>
+</div>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Trabajador</th><th>Número</th><th>Empresa</th><th>Área</th><th>Perfil</th></tr></thead>
+<tbody id="workersBody"></tbody>
+</table>
+</div>
+</div>
+<div id="workerProfile" class="panel hidden"></div>
+</section>
+
+<section id="areas" class="view hidden">
+<div class="panel">
+<h2>Áreas corporativas</h2>
+<p class="muted">Consulta de las áreas registradas en la estructura de Grupo García Corona.</p>
+<input id="areaSearch" placeholder="Buscar área..." oninput="renderAreas()">
+<div class="tablewrap">
+<table>
+<thead><tr><th>Área</th><th>Empresa</th></tr></thead>
+<tbody id="areasBody"></tbody>
+</table>
+</div>
+<p class="muted" id="areasCount"></p>
+</div>
+</section>
+
+<section id="archivos" class="view hidden">
+<div class="panel">
+<h2>Archivos corporativos privados</h2>
+<p class="muted">Los documentos se almacenan en un bucket privado. El acceso y los permisos se validan en el servidor.</p>
+<label for="fileInput">Seleccionar archivo</label>
+<input type="file" id="fileInput">
+<label for="fileDescription">Nombre o descripción</label>
+<input id="fileDescription" placeholder="Descripción del documento">
+<button id="uploadButton" class="gold" onclick="uploadFile()">Subir archivo privado</button>
+<p class="muted">Tamaño máximo: 15 MB por archivo.</p>
+</div>
+<div class="panel">
+<h2>Mis archivos y documentos compartidos</h2>
+<div id="filesList"></div>
+</div>
+<div class="panel hidden" id="permissionsPanel">
+<h2>Administrar permisos del archivo</h2>
+<div id="permissionFileName"></div>
+<label for="recipient">Correo corporativo o número de trabajador</label>
+<input id="recipient" placeholder="correo@grupogarciacorona.com.mx o número">
+<div class="grid2">
+<label class="inline-check"><input type="checkbox" id="canView" checked> Puede ver</label>
+<label class="inline-check"><input type="checkbox" id="canDownload"> Puede descargar</label>
+</div>
+<button onclick="savePermission()">Guardar permiso</button>
+<div id="permissionList"></div>
+</div>
+</section>
+
+<!-- NUEVA SECCIÓN: RECURSOS HUMANOS -->
+<section id="recursosHumanos" class="view hidden">
+<div class="panel">
+<h2>Recursos Humanos — Alta de trabajadores</h2>
+<p class="muted">
+Autoriza a un trabajador existente para ingresar al módulo de Recursos Humanos.
+Puedes escribir el UUID manualmente o seleccionar al trabajador para que el sistema lo complete automáticamente.
+</p>
+
+<div class="uuid-field">
+<label for="hrUuid">UUID del usuario</label>
+<input
+ id="hrUuid"
+ type="text"
+ placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+ autocomplete="off"
+ oninput="hrManualUuidChanged()"
+>
+<p class="muted">Este campo recibe el UUID que se guardará en rrhh_cuentas_permitidas.uuid_trabajador.</p>
+</div>
+
+<label for="hrWorkerSelect">Seleccionar trabajador registrado</label>
+<select id="hrWorkerSelect" onchange="hrSelectWorker()">
+<option value="">Cargando trabajadores...</option>
+</select>
+
+<div id="hrWorkerPreview" class="hr-worker-preview hidden"></div>
+
+<div class="hr-actions">
+<button class="green" id="hrRegisterButton" onclick="registerHRPermission()">
+DAR DE ALTA EN RECURSOS HUMANOS
+</button>
+<button class="gray" onclick="clearHRForm()">Limpiar formulario</button>
+</div>
+
+<div id="hrStatus" class="hr-status"></div>
+</div>
+
+<div class="panel">
+<h2>Información del registro</h2>
+<p class="muted">
+El alta registra el UUID del trabajador en la tabla rrhh_cuentas_permitidas.
+El estado inicial será ACTIVO. No se crea una cuenta nueva ni se modifican los datos del trabajador.
+</p>
+<div class="info">
+<div><small>Tabla de destino</small><b>rrhh_cuentas_permitidas</b></div>
+<div><small>Columna UUID</small><b>uuid_trabajador</b></div>
+<div><small>Estado inicial</small><b>ACTIVO</b></div>
+<div><small>Origen del UUID</small><b>trabajadores.id</b></div>
+</div>
+</div>
+</section>
+
+<section id="historial" class="view hidden">
+<div class="panel">
+<h2>Historial de actividad</h2>
+<p class="muted">Registro de accesos y actividades de Dirección General.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Fecha</th><th>Actividad</th><th>Detalle</th></tr></thead>
+<tbody id="historyBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="miPerfil" class="view hidden">
+<div class="panel">
+<h2>Mi perfil</h2>
+<p class="muted">Consulta de tus datos personales y de identificación corporativa. La información de este apartado es únicamente de lectura.</p>
+<div id="myProfileContent"><p class="muted">Cargando perfil...</p></div>
+</div>
+</section>
+
+</div>
+</div>
+</main>
+
+<script>
+const SUPABASE_URL="https://ivzvtquprndajglezrgf.supabase.co";
+const SUPABASE_KEY="sb_publishable_YAsSsAsQvoirMY_TqVi65w_V8SJ3gyt";
+const API=SUPABASE_URL+"/functions/v1/ggc-api";
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let companies=[],workers=[],areas=[],files=[],selectedFile=null;
+let currentDirector=null;
+
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function msg(t,error=false){
+ const e=document.getElementById("message");
+ e.textContent=t;
+ e.style.display="block";
+ e.style.background=error?"#fae8e8":"#e7f4ec";
+ e.style.color=error?"#9b2525":"#17643b";
+}
+
+async function api(action,data={}){
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session)throw Error("Sesión no válida");
+
+ const r=await fetch(API,{
+  method:"POST",
+  headers:{
+   "Content-Type":"application/json",
+   "apikey":SUPABASE_KEY,
+   "Authorization":"Bearer "+session.access_token
+  },
+  body:JSON.stringify({action,...data})
+ });
+
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok||j.error)throw Error(j.error||j.message||"Error del servidor");
+ return j;
+}
+
+async function login(){
+ const button=document.getElementById("loginButton");
+ const identifier=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+
+ button.disabled=true;
+ document.getElementById("loginError").textContent="";
+
+ try{
+  if(!identifier||!password)
+   throw new Error("Ingresa tu número de trabajador o correo corporativo y contraseña.");
+
+  const response=await fetch(API,{
+   method:"POST",
+   headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY},
+   body:JSON.stringify({
+    action:"login",
+    numero_trabajador:/^\d{10}$/.test(identifier)?identifier:"",
+    correo_corporativo:/^\d{10}$/.test(identifier)?"":identifier,
+    password
+   })
+  });
+
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||result.error)
+   throw new Error(result.error||result.message||"No fue posible iniciar sesión.");
+
+  if(!result.access_token||!result.refresh_token)
+   throw new Error("El servidor no devolvió una sesión válida.");
+
+  const {error:setError}=await sb.auth.setSession({
+   access_token:result.access_token,
+   refresh_token:result.refresh_token
+  });
+
+  if(setError)throw setError;
+
+  const dashboard=await api("director_dashboard");
+
+  document.getElementById("loginView").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+
+  setDirectorIdentity(dashboard);
+  await refresh();
+
+ }catch(e){
+  await sb.auth.signOut();
+  document.getElementById("loginError").textContent=e.message||"Error al iniciar sesión.";
+ }finally{
+  button.disabled=false;
+ }
+}
+
+function setDirectorIdentity(dashboard){
+ const director=dashboard?.director||{};
+ currentDirector=director;
+ const ownWorker=(dashboard?.workers||[]).find(w=>w.id===director.uuid);
+ const name=ownWorker?.nombre_completo||director.nombre||director.email||"Director General";
+ document.getElementById("welcomeTitle").textContent="Bienvenido, "+name;
+}
+
+async function loadMyProfile(){
+ const box=document.getElementById("myProfileContent");
+
+ try{
+  const {data:{user}}=await sb.auth.getUser();
+  if(!user)throw new Error("No se encontró una sesión activa.");
+
+  const r=await api("director_worker_detail",{trabajador_id:user.id});
+  const w=r.worker||{};
+  const photo=w.foto_url||"https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png";
+
+  box.innerHTML=`<div class="profile">
+   <img src="${esc(photo)}" alt="Foto de perfil" onerror="this.src='https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png'">
+   <div><h3>${esc(w.nombre_completo||"Director General")}</h3>
+   <p class="muted">Director General de Grupo García Corona</p>
+   <p class="muted">Fotografía de perfil de solo consulta.</p></div>
+  </div>
+  <div class="info">
+   ${field("Número de trabajador",w.numero_trabajador)}
+   ${field("Correo corporativo",w.correo_corporativo)}
+   ${field("Correo personal",w.correo_personal)}
+   ${field("Teléfono personal",w.telefono_personal)}
+   ${field("Empresa",w.empresa_nombre)}
+   ${field("Área",w.area_nombre)}
+   ${field("Puesto",w.puesto)}
+   ${field("Folio de expediente",w.folio_expediente)}
+   ${field("Folio de seguimiento",w.folio_seguimiento)}
+   ${field("Fecha de registro",w.fecha_registro)}
+   ${field("Primer acceso completado",w.primer_acceso_completado?"Sí":"No")}
+  </div>
+  <div class="file" style="margin-top:16px">
+   <b>¿Quieres cambiar tu foto de perfil?</b>
+   <p class="muted">Si deseas cambiar tu foto de perfil, hazlo desde el Portal Corporativo.</p>
+  </div>`;
+
+ }catch(e){
+  box.innerHTML=`<p style="color:#b83232">${esc(e.message)}</p>`;
+ }
+}
+
+async function logout(){
+ await sb.auth.signOut();
+ location.reload();
+}
+
+function page(id,btn){
+ document.querySelectorAll(".view").forEach(x=>x.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+
+ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+
+ if(id==="historial")loadHistory();
+ if(id==="miPerfil")loadMyProfile();
+ if(id==="archivos")loadFiles();
+ if(id==="recursosHumanos")renderHRWorkers();
+}
+
+async function refresh(){
+ try{
+  const r=await api("director_dashboard");
+
+  companies=r.companies||[];
+  workers=r.workers||[];
+  areas=r.areas||[];
+
+  document.getElementById("totalCompanies").textContent=companies.length;
+  document.getElementById("activeCompanies").textContent=companies.filter(x=>x.activa).length;
+  document.getElementById("totalWorkers").textContent=workers.length;
+  document.getElementById("totalAreas").textContent=areas.length;
+
+  document.getElementById("filterCompany").innerHTML=
+   '<option value="">Todas las empresas</option>'+
+   companies.map(c=>`<option value="${esc(c.id)}">${esc(c.nombre)}</option>`).join("");
+
+  document.getElementById("filterArea").innerHTML=
+   '<option value="">Todas las áreas</option>'+
+   areas.map(a=>`<option value="${esc(a.id)}">${esc(a.nombre)}</option>`).join("");
+
+  renderCompanies();
+  renderWorkers();
+  renderAreas();
+  renderHRWorkers();
+
+  document.getElementById("indicators").innerHTML=
+   (r.indicators||[]).map(x=>`<p>${esc(x.label)}: <b>${esc(x.value)}</b></p>`).join("")||
+   '<p class="muted">No hay indicadores adicionales conectados.</p>';
+
+ }catch(e){
+  msg(e.message,true);
+ }
+}
+
+function renderCompanies(){
+ const q=(document.getElementById("companySearch").value||"").toLowerCase();
+
+ document.getElementById("companiesBody").innerHTML=
+  companies.filter(c=>String(c.nombre||"").toLowerCase().includes(q))
+  .map(c=>`<tr>
+   <td>${esc(c.nombre)}</td>
+   <td>${c.activa?"Activa":"Inactiva"}</td>
+   <td><button class="${c.activa?'red':'green'}" onclick="toggleCompany('${c.id}',${!c.activa})">${c.activa?"Desactivar":"Activar"}</button></td>
+  </tr>`).join("");
+}
+
+async function toggleCompany(id,activa){
+ if(!confirm(`¿Confirmas ${activa?"activar":"desactivar"} esta empresa?`))return;
+
+ try{
+  await api("director_toggle_company",{empresa_id:id,activa});
+  msg("Estado de empresa actualizado.");
+  await refresh();
+ }catch(e){
+  msg(e.message,true);
+ }
+}
+
+function renderWorkers(){
+ const q=(document.getElementById("searchWorker").value||"").toLowerCase();
+ const co=document.getElementById("filterCompany").value;
+ const ar=document.getElementById("filterArea").value;
+
+ const list=workers.filter(w=>
+  (!co||w.empresa_id===co)&&
+  (!ar||w.area_id===ar)&&
+  [w.nombre_completo,w.numero_trabajador,w.correo_corporativo]
+   .some(x=>String(x||"").toLowerCase().includes(q))
+ );
+
+ document.getElementById("workersBody").innerHTML=
+  list.map(w=>`<tr>
+   <td>${esc(w.nombre_completo)}</td>
+   <td>${esc(w.numero_trabajador)}</td>
+   <td>${esc(w.empresa_nombre||"")}</td>
+   <td>${esc(w.area_nombre||"")}</td>
+   <td><button onclick="openWorker('${w.id}')">Ver perfil</button></td>
+  </tr>`).join("");
+}
+
+function renderAreas(){
+ const search=(document.getElementById("areaSearch")?.value||"").toLowerCase();
+ const list=areas.filter(a=>
+  [a.nombre,a.empresa_nombre,a.empresa].some(v=>String(v||"").toLowerCase().includes(search))
+ );
+
+ const body=document.getElementById("areasBody");
+ if(!body)return;
+
+ body.innerHTML=list.map(a=>`<tr>
+  <td>${esc(a.nombre||a.nombre_area||"Área sin nombre")}</td>
+  <td>${esc(a.empresa_nombre||a.empresa||"—")}</td>
+ </tr>`).join("")||'<tr><td colspan="2">No hay áreas que coincidan con la búsqueda.</td></tr>';
+
+ const count=document.getElementById("areasCount");
+ if(count)count.textContent=`${list.length} de ${areas.length} áreas registradas`;
+}
+
+async function openWorker(id){
+ try{
+  const r=await api("director_worker_detail",{trabajador_id:id});
+  const w=r.worker;
+  const box=document.getElementById("workerProfile");
+  box.classList.remove("hidden");
+
+  box.innerHTML=`<h2>Perfil del trabajador</h2><div class="profile">
+  <img src="${esc(w.foto_url||"https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png")}" onerror="this.src='https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png'">
+  <div><h3>${esc(w.nombre_completo)}</h3><p class="muted">Identificación corporativa y expediente</p></div></div>
+  <div class="info">${field("UUID",w.id)}${field("Número de trabajador",w.numero_trabajador)}
+  ${field("Correo corporativo",w.correo_corporativo)}${field("Correo personal",w.correo_personal)}
+  ${field("Teléfono personal",w.telefono_personal)}${field("Empresa",w.empresa_nombre)}
+  ${field("Área",w.area_nombre)}${field("Puesto",w.puesto)}
+  ${field("Folio de expediente",w.folio_expediente)}${field("Folio de seguimiento",w.folio_seguimiento)}
+  ${field("Fecha de registro",w.fecha_registro)}${field("Primer acceso completado",w.primer_acceso_completado?"Sí":"No")}
+  </div><h3>Sistemas con acceso</h3><p>${(r.systems||[]).map(x=>esc(x.nombre)).join(", ")||"No hay sistemas adicionales vinculados."}</p>`;
+
+  box.scrollIntoView({behavior:"smooth"});
+ }catch(e){
+  msg(e.message,true);
+ }
+}
+
+function field(label,value){
+ return `<div><small>${esc(label)}</small><b>${esc(value||"—")}</b></div>`;
+}
+
+/* =====================================================
+   RECURSOS HUMANOS
+   ===================================================== */
+
+function isValidUUID(value){
+ return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
+}
+
+function renderHRWorkers(){
+ const select=document.getElementById("hrWorkerSelect");
+ if(!select)return;
+
+ const previous=select.value;
+
+ const activeWorkers=workers.filter(w=>w.id);
+
+ select.innerHTML='<option value="">Selecciona un trabajador registrado...</option>'+
+  activeWorkers.map(w=>`
+   <option value="${esc(w.id)}">
+    ${esc(w.nombre_completo||"Trabajador sin nombre")} — ${esc(w.numero_trabajador||"Sin número")}
+   </option>
+  `).join("");
+
+ if(previous&&activeWorkers.some(w=>w.id===previous)){
+  select.value=previous;
+ }
+
+ if(!activeWorkers.length){
+  select.innerHTML='<option value="">No hay trabajadores disponibles</option>';
+ }
+}
+
+function hrSelectWorker(){
+ const select=document.getElementById("hrWorkerSelect");
+ const uuidInput=document.getElementById("hrUuid");
+ const preview=document.getElementById("hrWorkerPreview");
+
+ const id=select.value;
+
+ if(!id){
+  preview.classList.add("hidden");
+  return;
+ }
+
+ const worker=workers.find(w=>w.id===id);
+
+ if(!worker){
+  preview.classList.add("hidden");
+  return;
+ }
+
+ // Completa automáticamente el UUID desde trabajadores.id
+ uuidInput.value=worker.id;
+
+ preview.classList.remove("hidden");
+ preview.innerHTML=`
+  <strong>Trabajador seleccionado</strong>
+  <div class="info" style="margin-top:10px">
+   ${field("Nombre completo",worker.nombre_completo)}
+   ${field("Número de trabajador",worker.numero_trabajador)}
+   ${field("Correo corporativo",worker.correo_corporativo)}
+   ${field("UUID",worker.id)}
+  </div>
+ `;
+ setHRStatus("UUID completado automáticamente desde el registro del trabajador.","info");
+}
+
+function hrManualUuidChanged(){
+ const value=document.getElementById("hrUuid").value.trim();
+ const select=document.getElementById("hrWorkerSelect");
+ const preview=document.getElementById("hrWorkerPreview");
+
+ const match=workers.find(w=>String(w.id||"").toLowerCase()===value.toLowerCase());
+
+ if(match){
+  select.value=match.id;
+  hrSelectWorker();
+ }else{
+  select.value="";
+  preview.classList.add("hidden");
+ }
+}
+
+function setHRStatus(message,type="info"){
+ const box=document.getElementById("hrStatus");
+ box.textContent=message;
+ box.className="hr-status "+type;
+}
+
+function clearHRForm(){
+ document.getElementById("hrUuid").value="";
+ document.getElementById("hrWorkerSelect").value="";
+ document.getElementById("hrWorkerPreview").classList.add("hidden");
+ const box=document.getElementById("hrStatus");
+ box.textContent="";
+ box.className="hr-status";
+}
+
+async function registerHRPermission(){
+ const uuid=document.getElementById("hrUuid").value.trim();
+ const button=document.getElementById("hrRegisterButton");
+
+ if(!uuid){
+  setHRStatus("Escribe un UUID o selecciona un trabajador de la lista.","error");
+  return;
+ }
+
+ if(!isValidUUID(uuid)){
+  setHRStatus("El UUID no tiene un formato válido. Verifica que esté completo.","error");
+  return;
+ }
+
+ const worker=workers.find(w=>String(w.id||"").toLowerCase()===uuid.toLowerCase());
+
+ if(!worker){
+  setHRStatus("El UUID no corresponde a un trabajador incluido en el directorio disponible. Selecciona un trabajador registrado o verifica el UUID.","error");
+  return;
+ }
+
+ const confirmed=confirm(
+  "¿Confirmas dar de alta este trabajador en Recursos Humanos?\n\n"+
+  "Trabajador: "+(worker.nombre_completo||"Sin nombre")+"\n"+
+  "Número: "+(worker.numero_trabajador||"Sin número")+"\n"+
+  "UUID: "+uuid+"\n\n"+
+  "El permiso se registrará con estado ACTIVO."
+ );
+
+ if(!confirmed)return;
+
+ button.disabled=true;
+ button.textContent="REGISTRANDO...";
+
+ try{
+  /*
+   * Esta acción debe implementarse en la Edge Function ggc-api.
+   * El servidor debe validar la autorización de Dirección General,
+   * comprobar que el trabajador existe y evitar UUID duplicados.
+   */
+  const result=await api("rrhh_cuenta_permitida_alta",{
+   uuid_trabajador:uuid
+  });
+
+  if(result.already_exists){
+   setHRStatus("Este trabajador ya tiene un registro en Recursos Humanos. No se creó un duplicado.","info");
+  }else{
+   setHRStatus(
+    result.message||"El trabajador fue dado de alta correctamente en Recursos Humanos.",
+    "success"
+   );
+  }
+
+  clearHRSelectionAfterSave();
+
+ }catch(e){
+  setHRStatus(
+   "No se pudo completar el alta: "+e.message+
+   ". Verifica que la acción rrhh_cuenta_permitida_alta esté implementada en ggc-api.",
+   "error"
+  );
+ }finally{
+  button.disabled=false;
+  button.textContent="DAR DE ALTA EN RECURSOS HUMANOS";
+ }
+}
+
+function clearHRSelectionAfterSave(){
+ document.getElementById("hrUuid").value="";
+ document.getElementById("hrWorkerSelect").value="";
+ document.getElementById("hrWorkerPreview").classList.add("hidden");
+}
+
+/* =====================================================
+   ARCHIVOS CORPORATIVOS
+   ===================================================== */
+
+async function uploadFile(){
+ const input=document.getElementById("fileInput");
+ const f=input.files[0];
+
+ if(!f)return msg("Selecciona un archivo.",true);
+ if(f.size>15*1024*1024)return msg("El archivo supera el límite de 15 MB.",true);
+
+ const button=document.getElementById("uploadButton");
+ button.disabled=true;
+
+ try{
+  const base64=await toBase64(f);
+
+  await api("file_upload",{
+   file_name:f.name,
+   mime_type:f.type||"application/octet-stream",
+   description:document.getElementById("fileDescription").value.trim(),
+   content_base64:base64
+  });
+
+  input.value="";
+  document.getElementById("fileDescription").value="";
+  msg("Archivo enviado al almacenamiento privado.");
+  await loadFiles();
+
+ }catch(e){
+  msg(e.message,true);
+ }finally{
+  button.disabled=false;
+ }
+}
+
+function toBase64(file){
+ return new Promise((resolve,reject)=>{
+  const r=new FileReader();
+  r.onload=()=>resolve(String(r.result).split(",")[1]);
+  r.onerror=()=>reject(new Error("No se pudo leer el archivo."));
+  r.readAsDataURL(file);
+ });
+}
+
+async function loadFiles(){
+ try{
+  const r=await api("files_list");
+  files=r.files||[];
+
+  document.getElementById("filesList").innerHTML=
+   files.map(f=>`<div class="file">
+   <b>${esc(f.file_name||f.nombre_original||f.nombre_archivo)}</b>
+   <p class="muted">${esc(f.description||f.descripcion||"")} · ${esc(f.created_at||f.fecha_subida||"")}</p>
+   <button onclick="viewFile('${f.id}')">Ver</button>
+   <button class="gray" ${f.es_propietario===false&&f.puede_descargar===false?'disabled':''} onclick="downloadFile('${f.id}')">Descargar</button>
+   ${f.es_propietario===false?'':'<button class="gold" onclick="managePermissions(\''+f.id+'\')">Permisos</button>'}
+   </div>`).join("")||'<p class="muted">No hay archivos disponibles.</p>';
+
+ }catch(e){
+  msg(e.message,true);
+ }
+}
+
+async function viewFile(id){
+ try{
+  const r=await api("file_open",{file_id:id});
+  if(!r.signed_url)throw Error("El servidor no devolvió un enlace autorizado.");
+  window.open(r.signed_url,"_blank","noopener");
+ }catch(e){
+  msg(e.message,true);
+ }
+}
+
+async function downloadFile(id){
+ try{
+  const r=await api("file_download",{file_id:id});
+  if(!r.signed_url)throw Error("El servidor no devolvió un enlace autorizado.");
+
+  const a=document.createElement("a");
+  a.href=r.signed_url;
+  a.download="";
+  a.target="_blank";
+  a.rel="noopener";
+  a.click();
+
+ }catch(e){
+  msg(e.message,true);
+ }
+}
+
+async function managePermissions(id){
+ selectedFile=id;
+ const f=files.find(x=>x.id===id);
+
+ document.getElementById("permissionFileName").textContent=
+  f?.file_name||f?.nombre_original||"Archivo";
+
+ document.getElementById("permissionsPanel").classList.remove("hidden");
+
+ try{
+  const r=await api("file_permissions_list",{file_id:id});
+
+  document.getElementById("permissionList").innerHTML=
+   (r.permissions||[]).map(p=>`<div class="file">
+   ${esc(p.recipient_label||p.recipient)} · Ver: ${p.can_view?"Sí":"No"} · Descargar: ${p.can_download?"Sí":"No"}
+   <button class="red" onclick="removePermission('${p.id}')">Revocar</button></div>`).join("")||
+   '<p class="muted">Sin permisos individuales.</p>';
+
+ }catch(e){
+  msg(e.message,true);
+ }
+}
+
+async function savePermission(){
+ if(!selectedFile||!document.getElementById("recipient").value.trim())
+  return msg("Indica el destinatario.",true);
+
+ try{
+  await api("file_permission_set",{
+   file_id:selectedFile,
+   recipient:document.getElementById("recipient").value.trim(),
+   can_view:document.getElementById("canView").checked,
+   can_download:document.getElementById("canDownload").checked
+  });
+
+  msg("Permiso guardado.");
+  document.getElementById("recipient").value="";
+  await managePermissions(selectedFile);
+
+ }catch(e){
+  msg(e.message,true);
+ }
+}
+
+async function removePermission(id){
+ if(!confirm("¿Revocar el permiso de este destinatario?"))return;
+
+ try{
+  await api("file_permission_revoke",{permission_id:id});
+  await managePermissions(selectedFile);
+  msg("Permiso revocado.");
+ }catch(e){
+  msg(e.message,true);
+ }
+}
+
+async function loadHistory(){
+ try{
+  const r=await api("director_history");
+
+  document.getElementById("historyBody").innerHTML=
+   (r.history||[]).map(h=>`<tr>
+   <td>${esc(h.created_at)}</td>
+   <td>${esc(h.action)}</td>
+   <td>${esc(h.detail||"")}</td>
+   </tr>`).join("")||'<tr><td colspan="3">No hay registros.</td></tr>';
+
+ }catch(e){
+  msg(e.message,true);
+ }
+}
+
+/* Restaurar sesión existente */
+(async()=>{
+ const {data}=await sb.auth.getSession();
+
+ if(data.session){
+  try{
+   const r=await api("director_dashboard");
+
+   document.getElementById("loginView").classList.add("hidden");
+   document.getElementById("app").classList.remove("hidden");
+
+   setDirectorIdentity(r);
+   await refresh();
+
+  }catch(e){
+   await sb.auth.signOut();
+  }
+ }
+})();
+</script>
+</body>
+</html>
+
 <style>
 :root{--navy:#102b46;--blue:#175b88;--gold:#c99a32;--bg:#f2f5f8;--border:#dce3ea;--text:#26384a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
