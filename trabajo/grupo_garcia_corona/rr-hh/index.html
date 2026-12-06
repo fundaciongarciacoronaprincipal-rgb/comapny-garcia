@@ -17,10 +17,8 @@
 --light:#f3f6fa;
 --border:#e1e7ef;
 --muted:#748397;
---neon:#00bfff;
---neon2:#42dcff;
 --red:#b83232;
---green:#198754
+--green:#198754;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,sans-serif;min-height:100vh;background:var(--light);color:#24364a}
@@ -80,15 +78,10 @@ display:flex;gap:12px;align-items:center
 .sidebar nav button.active,.sidebar nav button:hover{background:#175b88;color:#fff}
 .nav-icon{width:22px;text-align:center;font-size:17px}
 .sidebar-bottom{margin-top:auto;padding:14px;border-top:1px solid #ffffff20}
-.sidebar-bottom button{
-width:100%;color:#ffb8b8;background:#ffffff0d
-}
+.sidebar-bottom button{width:100%;color:#ffb8b8;background:#ffffff0d}
 main{max-width:1250px;margin:0 auto;padding:clamp(15px,3vw,32px)}
 .view{animation:appear .3s ease}
-@keyframes appear{
-from{opacity:0;transform:translateY(8px)}
-to{opacity:1;transform:translateY(0)}
-}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .login-layout{
 width:100%;max-width:1020px;min-height:560px;margin:25px auto;
 display:grid;grid-template-columns:1fr 430px;background:#fff;
@@ -103,38 +96,23 @@ color:white;padding:55px 45px;display:flex;align-items:center;position:relative;
 content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%
 }
 .welcome-panel:before{width:330px;height:330px;right:-130px;top:-100px}
-.welcome-panel:after{
-width:250px;height:250px;right:-75px;bottom:-125px;border-color:#c99a3240
-}
+.welcome-panel:after{width:250px;height:250px;right:-75px;bottom:-125px;border-color:#c99a3240}
 .welcome-content{position:relative;z-index:1}
 .welcome-tag{
 display:inline-block;border:1px solid #ffffff40;color:#e9c978;
 border-radius:30px;padding:8px 13px;font-size:10px;font-weight:700;
 letter-spacing:1.5px;margin-bottom:25px
 }
-.welcome-panel h1{
-font-size:clamp(30px,4vw,43px);line-height:1.15;
-font-weight:900;margin-bottom:20px
-}
+.welcome-panel h1{font-size:clamp(30px,4vw,43px);line-height:1.15;font-weight:900;margin-bottom:20px}
 .welcome-panel h1 span{color:#e3bd64}
-.welcome-panel p{
-color:#d4e0eb;font-size:14px;line-height:1.9;max-width:390px
-}
-.welcome-divider{
-width:55px;height:3px;background:var(--gold);
-margin:28px 0;border-radius:5px
-}
+.welcome-panel p{color:#d4e0eb;font-size:14px;line-height:1.9;max-width:390px}
+.welcome-divider{width:55px;height:3px;background:var(--gold);margin:28px 0;border-radius:5px}
 .welcome-note{font-size:11px;color:#b9cddd;line-height:1.8}
-.form-panel{
-padding:45px 38px;display:flex;flex-direction:column;justify-content:center
-}
+.form-panel{padding:45px 38px;display:flex;flex-direction:column;justify-content:center}
 .form-logo{text-align:center;margin-bottom:20px}
 .form-logo img{width:76px;height:76px;object-fit:contain}
 .form-panel h2{color:var(--navy);font-size:23px;text-align:center;font-weight:900}
-.form-description{
-color:var(--muted);font-size:12px;text-align:center;
-line-height:1.7;margin:10px 0 25px
-}
+.form-description{color:var(--muted);font-size:12px;text-align:center;line-height:1.7;margin:10px 0 25px}
 .field{margin-bottom:16px}
 .field label,label{
 display:block;font-size:11px;font-weight:800;color:var(--navy);
@@ -164,12 +142,8 @@ color:#fff;font-size:12px;font-weight:800;margin-top:5px
 display:none;padding:12px 14px;border-radius:8px;font-size:12px;
 line-height:1.6;margin:0 0 15px
 }
-.message.error{
-display:block;color:#9b2929;background:#fff0f0;border:1px solid #f1cccc
-}
-.message.success{
-display:block;color:#17643b;background:#eaf7ef;border:1px solid #c7e8d2
-}
+.message.error{display:block;color:#9b2929;background:#fff0f0;border:1px solid #f1cccc}
+.message.success{display:block;color:#17643b;background:#eaf7ef;border:1px solid #c7e8d2}
 .security-note{text-align:center;color:var(--muted);font-size:10px;margin-top:20px}
 
 #welcomeAnimation{
@@ -180,18 +154,11 @@ overflow:hidden;align-items:center;justify-content:center
 }
 #welcomeAnimation.active{display:flex}
 .welcome-lights{
-position:absolute;inset:0;
-background:linear-gradient(90deg,transparent,#00bfff15,transparent);
+position:absolute;inset:0;background:linear-gradient(90deg,transparent,#00bfff15,transparent);
 animation:lightMove 3s linear infinite
 }
-@keyframes lightMove{
-from{transform:translateX(-100%)}
-to{transform:translateX(100%)}
-}
-.welcome-track{
-position:relative;width:100%;overflow:hidden;min-height:210px;
-display:flex;align-items:center;justify-content:center
-}
+@keyframes lightMove{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.welcome-track{position:relative;width:100%;overflow:hidden;min-height:210px;display:flex;align-items:center;justify-content:center}
 #welcomeText{
 position:absolute;left:0;transform:translateX(-110%);
 display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -211,60 +178,34 @@ text-shadow:0 0 8px #00bfff,0 0 22px #008cff
 63%{left:50%;transform:translateX(-50%)}
 100%{left:110%;transform:translateX(0)}
 }
-.welcome-small{
-position:absolute;bottom:16%;color:#a8dfff;font-size:10px;
-letter-spacing:3px;text-align:center;width:100%
-}
+.welcome-small{position:absolute;bottom:16%;color:#a8dfff;font-size:10px;letter-spacing:3px;text-align:center;width:100%}
+
 .profile-card{
 background:#081b2e;border:1px solid #00bfff55;border-radius:16px;
 overflow:hidden;box-shadow:0 0 15px #00bfff20,0 15px 45px #0002
 }
 .profile-banner{
 min-height:155px;
-background:radial-gradient(circle at 80% 20%,#00bfff30,transparent 40%),
-linear-gradient(110deg,#102b46,#0b3655);
-padding:27px 32px;display:flex;align-items:center;gap:18px;
-border-bottom:1px solid #00bfff33
+background:radial-gradient(circle at 80% 20%,#00bfff30,transparent 40%),linear-gradient(110deg,#102b46,#0b3655);
+padding:27px 32px;display:flex;align-items:center;gap:18px;border-bottom:1px solid #00bfff33
 }
-.profile-logo{
-width:78px;height:78px;object-fit:contain;background:#fff;
-border-radius:12px;padding:6px
-}
-.profile-banner h2{
-color:#fff;font-size:clamp(20px,3vw,29px);font-weight:900;
-text-shadow:0 0 14px #00bfff80
-}
-.profile-banner p{
-color:#9ddfff;font-size:10px;margin-top:7px;
-letter-spacing:1.5px;font-weight:700
-}
+.profile-logo{width:78px;height:78px;object-fit:contain;background:#fff;border-radius:12px;padding:6px}
+.profile-banner h2{color:#fff;font-size:clamp(20px,3vw,29px);font-weight:900;text-shadow:0 0 14px #00bfff80}
+.profile-banner p{color:#9ddfff;font-size:10px;margin-top:7px;letter-spacing:1.5px;font-weight:700}
 .profile-content{padding:clamp(18px,3vw,32px)}
-.profile-section-title{
-color:#fff;font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:18px
-}
+.profile-section-title{color:#fff;font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:18px}
 .profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.profile-item{
-background:#00bfff0e;border:1px solid #00bfff33;
-border-radius:10px;padding:17px;min-width:0
-}
-.profile-item label{
-color:#83a9c1;font-size:9px;letter-spacing:1.2px;margin-bottom:10px
-}
+.profile-item{background:#00bfff0e;border:1px solid #00bfff33;border-radius:10px;padding:17px;min-width:0}
+.profile-item label{color:#83a9c1;font-size:9px;letter-spacing:1.2px;margin-bottom:10px}
 .profile-item strong{
-display:block;color:var(--neon2);
-font-size:clamp(12px,1.5vw,16px);line-height:1.5;
+display:block;color:#42dcff;font-size:clamp(12px,1.5vw,16px);line-height:1.5;
 overflow-wrap:anywhere;text-shadow:0 0 5px #00bfffaa,0 0 15px #00bfff4d
 }
-.profile-footer{
-margin-top:23px;padding-top:19px;border-top:1px solid #00bfff29;
-display:flex;justify-content:space-between;align-items:center;gap:12px
-}
+.profile-footer{margin-top:23px;padding-top:19px;border-top:1px solid #00bfff29;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .profile-status{color:#7ee7b1;font-size:10px;font-weight:700}
-.logout-btn,.secondary-btn{
-background:transparent;border:1px solid #00bfff66;color:#6edcff;
-border-radius:7px;padding:10px 16px;font-size:10px;font-weight:800
-}
+.logout-btn,.secondary-btn{background:transparent;border:1px solid #00bfff66;color:#6edcff;border-radius:7px;padding:10px 16px;font-size:10px;font-weight:800}
 .logout-btn:hover,.secondary-btn:hover{background:#00bfff20}
+
 .panel{
 background:#fff;border:1px solid var(--border);border-radius:14px;
 padding:clamp(16px,2.5vw,25px);margin-bottom:18px;
@@ -274,10 +215,7 @@ box-shadow:0 8px 28px #102b460c
 .muted{font-size:12px;color:var(--muted);line-height:1.65}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .grid2>div{min-width:0}
-.form-grid{
-display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-gap:12px 15px;margin-top:16px
-}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 15px;margin-top:16px}
 .form-grid>div{min-width:0}
 .form-grid input,.form-grid select{margin-top:7px}
 .action-btn{
@@ -290,60 +228,64 @@ padding:12px 17px;font-size:12px;font-weight:800
 .action-btn.gray{background:#64748b}
 .action-btn:disabled{opacity:.45;cursor:not-allowed}
 .form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
-.notice{
-padding:13px 15px;border-radius:9px;background:#fff7e5;
-border:1px solid #f3e1b7;color:#765315;font-size:11px;
-line-height:1.6;margin:13px 0
-}
-.result{margin-top:13px}
-.filter-grid{
-display:grid;grid-template-columns:1.4fr 1fr 1fr;
-gap:11px;margin:16px 0
-}
+.notice{padding:13px 15px;border-radius:9px;background:#fff7e5;border:1px solid #f3e1b7;color:#765315;font-size:11px;line-height:1.6;margin:13px 0}
+
+.filter-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:11px;margin:16px 0}
 .worker-list{display:grid;gap:8px}
 .worker-row{
-width:100%;border:1px solid var(--border);background:#fff;
-border-radius:10px;padding:10px 13px;display:flex;
-align-items:center;gap:13px;text-align:left;color:#24364a;transition:.18s
+width:100%;border:1px solid var(--border);background:#fff;border-radius:10px;
+padding:10px 13px;display:flex;align-items:center;gap:13px;text-align:left;color:#24364a;transition:.18s
 }
-.worker-row:hover{
-border-color:#175b88;box-shadow:0 4px 15px #175b8814;transform:translateY(-1px)
-}
-.worker-row img{
-width:48px;height:48px;object-fit:cover;border-radius:50%;
-background:#edf2f7;border:1px solid var(--border);flex-shrink:0
-}
+.worker-row:hover{border-color:#175b88;box-shadow:0 4px 15px #175b8814;transform:translateY(-1px)}
+.worker-row img{width:48px;height:48px;object-fit:cover;border-radius:50%;background:#edf2f7;border:1px solid var(--border);flex-shrink:0}
 .worker-row strong{display:block;color:var(--navy);font-size:13px}
 .worker-row small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
-.empty{
-padding:25px;text-align:center;color:var(--muted);font-size:12px;
-border:1px dashed var(--border);border-radius:10px
-}
+.empty{padding:25px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--border);border-radius:10px}
 .detail-head{display:flex;align-items:center;gap:16px;margin:16px 0}
-.detail-head img{
-width:92px;height:92px;object-fit:cover;border-radius:13px;
-border:2px solid #dce6ef;background:#f4f7fa
-}
+.detail-head img{width:92px;height:92px;object-fit:cover;border-radius:13px;border:2px solid #dce6ef;background:#f4f7fa}
 .detail-head h3{color:var(--navy);font-size:18px}
 .detail-head p{color:var(--muted);font-size:11px;margin-top:5px}
-.detail-grid{
-display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-gap:10px;margin:16px 0
-}
-.detail-field{
-padding:13px;background:#f6f9fc;border:1px solid #e8eef4;
-border-radius:9px;min-width:0
-}
-.detail-field small{
-display:block;color:#77889a;font-size:9px;font-weight:800;
-letter-spacing:.7px;margin-bottom:7px
-}
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.detail-field{padding:13px;background:#f6f9fc;border:1px solid #e8eef4;border-radius:9px;min-width:0}
+.detail-field small{display:block;color:#77889a;font-size:9px;font-weight:800;letter-spacing:.7px;margin-bottom:7px}
 .detail-field b{font-size:12px;color:#24364a;overflow-wrap:anywhere}
-.status-line{
-padding:11px 13px;border-radius:8px;background:#f1f5f9;
-color:#3c5268;font-size:11px;margin:14px 0
-}
+.status-line{padding:11px 13px;border-radius:8px;background:#f1f5f9;color:#3c5268;font-size:11px;margin:14px 0}
 .footer{text-align:center;color:#94a1ae;font-size:10px;padding:20px}
+
+/* PANTALLAS DEL PROCESO DE REGISTRO */
+.registration-screen{
+display:none;min-height:420px;padding:35px 20px;
+align-items:center;justify-content:center;text-align:center;
+background:#fff;border:1px solid #e1e7ef;border-radius:14px;margin-top:18px
+}
+.registration-screen.active{display:flex}
+.registration-processing{flex-direction:column}
+.registration-spinner{
+width:68px;height:68px;border:5px solid #e4edf5;
+border-top:5px solid #175b88;border-radius:50%;
+animation:registrationSpin 1s linear infinite;margin:0 auto 25px
+}
+@keyframes registrationSpin{to{transform:rotate(360deg)}}
+.registration-processing h2{color:#102b46;font-size:21px;font-weight:900;margin-bottom:12px}
+.registration-processing p{color:#748397;font-size:12px;line-height:1.8}
+.registration-success{flex-direction:column;align-items:stretch;text-align:left}
+.registration-check{text-align:center;color:#198754;font-size:48px;font-weight:900;margin-bottom:12px}
+.registration-success h2{text-align:center;color:#102b46;font-size:22px;margin-bottom:8px}
+.registration-success .success-description{text-align:center;color:#748397;font-size:12px;margin-bottom:24px}
+.registration-data{background:#f5f8fb;border:1px solid #e1e7ef;border-radius:11px;padding:18px;display:grid;gap:15px}
+.registration-data-item small{display:block;font-size:9px;font-weight:800;color:#748397;letter-spacing:1px;margin-bottom:6px}
+.registration-data-item strong{display:block;font-size:14px;color:#102b46;overflow-wrap:anywhere}
+.whatsapp-registration{
+display:block;width:100%;text-align:center;text-decoration:none;
+background:#168c4a;color:white;padding:16px;border-radius:9px;
+font-size:12px;font-weight:900;margin-top:20px
+}
+.whatsapp-registration:hover{background:#11733c}
+.registration-back{
+display:block;width:100%;background:#102b46;color:white;border:0;
+border-radius:9px;padding:13px;margin-top:10px;font-size:11px;font-weight:800
+}
+
 @media(max-width:800px){
 .login-layout{max-width:500px;grid-template-columns:1fr}
 .welcome-panel{padding:32px}
@@ -373,6 +315,8 @@ header{height:66px;padding:8px 12px;gap:9px}
 .worker-row{padding:9px}
 .worker-row img{width:43px;height:43px}
 .welcome-small{font-size:8px;letter-spacing:1.5px}
+.registration-screen{padding:22px 14px;min-height:380px}
+.registration-success h2{font-size:19px}
 }
 @media(prefers-reduced-motion:reduce){
 .welcome-lights{animation:none}
@@ -437,7 +381,6 @@ La seguridad y confidencialidad de la información son nuestra prioridad.
 <h2>Iniciar sesión</h2>
 <p class="form-description">Ingresa tus credenciales institucionales para acceder al portal de Recursos Humanos.</p>
 <div id="loginMessage" class="message"></div>
-
 <form id="loginForm">
 <div class="field">
 <label for="email">CORREO ELECTRÓNICO</label>
@@ -483,26 +426,78 @@ La seguridad y confidencialidad de la información son nuestra prioridad.
 </div>
 </section>
 
+<!-- REGISTRO: FORMULARIO, PROCESO Y CONFIRMACIÓN -->
 <section id="registro" class="view hidden">
-<div class="panel">
+
+<div id="registrationFormScreen" class="panel">
 <h2>Registrar trabajador</h2>
 <p class="muted">Incorpora un nuevo integrante a Grupo García Corona. El servidor generará el número de trabajador, correo corporativo y folio de seguimiento.</p>
+
 <div class="notice">
 Completa todos los campos. Solo se permiten empresas y áreas activas.
 </div>
+
 <div class="form-grid">
 <div><label for="wName">NOMBRE COMPLETO</label><input id="wName" placeholder="Nombre y apellidos"></div>
 <div><label for="wEmail">CORREO PERSONAL</label><input id="wEmail" type="email" placeholder="correo@ejemplo.com"></div>
-<div><label for="wPhone">TELÉFONO PERSONAL</label><input id="wPhone" type="tel" placeholder="Número telefónico"></div>
+<div><label for="wPhone">TELÉFONO PERSONAL</label><input id="wPhone" type="tel" placeholder="10 dígitos"></div>
 <div><label for="wCompany">EMPRESA</label><select id="wCompany"><option value="">Cargando empresas...</option></select></div>
 <div><label for="wArea">ÁREA</label><select id="wArea"><option value="">Selecciona primero una empresa</option></select></div>
 <div><label for="wPosition">PUESTO</label><input id="wPosition" placeholder="Puesto del trabajador"></div>
 <div><label for="wFolio">FOLIO DE EXPEDIENTE</label><input id="wFolio" placeholder="Folio de expediente"></div>
 </div>
+
 <div class="form-actions">
 <button class="action-btn gold" id="registerButton" onclick="registerWorker()">REGISTRAR TRABAJADOR</button>
 </div>
-<div id="registerResult" class="notice result hidden"></div>
+</div>
+
+<div id="registrationProcessing" class="registration-screen registration-processing">
+<div>
+<div class="registration-spinner"></div>
+<h2>REGISTRANDO EN LA BASE DE DATOS</h2>
+<p>
+Estamos creando el expediente y generando los datos institucionales
+del nuevo trabajador.<br>
+Por favor, no cierres esta ventana.
+</p>
+</div>
+</div>
+
+<div id="registrationSuccess" class="registration-screen registration-success">
+<div class="registration-check">✓</div>
+<h2>¡REGISTRO COMPLETADO!</h2>
+<p class="success-description">
+El trabajador ha sido registrado correctamente en la base de datos
+de Grupo García Corona.
+</p>
+
+<div class="registration-data">
+<div class="registration-data-item">
+<small>NOMBRE COMPLETO</small>
+<strong id="registeredName"></strong>
+</div>
+<div class="registration-data-item">
+<small>NÚMERO DE TRABAJADOR</small>
+<strong id="registeredNumber"></strong>
+</div>
+<div class="registration-data-item">
+<small>CORREO INSTITUCIONAL</small>
+<strong id="registeredEmail"></strong>
+</div>
+<div class="registration-data-item">
+<small>FOLIO DE SEGUIMIENTO</small>
+<strong id="registeredFolio"></strong>
+</div>
+</div>
+
+<a id="registeredWhatsApp" class="whatsapp-registration" href="#" target="_blank" rel="noopener noreferrer">
+ENVIAR DATOS POR WHATSAPP
+</a>
+
+<button class="registration-back" onclick="newWorkerRegistration()">
+REGISTRAR OTRO TRABAJADOR
+</button>
 </div>
 </section>
 
@@ -545,10 +540,10 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const SUPABASE_URL = "https://ivzvtquprndajglezrgf.supabase.co";
 const SUPABASE_KEY = "sb_publishable_YAsSsAsQvoirMY_TqVi65w_V8SJ3gyt";
 const API = SUPABASE_URL + "/functions/v1/rrhh-api";
-
 const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const LOGO = "https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png";
+const PORTAL_URL = "https://companygarciacorona.com.mx/trabajo/general/portal_corporativo/";
 
 let currentProfile = null;
 let currentUser = null;
@@ -556,16 +551,13 @@ let workers = [];
 let companies = [];
 let areas = [];
 let loginInProgress = false;
+let registrationInProgress = false;
 
 const $ = id => document.getElementById(id);
 
 function esc(v){
 return String(v ?? "").replace(/[&<>"']/g,c=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 }
 
@@ -589,7 +581,7 @@ $("loginMessage").className="message";
 }
 
 // =====================================================
-// CONEXIÓN CON LA NUEVA EDGE FUNCTION rrhh-api
+// COMUNICACIÓN CON rrhh-api
 // =====================================================
 
 async function api(action,data={},privateCall=true){
@@ -621,9 +613,7 @@ return result;
 }
 
 // =====================================================
-// LOGIN Y AUTORIZACIÓN
-// La autorización real se valida en rrhh-api.
-// No se depende de la RPC anterior.
+// CARGA DE INFORMACIÓN Y VALIDACIÓN DE ACCESO
 // =====================================================
 
 async function loadInitialData(){
@@ -660,7 +650,6 @@ closeMenu();
 
 function displayMyProfile(profile,user){
 const name=profile.nombre_completo||"Trabajador";
-
 $("bannerName").textContent=name.toLocaleUpperCase("es-MX");
 $("workerName").textContent=name;
 $("workerNumber").textContent=profile.numero_trabajador||"No disponible";
@@ -670,14 +659,11 @@ $("workerEmail").textContent=profile.correo_corporativo||user.email||"No disponi
 function playWelcome(name){
 return new Promise(resolve=>{
 const text=$("welcomeText");
-
 $("welcomeName").textContent=(name||"TRABAJADOR").toLocaleUpperCase("es-MX");
 $("welcomeAnimation").classList.add("active");
-
 text.style.animation="none";
 void text.offsetWidth;
 text.style.animation="welcomeJourney 5.5s ease-in-out forwards";
-
 text.addEventListener("animationend",()=>{
 $("welcomeAnimation").classList.remove("active");
 resolve();
@@ -687,13 +673,10 @@ resolve();
 
 async function enterRRHH(user){
 if(loginInProgress)return;
-
 loginInProgress=true;
 
 try{
-// La primera llamada protegida verifica el JWT y la autorización RRHH.
 const loadedWorkers=await loadInitialData();
-
 const profile=loadedWorkers.find(w=>w.id===user.id);
 
 if(!profile){
@@ -702,35 +685,29 @@ throw Error("Tu cuenta está autorizada, pero no se encontró un expediente de t
 
 currentUser=user;
 currentProfile=profile;
-
 displayMyProfile(profile,user);
 
 await playWelcome(profile.nombre_completo);
-
 showApp();
 
 }catch(error){
 console.error(error);
-
 await sb.auth.signOut();
 currentUser=null;
 currentProfile=null;
-
 showLogin();
 loginError(error.message||"No fue posible ingresar al portal.");
-
 }finally{
 loginInProgress=false;
 }
 }
 
 // =====================================================
-// CONTROLES DE INICIO DE SESIÓN
+// LOGIN
 // =====================================================
 
 $("togglePassword").addEventListener("click",()=>{
 const visible=$("password").type==="text";
-
 $("password").type=visible?"password":"text";
 $("togglePassword").textContent=visible?"Mostrar":"Ocultar";
 });
@@ -742,35 +719,21 @@ clearLoginError();
 const email=$("email").value.trim();
 const password=$("password").value;
 
-if(!email||!password){
-return loginError("Completa tu correo y contraseña.");
-}
+if(!email||!password)return loginError("Completa tu correo y contraseña.");
 
 const button=$("loginButton");
 button.disabled=true;
 button.textContent="VERIFICANDO ACCESO...";
 
 try{
-const {data,error}=await sb.auth.signInWithPassword({
-email,
-password
-});
-
-if(error){
-throw Error("Credenciales incorrectas. Verifica tu correo y contraseña.");
-}
-
-if(!data.user){
-throw Error("No se pudo identificar tu cuenta.");
-}
-
+const {data,error}=await sb.auth.signInWithPassword({email,password});
+if(error)throw Error("Credenciales incorrectas. Verifica tu correo y contraseña.");
+if(!data.user)throw Error("No se pudo identificar tu cuenta.");
 await enterRRHH(data.user);
-
 }catch(error){
 await sb.auth.signOut();
 showLogin();
 loginError(error.message||"No fue posible iniciar sesión.");
-
 }finally{
 button.disabled=false;
 button.textContent="INGRESAR AL PORTAL";
@@ -783,11 +746,7 @@ button.textContent="INGRESAR AL PORTAL";
 
 window.toggleMenu=()=>{
 document.body.classList.toggle("menu-open");
-
-$("menuToggle").setAttribute(
-"aria-expanded",
-String(document.body.classList.contains("menu-open"))
-);
+$("menuToggle").setAttribute("aria-expanded",String(document.body.classList.contains("menu-open")));
 };
 
 window.closeMenu=()=>{
@@ -801,11 +760,9 @@ if(e.key==="Escape")closeMenu();
 
 window.showPage=(id,button)=>{
 document.querySelectorAll(".view").forEach(v=>v.classList.add("hidden"));
-
 $(id).classList.remove("hidden");
 
 document.querySelectorAll(".sidebar nav button").forEach(b=>b.classList.remove("active"));
-
 if(button)button.classList.add("active");
 
 closeMenu();
@@ -814,6 +771,10 @@ if(id==="personal"){
 $("personalListView").classList.remove("hidden");
 $("workerDetailView").classList.add("hidden");
 renderPersonal();
+}
+
+if(id==="registro"){
+resetRegistrationScreens();
 }
 
 window.scrollTo({top:0,behavior:"smooth"});
@@ -825,7 +786,6 @@ window.scrollTo({top:0,behavior:"smooth"});
 
 window.logout=async()=>{
 closeMenu();
-
 await sb.auth.signOut();
 
 currentUser=null;
@@ -836,23 +796,16 @@ areas=[];
 
 $("email").value="";
 $("password").value="";
-
 clearLoginError();
 showLogin();
 };
 
 // =====================================================
-// DIRECTORIOS
+// EMPRESAS Y ÁREAS
 // =====================================================
 
 async function loadDirectoryData(){
-try{
 await loadInitialData();
-}catch(error){
-console.error(error);
-notify("No se pudieron cargar los directorios: "+error.message,true);
-throw error;
-}
 }
 
 function fillSelectors(){
@@ -861,34 +814,57 @@ const companyOptions=companies
 .map(c=>`<option value="${esc(c.id)}">${esc(c.nombre)}</option>`)
 .join("");
 
-$("wCompany").innerHTML=
-'<option value="">Selecciona una empresa</option>'+companyOptions;
+$("wCompany").innerHTML='<option value="">Selecciona una empresa</option>'+companyOptions;
 
-$("filterCompany").innerHTML=
-'<option value="">Todas las empresas</option>'+companyOptions;
+$("filterCompany").innerHTML='<option value="">Todas las empresas</option>'+companyOptions;
 
-$("filterArea").innerHTML=
-'<option value="">Todas las áreas</option>'+
+$("filterArea").innerHTML='<option value="">Todas las áreas</option>'+
 areas.map(a=>`<option value="${esc(a.id)}">${esc(a.nombre)}</option>`).join("");
 }
 
 $("wCompany").addEventListener("change",()=>{
 const companyId=$("wCompany").value;
+const filtered=areas.filter(a=>a.empresa_id===companyId&&a.activa!==false);
 
-const filtered=areas.filter(a=>
-a.empresa_id===companyId && a.activa!==false
-);
-
-$("wArea").innerHTML=
-'<option value="">Selecciona un área</option>'+
+$("wArea").innerHTML='<option value="">Selecciona un área</option>'+
 filtered.map(a=>`<option value="${esc(a.id)}">${esc(a.nombre)}</option>`).join("");
 });
 
 // =====================================================
-// REGISTRO DE TRABAJADORES
+// PANTALLAS DEL REGISTRO
+// =====================================================
+
+function resetRegistrationScreens(){
+$("registrationFormScreen").classList.remove("hidden");
+$("registrationProcessing").classList.remove("active");
+$("registrationSuccess").classList.remove("active");
+}
+
+window.newWorkerRegistration=()=>{
+if(registrationInProgress)return;
+
+resetRegistrationScreens();
+
+[
+"wName","wEmail","wPhone","wPosition","wFolio"
+].forEach(id=>$(id).value="");
+
+$("wCompany").value="";
+$("wArea").innerHTML='<option value="">Selecciona primero una empresa</option>';
+
+$("registerButton").disabled=false;
+$("registerButton").textContent="REGISTRAR TRABAJADOR";
+
+window.scrollTo({top:0,behavior:"smooth"});
+};
+
+// =====================================================
+// REGISTRAR TRABAJADOR Y MOSTRAR DATOS
 // =====================================================
 
 window.registerWorker=async()=>{
+if(registrationInProgress)return;
+
 const payload={
 nombre_completo:$("wName").value.trim(),
 correo_personal:$("wEmail").value.trim(),
@@ -899,52 +875,104 @@ puesto:$("wPosition").value.trim(),
 folio_expediente:$("wFolio").value.trim()
 };
 
-if(Object.values(payload).some(x=>!x)){
+if(Object.values(payload).some(value=>!value)){
 notify("Completa todos los campos del trabajador.",true);
 return;
 }
 
-const button=$("registerButton");
-button.disabled=true;
-button.textContent="REGISTRANDO...";
+const phoneDigits=payload.telefono_personal.replace(/\D/g,"");
+
+if(phoneDigits.length!==10){
+notify("Ingresa un teléfono personal válido de 10 dígitos para preparar el WhatsApp.",true);
+return;
+}
+
+registrationInProgress=true;
+
+$("registrationFormScreen").classList.add("hidden");
+$("registrationSuccess").classList.remove("active");
+$("registrationProcessing").classList.add("active");
+
+window.scrollTo({top:0,behavior:"smooth"});
 
 try{
-const r=await api("register",{data:payload});
+// El registro se ejecuta una sola vez en el servidor.
+const result=await api("register",{data:payload});
 
-const box=$("registerResult");
-box.classList.remove("hidden");
+const nombre=result.nombre_completo||payload.nombre_completo;
+const numero=result.numero_trabajador;
+const correo=result.correo_corporativo;
+const folio=result.folio_seguimiento;
 
-box.innerHTML=`
-Trabajador registrado correctamente.<br>
-UUID: <b>${esc(r.trabajador_id||"")}</b><br>
-Nombre: <b>${esc(r.nombre_completo||"")}</b><br>
-Número: <b>${esc(r.numero_trabajador||"")}</b><br>
-Correo: <b>${esc(r.correo_corporativo||"")}</b><br>
-Folio: <b>${esc(r.folio_seguimiento||"")}</b>
-`;
+if(!numero||!correo||!folio){
+throw Error("El servidor no devolvió todos los datos institucionales. Verifica el registro en Supabase antes de volver a intentarlo.");
+}
 
-notify("Registro completado correctamente.");
+// Presentar los datos reales generados por el servidor.
+$("registeredName").textContent=nombre;
+$("registeredNumber").textContent=numero;
+$("registeredEmail").textContent=correo;
+$("registeredFolio").textContent=folio;
 
-["wName","wEmail","wPhone","wPosition","wFolio"].forEach(id=>{
-$(id).value="";
-});
+// Preparar el número mexicano para WhatsApp.
+const whatsappNumber="52"+phoneDigits;
 
-$("wCompany").value="";
-$("wArea").innerHTML='<option value="">Selecciona primero una empresa</option>';
+const message=`GRUPO GARCÍA CORONA, S.A.S.
 
+Hola ${nombre}
+
+Tu registro como trabajador ha sido realizado correctamente.
+
+DATOS INSTITUCIONALES
+
+Número de trabajador: ${numero}
+
+Correo institucional: ${correo}
+
+Folio de seguimiento: ${folio}
+
+Conserva estos datos. Los necesitarás para activar tu cuenta en el Portal Corporativo de Grupo García Corona.
+
+Aquí 👉 ${PORTAL_URL}
+
+Atentamente,
+Administración de Grupo García Corona.`;
+
+const whatsappURL=
+"https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message);
+
+$("registeredWhatsApp").href=whatsappURL;
+
+// Actualizar directorio sin impedir que se muestre la confirmación.
+try{
 await loadDirectoryData();
+}catch(refreshError){
+console.error("No se pudo actualizar el directorio:",refreshError);
+}
+
+// Mostrar confirmación final.
+$("registrationProcessing").classList.remove("active");
+$("registrationSuccess").classList.add("active");
+
+window.scrollTo({top:0,behavior:"smooth"});
 
 }catch(error){
-notify(error.message,true);
+console.error("Error de registro:",error);
+
+$("registrationProcessing").classList.remove("active");
+$("registrationFormScreen").classList.remove("hidden");
+
+notify("No se pudo completar el registro: "+error.message,true);
 
 }finally{
-button.disabled=false;
-button.textContent="REGISTRAR TRABAJADOR";
+registrationInProgress=false;
+$("registerButton").disabled=false;
+$("registerButton").textContent="REGISTRAR TRABAJADOR";
 }
 };
 
 // =====================================================
-// BÚSQUEDA Y FILTROS DE PERSONAL
+// DIRECTORIO Y FILTROS
 // =====================================================
 
 window.renderPersonal=()=>{
@@ -978,7 +1006,7 @@ $("personalRows").innerHTML=list.length
 };
 
 // =====================================================
-// EXPEDIENTE INDIVIDUAL
+// EXPEDIENTE DE TRABAJADOR
 // =====================================================
 
 window.backToPersonal=()=>{
@@ -987,43 +1015,28 @@ $("personalListView").classList.remove("hidden");
 };
 
 function detailField(label,value){
-return `
-<div class="detail-field">
-<small>${esc(label)}</small>
-<b>${esc(value||"—")}</b>
-</div>`;
+return `<div class="detail-field"><small>${esc(label)}</small><b>${esc(value||"—")}</b></div>`;
 }
 
 function formatDate(value){
 if(!value)return "—";
-
 const date=new Date(value);
-
 if(Number.isNaN(date.getTime()))return value;
-
-return date.toLocaleString("es-MX",{
-dateStyle:"medium",
-timeStyle:"short"
-});
+return date.toLocaleString("es-MX",{dateStyle:"medium",timeStyle:"short"});
 }
 
 window.openWorker=async id=>{
 try{
 $("personalListView").classList.add("hidden");
 $("workerDetailView").classList.remove("hidden");
-
-$("workerDetailContent").innerHTML=
-'<div class="empty">Consultando expediente del trabajador...</div>';
+$("workerDetailContent").innerHTML='<div class="empty">Consultando expediente del trabajador...</div>';
 
 const r=await api("rrhh_worker_detail",{trabajador_id:id});
 const w=r.worker||{};
-
 const estado=w.estado_laboral||"ACTIVO";
-
-const perfilActivo=w.perfil_activo===true && estado==="ACTIVO";
 const isRetired=estado==="JUBILADO";
-
-let statusColor=estado==="ACTIVO"?"#198754":estado==="JUBILADO"?"#b88619":"#b83232";
+const perfilActivo=w.perfil_activo===true&&estado==="ACTIVO";
+const statusColor=estado==="ACTIVO"?"#198754":isRetired?"#b88619":"#b83232";
 
 $("workerDetailContent").innerHTML=`
 <div class="detail-head">
@@ -1035,10 +1048,8 @@ $("workerDetailContent").innerHTML=`
 </div>
 
 <div class="status-line">
-Estado laboral:
-<b style="color:${statusColor}">${esc(estado)}</b>
-· Perfil:
-<b>${perfilActivo?"ACTIVO":"INACTIVO"}</b>
+Estado laboral: <b style="color:${statusColor}">${esc(estado)}</b>
+· Perfil: <b>${perfilActivo?"ACTIVO":"INACTIVO"}</b>
 </div>
 
 <div class="detail-grid">
@@ -1058,48 +1069,21 @@ ${detailField("Fecha de baja",formatDate(w.fecha_baja))}
 ${detailField("Fecha de jubilación",formatDate(w.fecha_jubilacion))}
 </div>
 
-<h3 style="font-size:13px;color:var(--navy);margin:18px 0 8px">
-SISTEMAS CON ACCESO
-</h3>
-
-<p class="muted">
-${(r.systems||[]).map(x=>esc(x.nombre)).join(", ")||"No hay sistemas adicionales vinculados."}
-</p>
+<h3 style="font-size:13px;color:var(--navy);margin:18px 0 8px">SISTEMAS CON ACCESO</h3>
+<p class="muted">${(r.systems||[]).map(x=>esc(x.nombre)).join(", ")||"No hay sistemas adicionales vinculados."}</p>
 
 <div class="form-actions">
-<button class="action-btn red"
-onclick="changeWorkerStatus('${esc(w.id)}','INACTIVO')"
-${estado==="INACTIVO"||isRetired?"disabled":""}>
-DESACTIVAR PERFIL
-</button>
-
-<button class="action-btn gold"
-onclick="changeWorkerStatus('${esc(w.id)}','JUBILADO')"
-${isRetired?"disabled":""}>
-MARCAR COMO JUBILADO
-</button>
-
-${estado!=="ACTIVO"?`
-<button class="action-btn green"
-onclick="changeWorkerStatus('${esc(w.id)}','ACTIVO')">
-REACTIVAR PERFIL
-</button>
-`:""}
-</div>
-`;
-
-}catch(error){
-$("workerDetailContent").innerHTML=`
-<div class="empty">
-No fue posible consultar el expediente: ${esc(error.message)}
+<button class="action-btn red" onclick="changeWorkerStatus('${esc(w.id)}','INACTIVO')" ${estado==="INACTIVO"||isRetired?"disabled":""}>DESACTIVAR PERFIL</button>
+<button class="action-btn gold" onclick="changeWorkerStatus('${esc(w.id)}','JUBILADO')" ${isRetired?"disabled":""}>MARCAR COMO JUBILADO</button>
+${estado!=="ACTIVO"?`<button class="action-btn green" onclick="changeWorkerStatus('${esc(w.id)}','ACTIVO')">REACTIVAR PERFIL</button>`:""}
 </div>`;
+}catch(error){
+$("workerDetailContent").innerHTML=`<div class="empty">No fue posible consultar el expediente: ${esc(error.message)}</div>`;
 }
 };
 
 // =====================================================
 // ACTUALIZAR ESTADO LABORAL
-// Utiliza la acción de rrhh-api.
-// No utiliza la RPC anterior.
 // =====================================================
 
 window.changeWorkerStatus=async(id,status)=>{
@@ -1109,9 +1093,7 @@ JUBILADO:"marcar como personal jubilado",
 ACTIVO:"reactivar el perfil"
 };
 
-if(!confirm(`¿Confirmas ${labels[status]}? El cambio se guardará en Supabase.`)){
-return;
-}
+if(!confirm(`¿Confirmas ${labels[status]}? El cambio se guardará en Supabase.`))return;
 
 try{
 const result=await api("rrhh_update_worker_status",{
@@ -1119,12 +1101,11 @@ trabajador_id:id,
 estado_laboral:status
 });
 
-if(!result.success){
+if(result.success===false){
 throw Error(result.error||"El servidor no confirmó la actualización.");
 }
 
 notify("Estado del trabajador actualizado correctamente.");
-
 await loadDirectoryData();
 await openWorker(id);
 
@@ -1157,7 +1138,6 @@ showLogin();
 });
 
 restoreSession();
-
 </script>
 </body>
 </html>
