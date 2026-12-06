@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102b46">
-<title>Documentos Corporativos | Grupo García Corona</title>
+<title>Editor de Documentos | Grupo García Corona</title>
 
 <style>
 :root{
@@ -23,15 +23,13 @@ body{
  color:#253447;
 }
 
-/* ENCABEZADO */
-
 header{
  background:linear-gradient(120deg,#102b46,#1d4c70);
  color:white;
  padding:13px 18px;
  display:flex;
- align-items:center;
  justify-content:space-between;
+ align-items:center;
  flex-wrap:wrap;
  gap:10px;
  position:sticky;
@@ -41,8 +39,8 @@ header{
 }
 
 .brand{
- font-size:17px;
  font-weight:bold;
+ font-size:17px;
 }
 
 .brand small{
@@ -59,43 +57,20 @@ header{
  gap:7px;
 }
 
-button,select,input{
- font:inherit;
-}
-
 button{
- border:none;
+ border:0;
  border-radius:8px;
  padding:10px 12px;
- cursor:pointer;
  font-weight:bold;
+ cursor:pointer;
 }
 
-button:hover{
- opacity:.85;
-}
+button:hover{opacity:.85}
 
-.btn-white{
- background:white;
- color:var(--navy);
-}
-
-.btn-gold{
- background:var(--gold);
- color:#172638;
-}
-
-.btn-blue{
- background:#244761;
- color:white;
-}
-
-.btn-red{
- background:#fce8e8;
- color:#a52b2b;
-}
-
-/* DISTRIBUCIÓN */
+.btn-white{background:white;color:var(--navy)}
+.btn-gold{background:var(--gold);color:#172638}
+.btn-blue{background:#244761;color:white}
+.btn-red{background:#fce8e8;color:#a52b2b}
 
 main{
  max-width:1500px;
@@ -158,18 +133,10 @@ main{
 }
 
 .panel hr{
- border:none;
+ border:0;
  border-top:1px solid #e8edf2;
  margin:14px 0;
 }
-
-.help{
- font-size:11px;
- line-height:1.5;
- color:#758398;
-}
-
-/* ADMINISTRADOR DE PLANTILLAS */
 
 .template-list{
  display:flex;
@@ -201,14 +168,21 @@ main{
 
 .template-item button{
  padding:5px 8px;
+}
+
+.help{
  font-size:11px;
+ line-height:1.5;
+ color:#758398;
 }
 
-/* DOCUMENTOS */
-
-.pages{
- min-width:0;
+.status{
+ font-size:12px;
+ color:#6b7b8d;
+ margin-top:12px;
 }
+
+.pages{min-width:0}
 
 .page-unit{
  width:100%;
@@ -226,6 +200,12 @@ main{
  color:#64748b;
 }
 
+.page-actions{
+ display:flex;
+ align-items:center;
+ gap:5px;
+}
+
 .pagebar select{
  padding:6px;
  border:1px solid #d5dde7;
@@ -234,41 +214,24 @@ main{
  background:white;
 }
 
-.page-actions{
- display:flex;
- align-items:center;
- gap:5px;
-}
-
-/* HOJA */
-
 .paper{
  width:min(100%,816px);
  aspect-ratio:8.5 / 11;
  margin:0 auto 25px;
  position:relative;
  overflow:hidden;
- background:white center center/100% 100% no-repeat;
+ background:white url("plantilla.png") center center/100% 100% no-repeat;
  box-shadow:0 6px 25px #102b4620;
-
- /* Escala de texto proporcional al tamaño de la hoja */
  container-type:inline-size;
 }
-
-/* ÁREA DE ESCRITURA */
 
 .editor{
  position:absolute;
 
- /*
-   Márgenes:
-   0.5 cm después del encabezado.
-   0.5 cm antes del pie de página.
-   Las posiciones del encabezado y pie se ajustan
-   a la plantilla institucional proporcionada.
- */
-
+ /* 0.5 cm debajo del encabezado */
  top:calc(12.4% + 0.5cm);
+
+ /* 0.5 cm arriba del pie */
  bottom:calc(21.6% + 0.5cm);
 
  left:13.5%;
@@ -276,23 +239,18 @@ main{
 
  padding:0;
  outline:none;
-
  overflow:hidden;
  overflow-wrap:anywhere;
 
  color:#222;
  font-family:Arial,sans-serif;
-
- /* Se adapta al ancho real de la hoja */
  font-size:1.7cqw;
  line-height:1.5;
 }
 
-/* PÁRRAFOS */
-
 .editor p,
 .editor div{
- margin:0 0 0.65em;
+ margin:0 0 .65em;
 }
 
 .editor ul,
@@ -314,12 +272,6 @@ main{
  pointer-events:none;
 }
 
-.editor:focus{
- outline:none;
-}
-
-/* NÚMERO DE PÁGINA */
-
 .page-number{
  position:absolute;
  bottom:5%;
@@ -329,92 +281,24 @@ main{
  pointer-events:none;
 }
 
-/* INFORMACIÓN */
-
-.status{
- font-size:12px;
- color:#6b7b8d;
- margin-top:12px;
-}
-
-.pages-empty{
- text-align:center;
- padding:25px;
- color:#718096;
-}
-
-/* ZONA DE DOCUMENTO EN TELÉFONOS */
-
 @media(max-width:850px){
-
- main{
-  grid-template-columns:1fr;
- }
-
- .panel{
-  position:static;
- }
-
- header{
-  position:relative;
- }
-
- .paper{
-  width:100%;
- }
-
- .pagebar{
-  padding:0 3px;
- }
-
- .editor{
-  /*
-    El tamaño del texto sigue siendo proporcional
-    al tamaño físico de la hoja.
-  */
-  font-size:1.7cqw;
- }
-
+ main{grid-template-columns:1fr}
+ .panel{position:static}
+ header{position:relative}
+ .paper{width:100%}
 }
 
 @media(max-width:480px){
-
- header{
-  padding:11px;
- }
-
- .brand{
-  font-size:15px;
- }
-
- .actions button{
-  padding:9px;
-  font-size:12px;
- }
-
- main{
-  padding:0 7px;
-  margin:10px auto;
- }
-
- .panel{
-  padding:12px;
- }
-
- .pagebar{
-  font-size:11px;
- }
-
- .pagebar select{
-  max-width:130px;
- }
-
+ header{padding:11px}
+ .brand{font-size:15px}
+ .actions button{padding:9px;font-size:12px}
+ main{padding:0 7px;margin:10px auto}
+ .panel{padding:12px}
+ .pagebar{font-size:11px}
+ .pagebar select{max-width:130px}
 }
 
-/* IMPRESIÓN PDF */
-
 @media print{
-
  @page{
   size:letter;
   margin:0;
@@ -426,9 +310,7 @@ main{
   background:white!important;
  }
 
- header,
- .panel,
- .pagebar{
+ header,.panel,.pagebar{
   display:none!important;
  }
 
@@ -439,9 +321,7 @@ main{
   max-width:none!important;
  }
 
- .pages{
-  display:block!important;
- }
+ .pages{display:block!important}
 
  .page-unit{
   width:8.5in!important;
@@ -475,10 +355,7 @@ main{
   outline:none!important;
  }
 
- .editor:empty:before{
-  content:"";
- }
-
+ .editor:empty:before{content:""}
 }
 </style>
 </head>
@@ -486,91 +363,51 @@ main{
 <body>
 
 <header>
-
  <div class="brand">
   GRUPO GARCÍA CORONA
   <small>Editor de Documentos Corporativos</small>
  </div>
 
  <div class="actions">
-
-  <button class="btn-white" onclick="newDocument()">
-   📄 Nuevo documento
-  </button>
-
-  <button class="btn-white" onclick="newPage()">
-   ＋ Nueva página
-  </button>
-
-  <button class="btn-white" onclick="saveDraft()">
-   Guardar
-  </button>
-
-  <button class="btn-white" onclick="openDraft()">
-   Abrir
-  </button>
-
-  <button class="btn-gold" onclick="downloadPDF()">
-   Descargar PDF
-  </button>
-
+  <button class="btn-white" onclick="newDocument()">📄 Nuevo documento</button>
+  <button class="btn-white" onclick="newPage()">＋ Nueva página</button>
+  <button class="btn-white" onclick="saveDraft()">Guardar</button>
+  <button class="btn-white" onclick="openDraft()">Abrir</button>
+  <button class="btn-gold" onclick="downloadPDF()">Descargar PDF</button>
  </div>
-
 </header>
 
 <main>
-
-<!-- PANEL DE HERRAMIENTAS -->
 
 <aside class="panel">
 
  <h3>Herramientas</h3>
 
- <!-- PLANTILLAS -->
-
  <h4>Plantillas corporativas</h4>
 
- <button class="btn-blue"
- style="width:100%"
- onclick="uploadTemplates()">
- ＋ Subir plantillas
+ <button class="btn-blue" style="width:100%" onclick="uploadTemplates()">
+  ＋ Subir plantillas
  </button>
 
- <input
-  type="file"
-  id="templateFiles"
-  accept="image/png,image/jpeg,image/webp"
-  multiple
-  hidden
- >
+ <input type="file" id="templateFiles"
+ accept="image/png,image/jpeg,image/webp" multiple hidden>
 
- <div class="template-list"
- id="templateList"
- style="margin-top:9px">
- </div>
+ <div class="template-list" id="templateList" style="margin-top:9px"></div>
 
- <label>Plantilla de la página seleccionada</label>
+ <label>Plantilla de esta página</label>
+ <select id="currentTemplate" onchange="changeCurrentTemplate(this.value)"></select>
 
- <select id="currentTemplate"
- onchange="changeCurrentTemplate(this.value)">
- </select>
-
- <button class="btn-blue"
- style="width:100%;margin-top:7px"
+ <button class="btn-blue" style="width:100%;margin-top:7px"
  onclick="applyAllTemplates()">
  Aplicar a todas las páginas
  </button>
 
  <hr>
 
- <!-- FORMATO -->
-
  <h4>Formato del texto</h4>
 
  <label>Tipo de letra</label>
-
- <select id="font"
- onchange="format('fontName',this.value)">
+ <select id="font" onchange="format('fontName',this.value)">
   <option value="Arial">Arial</option>
   <option value="Times New Roman">Times New Roman</option>
   <option value="Calibri">Calibri</option>
@@ -579,9 +416,7 @@ main{
  </select>
 
  <label>Tamaño de letra</label>
-
- <select id="fontSize"
- onchange="format('fontSize',this.value)">
+ <select id="fontSize" onchange="format('fontSize',this.value)">
   <option value="2">10 pt</option>
   <option value="3" selected>12 pt</option>
   <option value="4">14 pt</option>
@@ -591,16 +426,14 @@ main{
  </select>
 
  <label>Estilo</label>
-
  <div class="tools">
-  <button onclick="format('bold')" title="Negrita"><b>B</b></button>
-  <button onclick="format('italic')" title="Cursiva"><i>I</i></button>
-  <button onclick="format('underline')" title="Subrayado"><u>U</u></button>
-  <button onclick="format('strikeThrough')" title="Tachado"><s>S</s></button>
+  <button onclick="format('bold')"><b>B</b></button>
+  <button onclick="format('italic')"><i>I</i></button>
+  <button onclick="format('underline')"><u>U</u></button>
+  <button onclick="format('strikeThrough')"><s>S</s></button>
  </div>
 
  <label>Alineación</label>
-
  <div class="tools">
   <button onclick="format('justifyLeft')">☰</button>
   <button onclick="format('justifyCenter')">≡</button>
@@ -609,82 +442,64 @@ main{
  </div>
 
  <label>Listas</label>
-
  <div class="tools">
   <button onclick="format('insertUnorderedList')">• Lista</button>
   <button onclick="format('insertOrderedList')">1. Lista</button>
  </div>
 
  <label>Color del texto</label>
-
- <input
-  type="color"
-  value="#222222"
-  onchange="format('foreColor',this.value)"
- >
+ <input type="color" value="#222222"
+ onchange="format('foreColor',this.value)">
 
  <hr>
 
- <button class="btn-blue"
- style="width:100%"
- onclick="insertImage()">
- 🖼 Insertar imagen
+ <button class="btn-blue" style="width:100%" onclick="insertImage()">
+  🖼 Insertar imagen
  </button>
 
- <button class="btn-blue"
- style="width:100%;margin-top:7px"
+ <button class="btn-blue" style="width:100%;margin-top:7px"
  onclick="format('removeFormat')">
- Quitar formato
+  Quitar formato
  </button>
 
- <button class="btn-blue"
- style="width:100%;margin-top:7px"
+ <button class="btn-blue" style="width:100%;margin-top:7px"
  onclick="clearPage()">
- Limpiar página
+  Limpiar página
  </button>
 
  <hr>
 
- <button class="btn-gold"
- style="width:100%"
- onclick="newPage()">
- ＋ Agregar otra hoja
+ <button class="btn-gold" style="width:100%" onclick="newPage()">
+  ＋ Agregar otra hoja
  </button>
 
- <div class="status" id="status">
- Documento nuevo · 1 página
- </div>
+ <div class="status" id="status">Documento nuevo · 1 página</div>
 
  <p class="help">
- El texto pasa automáticamente a otra hoja cuando se llena el espacio disponible.
- Cada página puede tener una plantilla diferente.
+  Cuando el contenido llegue al límite inferior de la hoja,
+  se trasladará automáticamente a la siguiente página.
+  También puedes insertar páginas manualmente.
  </p>
 
 </aside>
-
-<!-- DOCUMENTO -->
 
 <section class="pages" id="pages"></section>
 
 </main>
 
-<input
- type="file"
- id="imageInput"
- accept="image/*"
- hidden
->
+<input type="file" id="imageInput" accept="image/*" hidden>
 
 <script>
 
-/* ===================================
+/* =====================================
    VARIABLES
-=================================== */
+===================================== */
 
 let templates=[];
 let activeEditor=null;
 let activePaper=null;
 let paginationRunning=false;
+let paginationTimer=null;
 
 const pagesContainer=document.getElementById("pages");
 
@@ -708,39 +523,31 @@ function uid(){
  return "ggc_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
 }
 
-/* ===================================
-   PLANTILLA INICIAL
-=================================== */
+/* =====================================
+   CARGAR PLANTILLA INICIAL
+===================================== */
 
 function loadTemplates(){
 
  try{
   const saved=localStorage.getItem("ggc_templates");
-
-  if(saved){
-   templates=JSON.parse(saved);
-  }
- }catch(e){
-  templates=[];
- }
+  if(saved) templates=JSON.parse(saved);
+ }catch(e){}
 
  if(!templates.length){
-
   templates.push({
    id:"ggc_original",
    name:"Plantilla Grupo García Corona",
    src:"plantilla.png"
   });
-
  }
 
  renderTemplates();
-
 }
 
-/* ===================================
+/* =====================================
    ADMINISTRAR PLANTILLAS
-=================================== */
+===================================== */
 
 function renderTemplates(){
 
@@ -755,7 +562,6 @@ function renderTemplates(){
   const option=document.createElement("option");
   option.value=t.id;
   option.textContent=t.name;
-
   select.appendChild(option);
 
   const item=document.createElement("div");
@@ -770,30 +576,20 @@ function renderTemplates(){
   const remove=document.createElement("button");
   remove.className="btn-red";
   remove.textContent="×";
-
   remove.onclick=()=>removeTemplate(t.id);
 
   item.append(img,name,remove);
-
   list.appendChild(item);
-
  });
-
 }
 
-/* SUBIR PLANTILLAS */
-
 function uploadTemplates(){
-
  document.getElementById("templateFiles").click();
-
 }
 
 document.getElementById("templateFiles").addEventListener("change",async function(e){
 
- const files=[...e.target.files];
-
- for(const file of files){
+ for(const file of [...e.target.files]){
 
   if(!file.type.startsWith("image/"))continue;
 
@@ -809,82 +605,53 @@ document.getElementById("templateFiles").addEventListener("change",async functio
   templates.push({
    id:uid(),
    name:name.trim()||file.name,
-   src:src
+   src
   });
-
  }
 
  try{
-
-  localStorage.setItem(
-   "ggc_templates",
-   JSON.stringify(templates)
-  );
-
+  localStorage.setItem("ggc_templates",JSON.stringify(templates));
   renderTemplates();
-
   alert("Plantillas agregadas correctamente.");
-
  }catch(e){
-
-  alert("El almacenamiento del navegador está lleno. Reduce el tamaño de las imágenes.");
-
+  alert("No se pudo guardar. Reduce el tamaño de las imágenes.");
  }
 
  e.target.value="";
-
 });
 
 function readFile(file){
-
  return new Promise((resolve,reject)=>{
-
   const reader=new FileReader();
-
   reader.onload=()=>resolve(reader.result);
   reader.onerror=reject;
-
   reader.readAsDataURL(file);
-
  });
-
 }
-
-/* ELIMINAR PLANTILLA */
 
 function removeTemplate(id){
 
  if(getPapers().some(p=>p.dataset.template===id)){
-
   alert("Esta plantilla está asignada a una página. Cámbiala antes de eliminarla.");
-
   return;
-
  }
 
  if(templates.length<=1){
-
   alert("Debes conservar al menos una plantilla.");
-
   return;
-
  }
 
  if(!confirm("¿Eliminar esta plantilla?"))return;
 
  templates=templates.filter(t=>t.id!==id);
 
- try{
-  localStorage.setItem("ggc_templates",JSON.stringify(templates));
- }catch(e){}
-
+ localStorage.setItem("ggc_templates",JSON.stringify(templates));
  renderTemplates();
-
 }
 
-/* ===================================
+/* =====================================
    ACTIVAR EDITOR
-=================================== */
+===================================== */
 
 function setActive(editor){
 
@@ -892,36 +659,25 @@ function setActive(editor){
  activePaper=editor.closest(".paper");
 
  if(activePaper){
-
   document.getElementById("currentTemplate").value=
    activePaper.dataset.template||"";
-
  }
-
 }
 
 document.addEventListener("focusin",function(e){
-
  if(e.target.classList.contains("editor")){
-
   setActive(e.target);
-
  }
-
 });
 
-/* ===================================
-   CREAR UNA PÁGINA
-=================================== */
+/* =====================================
+   CREAR PÁGINA
+===================================== */
 
 function newPage(content="",templateId=null,afterUnit=null){
 
  const number=getUnits().length+1;
-
- const selectedId=
-  templateId||
-  templates[0]?.id||
-  "";
+ const selectedId=templateId||templates[0]?.id||"";
 
  const unit=document.createElement("div");
  unit.className="page-unit";
@@ -933,18 +689,19 @@ function newPage(content="",templateId=null,afterUnit=null){
  label.className="page-label";
  label.textContent="Página "+number;
 
- const templateLabel=document.createElement("span");
- templateLabel.textContent="Plantilla:";
+ const actions=document.createElement("div");
+ actions.className="page-actions";
+
+ const labelTemplate=document.createElement("span");
+ labelTemplate.textContent="Plantilla:";
 
  const selector=document.createElement("select");
 
  templates.forEach(t=>{
-
   const option=document.createElement("option");
   option.value=t.id;
   option.textContent=t.name;
   selector.appendChild(option);
-
  });
 
  selector.value=selectedId;
@@ -954,23 +711,14 @@ function newPage(content="",templateId=null,afterUnit=null){
  deleteButton.textContent="Eliminar";
  deleteButton.onclick=()=>deletePage(unit);
 
- const pageActions=document.createElement("div");
- pageActions.className="page-actions";
-
- pageActions.append(
-  templateLabel,
-  selector,
-  deleteButton
- );
-
- bar.append(label,pageActions);
+ actions.append(labelTemplate,selector,deleteButton);
+ bar.append(label,actions);
 
  const paper=document.createElement("div");
  paper.className="paper";
  paper.dataset.template=selectedId;
 
  const editor=document.createElement("div");
-
  editor.className="editor";
  editor.contentEditable="true";
  editor.spellcheck=true;
@@ -981,140 +729,104 @@ function newPage(content="",templateId=null,afterUnit=null){
  pageNumber.textContent=number;
 
  paper.append(editor,pageNumber);
-
  unit.append(bar,paper);
 
  if(afterUnit&&afterUnit.parentNode){
-
   afterUnit.after(unit);
-
  }else{
-
   pagesContainer.appendChild(unit);
-
  }
 
  selector.addEventListener("change",function(){
-
   setPaperTemplate(paper,this.value);
   setActive(editor);
-
  });
 
+ editor.addEventListener("focus",()=>setActive(editor));
+
+ /*
+   IMPORTANTE:
+   Cada vez que se escribe, se revisa el espacio.
+   No es necesario seleccionar la página siguiente.
+ */
  editor.addEventListener("input",function(){
-
   setActive(editor);
-
   schedulePagination();
-
  });
 
- editor.addEventListener("focus",function(){
-
-  setActive(editor);
-
+ editor.addEventListener("keyup",function(e){
+  if(e.key==="Enter"){
+   schedulePagination();
+  }
  });
 
  setPaperTemplate(paper,selectedId);
-
  setActive(editor);
-
  renumberPages();
-
  updateStatus();
 
  return unit;
-
 }
 
-/* ===================================
-   CAMBIAR PLANTILLA DE UNA PÁGINA
-=================================== */
+/* =====================================
+   PLANTILLAS POR PÁGINA
+===================================== */
 
 function setPaperTemplate(paper,id){
 
  const template=getTemplate(id);
-
  if(!template)return;
 
  paper.dataset.template=id;
-
- paper.style.backgroundImage=
-  `url("${template.src}")`;
+ paper.style.backgroundImage=`url("${template.src}")`;
 
  const unit=paper.closest(".page-unit");
  const selector=unit?.querySelector(".pagebar select");
 
- if(selector){
-  selector.value=id;
- }
-
+ if(selector)selector.value=id;
 }
-
-/* CAMBIAR DESDE EL PANEL */
 
 function changeCurrentTemplate(id){
 
- if(!activePaper){
-  activePaper=getPapers()[0];
- }
-
+ if(!activePaper)activePaper=getPapers()[0];
  if(!activePaper)return;
 
  setPaperTemplate(activePaper,id);
-
 }
-
-/* APLICAR A TODAS */
 
 function applyAllTemplates(){
 
- if(!activePaper){
-  activePaper=getPapers()[0];
- }
-
+ if(!activePaper)activePaper=getPapers()[0];
  if(!activePaper)return;
 
  const id=activePaper.dataset.template;
 
  if(!confirm("¿Aplicar esta plantilla a todas las páginas?"))return;
 
- getPapers().forEach(paper=>{
-
-  setPaperTemplate(paper,id);
-
- });
-
+ getPapers().forEach(p=>setPaperTemplate(p,id));
 }
 
-/* ===================================
+/* =====================================
    NUEVO DOCUMENTO
-=================================== */
+===================================== */
 
 function newDocument(){
 
- if(!confirm("¿Comenzar un documento nuevo? El contenido actual se perderá si no lo guardaste.")){
-  return;
- }
+ if(!confirm("¿Comenzar un documento nuevo? Guarda primero el anterior si lo necesitas."))return;
 
  pagesContainer.innerHTML="";
-
  newPage();
-
 }
 
-/* ===================================
+/* =====================================
    ELIMINAR PÁGINA
-=================================== */
+===================================== */
 
 function deletePage(unit){
 
  if(getUnits().length<=1){
-
   alert("Debe existir al menos una página.");
-
   return;
-
  }
 
  if(!confirm("¿Eliminar esta página?"))return;
@@ -1124,101 +836,69 @@ function deletePage(unit){
  renumberPages();
 
  activeEditor=getEditors()[0];
-
  setActive(activeEditor);
 
  updateStatus();
-
 }
 
-/* ===================================
-   NUMERAR PÁGINAS
-=================================== */
+/* =====================================
+   NUMERACIÓN
+===================================== */
 
 function renumberPages(){
 
  getUnits().forEach((unit,index)=>{
-
-  const number=index+1;
-
-  unit.querySelector(".page-label").textContent=
-   "Página "+number;
-
-  unit.querySelector(".page-number").textContent=
-   number;
-
+  unit.querySelector(".page-label").textContent="Página "+(index+1);
+  unit.querySelector(".page-number").textContent=index+1;
  });
-
 }
 
-/* ===================================
-   FORMATO DE TEXTO
-=================================== */
+/* =====================================
+   FORMATO
+===================================== */
 
 function format(command,value=null){
 
- if(!activeEditor){
-
-  activeEditor=getEditors()[0];
-
- }
-
+ if(!activeEditor)activeEditor=getEditors()[0];
  if(!activeEditor)return;
 
  activeEditor.focus();
-
  document.execCommand(command,false,value);
-
 }
 
-/* ===================================
+/* =====================================
    INSERTAR IMAGEN
-=================================== */
+===================================== */
 
 function insertImage(){
-
  document.getElementById("imageInput").click();
-
 }
 
 document.getElementById("imageInput").addEventListener("change",async function(e){
 
  const file=e.target.files[0];
-
  if(!file)return;
 
  if(!file.type.startsWith("image/")){
-
   alert("Selecciona una imagen válida.");
-
   return;
-
  }
 
  const src=await readFile(file);
 
- if(!activeEditor){
-
-  activeEditor=getEditors()[0];
-
- }
+ if(!activeEditor)activeEditor=getEditors()[0];
 
  activeEditor.focus();
 
  const img=document.createElement("img");
-
  img.src=src;
  img.alt="Imagen insertada";
 
  const selection=window.getSelection();
 
- if(
-  selection.rangeCount&&
-  activeEditor.contains(selection.anchorNode)
- ){
+ if(selection.rangeCount&&activeEditor.contains(selection.anchorNode)){
 
   const range=selection.getRangeAt(0);
-
   range.deleteContents();
   range.insertNode(img);
 
@@ -1229,133 +909,78 @@ document.getElementById("imageInput").addEventListener("change",async function(e
  }
 
  schedulePagination();
-
  e.target.value="";
-
 });
 
-/* ===================================
+/* =====================================
    LIMPIAR PÁGINA
-=================================== */
+===================================== */
 
 function clearPage(){
 
  if(!activeEditor)return;
 
- if(confirm("¿Borrar el contenido de esta página?")){
+ if(!confirm("¿Borrar el contenido de esta página?"))return;
 
-  activeEditor.innerHTML="";
-
-  schedulePagination();
-
- }
-
+ activeEditor.innerHTML="";
+ schedulePagination();
 }
 
-/* ===================================
+/* =====================================
    PAGINACIÓN AUTOMÁTICA
-=================================== */
-
-/*
-  Comprueba si el contenido supera el espacio
-  disponible en una página.
-
-  Los bloques completos pasan a la página siguiente.
-  Si un solo párrafo es demasiado largo, se divide
-  en dos partes conservando el formato HTML.
-*/
+===================================== */
 
 function isOverflowing(editor){
 
- return editor.scrollHeight>
-  editor.clientHeight+2;
-
+ return editor.scrollHeight>editor.clientHeight+2;
 }
 
-/* OBTENER EL PUNTO DE CORTE DE TEXTO */
+/*
+  Busca el primer carácter que ya no cabe
+  físicamente dentro del área de escritura.
+*/
 
-function splitLongBlock(block,editor){
+function findOverflowPosition(editor){
 
- const text=block.textContent||"";
-
- if(text.length<20)return false;
-
- const ratio=Math.max(
-  0.1,
-  Math.min(
-   0.9,
-   editor.clientHeight/editor.scrollHeight
-  )
- );
-
- let cut=Math.floor(text.length*ratio*0.92);
-
- cut=Math.max(1,Math.min(cut,text.length-1));
-
- const space=text.lastIndexOf(" ",cut);
-
- if(space>cut*0.55){
-  cut=space;
- }
+ const editorRect=editor.getBoundingClientRect();
 
  const walker=document.createTreeWalker(
-  block,
+  editor,
   NodeFilter.SHOW_TEXT
  );
 
  let node;
- let position=0;
- let startNode=null;
- let startOffset=0;
 
  while(node=walker.nextNode()){
 
-  const length=node.nodeValue.length;
+  const text=node.nodeValue;
 
-  if(position+length>=cut){
+  for(let i=0;i<text.length;i++){
 
-   startNode=node;
-   startOffset=cut-position;
+   if(!text[i].trim())continue;
 
-   break;
+   const range=document.createRange();
 
+   range.setStart(node,i);
+   range.setEnd(node,i+1);
+
+   const rect=range.getBoundingClientRect();
+
+   if(rect.height&&rect.bottom>editorRect.bottom+1){
+
+    return {node,offset:i};
+
+   }
   }
-
-  position+=length;
-
  }
 
- if(!startNode)return false;
-
- const range=document.createRange();
-
- range.setStart(startNode,startOffset);
- range.setEnd(block,block.childNodes.length);
-
- const extracted=range.extractContents();
-
- if(!extracted.textContent.trim())return false;
-
- const tail=block.cloneNode(false);
-
- tail.appendChild(extracted);
-
- if(!tail.textContent.trim())return false;
-
- const nextEditor=getNextEditor(editor);
-
- if(!nextEditor)return false;
-
- nextEditor.insertBefore(
-  tail,
-  nextEditor.firstChild
- );
-
- return true;
-
+ return null;
 }
 
-/* OBTENER EDITOR SIGUIENTE */
+/*
+  Obtiene o crea la página siguiente
+  utilizando la misma plantilla.
+*/
 
 function getNextEditor(editor){
 
@@ -1367,92 +992,100 @@ function getNextEditor(editor){
 
  if(!next){
 
-  newPage("",unit.querySelector(".paper").dataset.template,unit);
+  const templateId=unit.querySelector(".paper").dataset.template;
+
+  newPage("",templateId,unit);
 
   next=unit.nextElementSibling;
-
  }
 
  return next?.querySelector(".editor")||null;
-
 }
 
-/* PROCESAR UNA PÁGINA */
+/*
+  Traslada todo el contenido que ya no cabe,
+  sin perder los elementos ni el formato HTML.
+*/
 
-function processOverflow(editor){
+function moveOverflow(editor){
 
- let changed=false;
+ if(!isOverflowing(editor))return false;
 
- let safety=0;
+ const nextEditor=getNextEditor(editor);
 
- while(isOverflowing(editor)&&safety<100){
+ if(!nextEditor)return false;
 
-  safety++;
+ const position=findOverflowPosition(editor);
 
-  const nextEditor=getNextEditor(editor);
+ if(position){
 
-  if(!nextEditor)break;
+  const range=document.createRange();
 
-  if(editor.children.length>1){
+  range.setStart(position.node,position.offset);
+  range.setEnd(editor,editor.childNodes.length);
 
-   const last=editor.lastElementChild||
-    editor.lastChild;
+  const fragment=range.extractContents();
 
-   if(!last)break;
+  if(fragment.textContent.trim()||fragment.querySelector?.("img")){
 
-   nextEditor.insertBefore(
-    last,
-    nextEditor.firstChild
-   );
-
-   changed=true;
-
-   continue;
+   nextEditor.insertBefore(fragment,nextEditor.firstChild);
 
   }
 
-  const block=editor.lastElementChild;
-
-  if(block&&splitLongBlock(block,editor)){
-
-   changed=true;
-
-   continue;
-
-  }
+ }else{
 
   /*
-    Si no es posible dividir un bloque,
-    se detiene para evitar perder información.
+    Si el exceso corresponde a una imagen
+    o bloque completo, se mueve el último elemento.
   */
 
-  break;
+  const last=editor.lastChild;
 
+  if(!last)return false;
+
+  nextEditor.insertBefore(last,nextEditor.firstChild);
  }
 
- return changed;
-
+ return true;
 }
 
-/* REVISAR TODAS LAS PÁGINAS */
+/*
+  Coloca el cursor al final de la página
+  que recibió el contenido.
+*/
 
-function schedulePagination(){
+function placeCursorAtEnd(editor){
 
- if(paginationRunning)return;
+ if(!editor)return;
 
- requestAnimationFrame(()=>{
+ editor.focus();
 
-  paginateAll();
+ const selection=window.getSelection();
+ const range=document.createRange();
 
- });
+ range.selectNodeContents(editor);
+ range.collapse(false);
 
+ selection.removeAllRanges();
+ selection.addRange(range);
+
+ setActive(editor);
 }
+
+/*
+  Procesa todas las páginas.
+  Si una página se llena, mueve el excedente
+  y continúa hasta que todo quepa.
+*/
 
 function paginateAll(){
 
  if(paginationRunning)return;
 
  paginationRunning=true;
+
+ let cursorMustMove=false;
+ let lastNextEditor=null;
 
  try{
 
@@ -1468,42 +1101,77 @@ function paginateAll(){
 
    for(let i=0;i<editors.length;i++){
 
-    if(isOverflowing(editors[i])){
+    const editor=editors[i];
 
-     const result=processOverflow(editors[i]);
+    if(isOverflowing(editor)){
 
-     if(result){
+     const next=getNextEditor(editor);
+
+     if(moveOverflow(editor)){
+
       changed=true;
+      cursorMustMove=true;
+      lastNextEditor=next;
+
       break;
      }
-
     }
-
    }
-
   }
 
   renumberPages();
-
   updateStatus();
+
+  /*
+    Esta es la corrección principal:
+    al abrirse la página nueva, el cursor
+    también pasa a ella automáticamente.
+  */
+
+  if(cursorMustMove&&lastNextEditor){
+
+   placeCursorAtEnd(lastNextEditor);
+
+  }
 
  }finally{
 
   paginationRunning=false;
 
  }
-
 }
 
-/* ===================================
-   GUARDAR DOCUMENTO
-=================================== */
+/*
+  Espera a que el navegador actualice
+  las dimensiones antes de revisar el espacio.
+*/
+
+function schedulePagination(){
+
+ clearTimeout(paginationTimer);
+
+ paginationTimer=setTimeout(()=>{
+
+  requestAnimationFrame(()=>{
+
+   paginateAll();
+
+  });
+
+ },30);
+}
+
+/* =====================================
+   GUARDAR
+===================================== */
 
 function saveDraft(){
 
  const data={
 
-  version:3,
+  version:4,
+
+  templates:templates,
 
   pages:getPapers().map(paper=>({
 
@@ -1526,28 +1194,24 @@ function saveDraft(){
 
   alert("Documento guardado correctamente.");
 
- }catch(error){
+ }catch(e){
 
-  alert("No se pudo guardar. El documento puede ser demasiado grande.");
+  alert("No se pudo guardar. Reduce el tamaño de las imágenes.");
 
  }
-
 }
 
-/* ===================================
-   ABRIR DOCUMENTO
-=================================== */
+/* =====================================
+   ABRIR
+===================================== */
 
 function openDraft(){
 
  const saved=localStorage.getItem("ggc_documento");
 
  if(!saved){
-
   alert("No hay documentos guardados.");
-
   return;
-
  }
 
  if(!confirm("¿Abrir el último documento guardado?"))return;
@@ -1556,79 +1220,76 @@ function openDraft(){
 
   const data=JSON.parse(saved);
 
+  if(data.templates&&data.templates.length){
+
+   templates=data.templates;
+
+   localStorage.setItem(
+    "ggc_templates",
+    JSON.stringify(templates)
+   );
+
+   renderTemplates();
+  }
+
   pagesContainer.innerHTML="";
 
   (data.pages||[]).forEach(page=>{
 
-   newPage(
-    page.content,
-    page.template
-   );
+   newPage(page.content,page.template);
 
   });
 
-  if(!getUnits().length){
-   newPage();
-  }
+  if(!getUnits().length)newPage();
 
   renumberPages();
 
   activeEditor=getEditors()[0];
-
   setActive(activeEditor);
 
   updateStatus();
-
   schedulePagination();
 
   alert("Documento abierto correctamente.");
 
  }catch(e){
 
-  alert("No se pudo abrir el documento guardado.");
+  alert("No se pudo abrir el documento.");
 
  }
-
 }
 
-/* ===================================
-   EXPORTAR PDF
-=================================== */
+/* =====================================
+   PDF
+===================================== */
 
 function downloadPDF(){
-
- /*
-  Antes de imprimir, revisamos el contenido
-  y distribuimos el texto que desborde.
- */
 
  paginateAll();
 
  /*
-  El navegador permite guardar el documento
-  como PDF y conserva las plantillas.
+   Chrome:
+   Imprimir > Guardar como PDF.
+   Activar gráficos de fondo.
+   Papel tamaño Carta.
  */
 
  window.print();
-
 }
 
-/* ===================================
-   ACTUALIZAR ESTADO
-=================================== */
+/* =====================================
+   ESTADO
+===================================== */
 
 function updateStatus(){
 
- const total=getUnits().length;
-
  document.getElementById("status").textContent=
-  "Documento · "+total+" página(s)";
-
+  "Documento · "+getUnits().length+" página(s)";
 }
 
-/* ===================================
-   INICIO
-=================================== */
+/* =====================================
+   INICIALIZACIÓN
+===================================== */
 
 loadTemplates();
 
