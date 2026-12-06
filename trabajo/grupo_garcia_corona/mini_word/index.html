@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102b46">
-<title>Editor de Documentos | Grupo García Corona</title>
+<title>Documentos Corporativos | Grupo García Corona</title>
 
 <style>
 :root{
@@ -29,12 +28,12 @@ body{
 header{
  background:linear-gradient(120deg,#102b46,#1d4c70);
  color:white;
- padding:14px 20px;
+ padding:13px 18px;
  display:flex;
  align-items:center;
  justify-content:space-between;
  flex-wrap:wrap;
- gap:12px;
+ gap:10px;
  position:sticky;
  top:0;
  z-index:100;
@@ -60,12 +59,20 @@ header{
  gap:7px;
 }
 
+button,select,input{
+ font:inherit;
+}
+
 button{
  border:none;
  border-radius:8px;
- padding:10px 13px;
+ padding:10px 12px;
  cursor:pointer;
  font-weight:bold;
+}
+
+button:hover{
+ opacity:.85;
 }
 
 .btn-white{
@@ -83,45 +90,52 @@ button{
  color:white;
 }
 
-button:hover{
- opacity:.85;
+.btn-red{
+ background:#fce8e8;
+ color:#a52b2b;
 }
 
 /* DISTRIBUCIÓN */
 
 main{
- max-width:1400px;
- margin:20px auto;
- padding:0 15px;
+ max-width:1500px;
+ margin:18px auto;
+ padding:0 14px;
  display:grid;
- grid-template-columns:250px 1fr;
+ grid-template-columns:260px minmax(0,1fr);
  gap:18px;
 }
 
 .panel{
  background:white;
- padding:16px;
+ padding:15px;
  border-radius:13px;
  height:max-content;
  position:sticky;
- top:95px;
+ top:90px;
  box-shadow:0 4px 18px #0000000b;
 }
 
 .panel h3{
- margin:0 0 14px;
+ margin:0 0 12px;
  color:var(--navy);
+}
+
+.panel h4{
+ font-size:13px;
+ color:var(--blue);
+ margin:17px 0 8px;
 }
 
 .panel label{
  display:block;
  font-size:12px;
  color:#68798c;
- margin:13px 0 5px;
+ margin:11px 0 5px;
 }
 
 .panel select,
-.panel input{
+.panel input:not([type=color]){
  width:100%;
  padding:9px;
  border:1px solid #d8e0e8;
@@ -139,24 +153,55 @@ main{
 .tools button{
  background:#edf2f7;
  color:#18344d;
- min-width:37px;
+ min-width:36px;
  padding:9px;
-}
-
-.tools button:hover{
- background:#dce7f0;
 }
 
 .panel hr{
  border:none;
  border-top:1px solid #e8edf2;
- margin:15px 0;
+ margin:14px 0;
 }
 
 .help{
- font-size:12px;
+ font-size:11px;
  line-height:1.5;
  color:#758398;
+}
+
+/* ADMINISTRADOR DE PLANTILLAS */
+
+.template-list{
+ display:flex;
+ flex-direction:column;
+ gap:7px;
+}
+
+.template-item{
+ display:flex;
+ align-items:center;
+ gap:7px;
+ padding:6px;
+ border:1px solid #e1e7ee;
+ border-radius:8px;
+ font-size:11px;
+}
+
+.template-item img{
+ width:35px;
+ height:45px;
+ object-fit:cover;
+ border-radius:4px;
+}
+
+.template-item span{
+ flex:1;
+ overflow-wrap:anywhere;
+}
+
+.template-item button{
+ padding:5px 8px;
+ font-size:11px;
 }
 
 /* DOCUMENTOS */
@@ -165,42 +210,102 @@ main{
  min-width:0;
 }
 
+.page-unit{
+ width:100%;
+}
+
 .pagebar{
  display:flex;
  justify-content:space-between;
  align-items:center;
+ gap:7px;
+ flex-wrap:wrap;
  max-width:816px;
  margin:0 auto 8px;
  font-size:12px;
  color:#64748b;
 }
 
+.pagebar select{
+ padding:6px;
+ border:1px solid #d5dde7;
+ border-radius:6px;
+ max-width:180px;
+ background:white;
+}
+
+.page-actions{
+ display:flex;
+ align-items:center;
+ gap:5px;
+}
+
+/* HOJA */
+
 .paper{
  width:min(100%,816px);
- aspect-ratio:816 / 1056;
+ aspect-ratio:8.5 / 11;
  margin:0 auto 25px;
  position:relative;
  overflow:hidden;
- background:white url("plantilla.jpg") center center / 100% 100% no-repeat;
+ background:white center center/100% 100% no-repeat;
  box-shadow:0 6px 25px #102b4620;
+
+ /* Escala de texto proporcional al tamaño de la hoja */
+ container-type:inline-size;
 }
 
 /* ÁREA DE ESCRITURA */
 
 .editor{
  position:absolute;
- top:18%;
+
+ /*
+   Márgenes:
+   0.5 cm después del encabezado.
+   0.5 cm antes del pie de página.
+   Las posiciones del encabezado y pie se ajustan
+   a la plantilla institucional proporcionada.
+ */
+
+ top:calc(12.4% + 0.5cm);
+ bottom:calc(21.6% + 0.5cm);
+
  left:13.5%;
  right:13.5%;
- bottom:18%;
+
  padding:0;
  outline:none;
+
  overflow:hidden;
  overflow-wrap:anywhere;
+
  color:#222;
  font-family:Arial,sans-serif;
- font-size:14px;
+
+ /* Se adapta al ancho real de la hoja */
+ font-size:1.7cqw;
  line-height:1.5;
+}
+
+/* PÁRRAFOS */
+
+.editor p,
+.editor div{
+ margin:0 0 0.65em;
+}
+
+.editor ul,
+.editor ol{
+ padding-left:2em;
+}
+
+.editor img{
+ max-width:100%;
+ max-height:45cqw;
+ height:auto;
+ object-fit:contain;
+ vertical-align:middle;
 }
 
 .editor:empty:before{
@@ -209,23 +314,22 @@ main{
  pointer-events:none;
 }
 
-.editor p{
- margin:0 0 10px;
+.editor:focus{
+ outline:none;
 }
 
-.editor img{
- max-width:100%;
- height:auto;
-}
+/* NÚMERO DE PÁGINA */
 
 .page-number{
  position:absolute;
- bottom:6%;
+ bottom:5%;
  right:13.5%;
- font-size:10px;
+ font-size:1.2cqw;
  color:#7b8794;
  pointer-events:none;
 }
+
+/* INFORMACIÓN */
 
 .status{
  font-size:12px;
@@ -233,7 +337,13 @@ main{
  margin-top:12px;
 }
 
-/* RESPONSIVE */
+.pages-empty{
+ text-align:center;
+ padding:25px;
+ color:#718096;
+}
+
+/* ZONA DE DOCUMENTO EN TELÉFONOS */
 
 @media(max-width:850px){
 
@@ -253,9 +363,55 @@ main{
   width:100%;
  }
 
+ .pagebar{
+  padding:0 3px;
+ }
+
+ .editor{
+  /*
+    El tamaño del texto sigue siendo proporcional
+    al tamaño físico de la hoja.
+  */
+  font-size:1.7cqw;
+ }
+
 }
 
-/* IMPRESIÓN Y PDF */
+@media(max-width:480px){
+
+ header{
+  padding:11px;
+ }
+
+ .brand{
+  font-size:15px;
+ }
+
+ .actions button{
+  padding:9px;
+  font-size:12px;
+ }
+
+ main{
+  padding:0 7px;
+  margin:10px auto;
+ }
+
+ .panel{
+  padding:12px;
+ }
+
+ .pagebar{
+  font-size:11px;
+ }
+
+ .pagebar select{
+  max-width:130px;
+ }
+
+}
+
+/* IMPRESIÓN PDF */
 
 @media print{
 
@@ -287,6 +443,20 @@ main{
   display:block!important;
  }
 
+ .page-unit{
+  width:8.5in!important;
+  height:11in!important;
+  margin:0!important;
+  padding:0!important;
+  break-after:page;
+  page-break-after:always;
+ }
+
+ .page-unit:last-child{
+  break-after:auto;
+  page-break-after:auto;
+ }
+
  .paper{
   width:8.5in!important;
   height:11in!important;
@@ -294,16 +464,10 @@ main{
   margin:0!important;
   box-shadow:none!important;
   overflow:hidden!important;
-  break-after:page;
-  page-break-after:always;
+  container-type:inline-size;
   -webkit-print-color-adjust:exact!important;
   print-color-adjust:exact!important;
   background-size:100% 100%!important;
- }
-
- .paper:last-child{
-  break-after:auto;
-  page-break-after:auto;
  }
 
  .editor{
@@ -329,6 +493,11 @@ main{
  </div>
 
  <div class="actions">
+
+  <button class="btn-white" onclick="newDocument()">
+   📄 Nuevo documento
+  </button>
+
   <button class="btn-white" onclick="newPage()">
    ＋ Nueva página
   </button>
@@ -344,6 +513,7 @@ main{
   <button class="btn-gold" onclick="downloadPDF()">
    Descargar PDF
   </button>
+
  </div>
 
 </header>
@@ -354,11 +524,53 @@ main{
 
 <aside class="panel">
 
- <h3>Formato de documento</h3>
+ <h3>Herramientas</h3>
+
+ <!-- PLANTILLAS -->
+
+ <h4>Plantillas corporativas</h4>
+
+ <button class="btn-blue"
+ style="width:100%"
+ onclick="uploadTemplates()">
+ ＋ Subir plantillas
+ </button>
+
+ <input
+  type="file"
+  id="templateFiles"
+  accept="image/png,image/jpeg,image/webp"
+  multiple
+  hidden
+ >
+
+ <div class="template-list"
+ id="templateList"
+ style="margin-top:9px">
+ </div>
+
+ <label>Plantilla de la página seleccionada</label>
+
+ <select id="currentTemplate"
+ onchange="changeCurrentTemplate(this.value)">
+ </select>
+
+ <button class="btn-blue"
+ style="width:100%;margin-top:7px"
+ onclick="applyAllTemplates()">
+ Aplicar a todas las páginas
+ </button>
+
+ <hr>
+
+ <!-- FORMATO -->
+
+ <h4>Formato del texto</h4>
 
  <label>Tipo de letra</label>
 
- <select id="font" onchange="format('fontName',this.value)">
+ <select id="font"
+ onchange="format('fontName',this.value)">
   <option value="Arial">Arial</option>
   <option value="Times New Roman">Times New Roman</option>
   <option value="Calibri">Calibri</option>
@@ -368,7 +580,8 @@ main{
 
  <label>Tamaño de letra</label>
 
- <select id="fontSize" onchange="format('fontSize',this.value)">
+ <select id="fontSize"
+ onchange="format('fontSize',this.value)">
   <option value="2">10 pt</option>
   <option value="3" selected>12 pt</option>
   <option value="4">14 pt</option>
@@ -377,7 +590,7 @@ main{
   <option value="7">36 pt</option>
  </select>
 
- <label>Estilo de texto</label>
+ <label>Estilo</label>
 
  <div class="tools">
   <button onclick="format('bold')" title="Negrita"><b>B</b></button>
@@ -402,67 +615,56 @@ main{
   <button onclick="format('insertOrderedList')">1. Lista</button>
  </div>
 
- <label>Color de texto</label>
+ <label>Color del texto</label>
 
- <input type="color" value="#222222"
- onchange="format('foreColor',this.value)">
+ <input
+  type="color"
+  value="#222222"
+  onchange="format('foreColor',this.value)"
+ >
 
  <hr>
 
- <button class="btn-blue" style="width:100%"
+ <button class="btn-blue"
+ style="width:100%"
  onclick="insertImage()">
-  🖼 Insertar imagen
+ 🖼 Insertar imagen
  </button>
 
- <button class="btn-blue" style="width:100%;margin-top:7px"
+ <button class="btn-blue"
+ style="width:100%;margin-top:7px"
  onclick="format('removeFormat')">
-  Quitar formato
+ Quitar formato
  </button>
 
- <button class="btn-blue" style="width:100%;margin-top:7px"
+ <button class="btn-blue"
+ style="width:100%;margin-top:7px"
  onclick="clearPage()">
-  Limpiar página
+ Limpiar página
  </button>
 
  <hr>
 
- <button class="btn-gold" style="width:100%"
+ <button class="btn-gold"
+ style="width:100%"
  onclick="newPage()">
-  ＋ Agregar otra hoja
+ ＋ Agregar otra hoja
  </button>
 
  <div class="status" id="status">
-  Documento nuevo · 1 página
+ Documento nuevo · 1 página
  </div>
 
  <p class="help">
-  Selecciona el texto que quieras modificar y utiliza las herramientas.
-  Cada hoja conserva automáticamente la plantilla institucional.
+ El texto pasa automáticamente a otra hoja cuando se llena el espacio disponible.
+ Cada página puede tener una plantilla diferente.
  </p>
 
 </aside>
 
-<!-- ÁREA DE DOCUMENTOS -->
+<!-- DOCUMENTO -->
 
-<section class="pages" id="pages">
-
- <div class="pagebar">
-  <span>Página 1</span>
-  <span>Plantilla oficial GGC</span>
- </div>
-
- <div class="paper">
-
-  <div class="editor"
-   contenteditable="true"
-   spellcheck="true">
-  </div>
-
-  <div class="page-number">1</div>
-
- </div>
-
-</section>
+<section class="pages" id="pages"></section>
 
 </main>
 
@@ -475,71 +677,297 @@ main{
 
 <script>
 
-/* VARIABLES */
+/* ===================================
+   VARIABLES
+=================================== */
 
+let templates=[];
 let activeEditor=null;
+let activePaper=null;
+let paginationRunning=false;
 
 const pagesContainer=document.getElementById("pages");
+
+function getUnits(){
+ return [...document.querySelectorAll(".page-unit")];
+}
 
 function getEditors(){
  return [...document.querySelectorAll(".editor")];
 }
 
+function getPapers(){
+ return [...document.querySelectorAll(".paper")];
+}
+
+function getTemplate(id){
+ return templates.find(t=>t.id===id);
+}
+
+function uid(){
+ return "ggc_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+}
+
+/* ===================================
+   PLANTILLA INICIAL
+=================================== */
+
+function loadTemplates(){
+
+ try{
+  const saved=localStorage.getItem("ggc_templates");
+
+  if(saved){
+   templates=JSON.parse(saved);
+  }
+ }catch(e){
+  templates=[];
+ }
+
+ if(!templates.length){
+
+  templates.push({
+   id:"ggc_original",
+   name:"Plantilla Grupo García Corona",
+   src:"plantilla.png"
+  });
+
+ }
+
+ renderTemplates();
+
+}
+
+/* ===================================
+   ADMINISTRAR PLANTILLAS
+=================================== */
+
+function renderTemplates(){
+
+ const list=document.getElementById("templateList");
+ const select=document.getElementById("currentTemplate");
+
+ list.innerHTML="";
+ select.innerHTML="";
+
+ templates.forEach(t=>{
+
+  const option=document.createElement("option");
+  option.value=t.id;
+  option.textContent=t.name;
+
+  select.appendChild(option);
+
+  const item=document.createElement("div");
+  item.className="template-item";
+
+  const img=document.createElement("img");
+  img.src=t.src;
+
+  const name=document.createElement("span");
+  name.textContent=t.name;
+
+  const remove=document.createElement("button");
+  remove.className="btn-red";
+  remove.textContent="×";
+
+  remove.onclick=()=>removeTemplate(t.id);
+
+  item.append(img,name,remove);
+
+  list.appendChild(item);
+
+ });
+
+}
+
+/* SUBIR PLANTILLAS */
+
+function uploadTemplates(){
+
+ document.getElementById("templateFiles").click();
+
+}
+
+document.getElementById("templateFiles").addEventListener("change",async function(e){
+
+ const files=[...e.target.files];
+
+ for(const file of files){
+
+  if(!file.type.startsWith("image/"))continue;
+
+  const src=await readFile(file);
+
+  const name=prompt(
+   "Nombre de la plantilla:",
+   file.name.replace(/\.[^.]+$/,"")
+  );
+
+  if(name===null)continue;
+
+  templates.push({
+   id:uid(),
+   name:name.trim()||file.name,
+   src:src
+  });
+
+ }
+
+ try{
+
+  localStorage.setItem(
+   "ggc_templates",
+   JSON.stringify(templates)
+  );
+
+  renderTemplates();
+
+  alert("Plantillas agregadas correctamente.");
+
+ }catch(e){
+
+  alert("El almacenamiento del navegador está lleno. Reduce el tamaño de las imágenes.");
+
+ }
+
+ e.target.value="";
+
+});
+
+function readFile(file){
+
+ return new Promise((resolve,reject)=>{
+
+  const reader=new FileReader();
+
+  reader.onload=()=>resolve(reader.result);
+  reader.onerror=reject;
+
+  reader.readAsDataURL(file);
+
+ });
+
+}
+
+/* ELIMINAR PLANTILLA */
+
+function removeTemplate(id){
+
+ if(getPapers().some(p=>p.dataset.template===id)){
+
+  alert("Esta plantilla está asignada a una página. Cámbiala antes de eliminarla.");
+
+  return;
+
+ }
+
+ if(templates.length<=1){
+
+  alert("Debes conservar al menos una plantilla.");
+
+  return;
+
+ }
+
+ if(!confirm("¿Eliminar esta plantilla?"))return;
+
+ templates=templates.filter(t=>t.id!==id);
+
+ try{
+  localStorage.setItem("ggc_templates",JSON.stringify(templates));
+ }catch(e){}
+
+ renderTemplates();
+
+}
+
+/* ===================================
+   ACTIVAR EDITOR
+=================================== */
+
 function setActive(editor){
+
  activeEditor=editor;
+ activePaper=editor.closest(".paper");
+
+ if(activePaper){
+
+  document.getElementById("currentTemplate").value=
+   activePaper.dataset.template||"";
+
+ }
+
 }
 
 document.addEventListener("focusin",function(e){
 
  if(e.target.classList.contains("editor")){
+
   setActive(e.target);
+
  }
 
 });
 
-/* FORMATO DE TEXTO */
+/* ===================================
+   CREAR UNA PÁGINA
+=================================== */
 
-function format(command,value=null){
+function newPage(content="",templateId=null,afterUnit=null){
 
- if(!activeEditor){
-  activeEditor=getEditors()[0];
- }
+ const number=getUnits().length+1;
 
- activeEditor.focus();
+ const selectedId=
+  templateId||
+  templates[0]?.id||
+  "";
 
- document.execCommand(command,false,value);
-
-}
-
-/* ACTUALIZAR INFORMACIÓN */
-
-function updateStatus(){
-
- const total=getEditors().length;
-
- document.getElementById("status").textContent=
- "Documento · "+total+" página(s)";
-
-}
-
-/* CREAR NUEVA PÁGINA */
-
-function newPage(content=""){
-
- const number=getEditors().length+1;
+ const unit=document.createElement("div");
+ unit.className="page-unit";
 
  const bar=document.createElement("div");
-
  bar.className="pagebar";
 
- bar.innerHTML=`
-  <span>Página ${number}</span>
-  <span>Plantilla oficial GGC</span>
- `;
+ const label=document.createElement("span");
+ label.className="page-label";
+ label.textContent="Página "+number;
+
+ const templateLabel=document.createElement("span");
+ templateLabel.textContent="Plantilla:";
+
+ const selector=document.createElement("select");
+
+ templates.forEach(t=>{
+
+  const option=document.createElement("option");
+  option.value=t.id;
+  option.textContent=t.name;
+  selector.appendChild(option);
+
+ });
+
+ selector.value=selectedId;
+
+ const deleteButton=document.createElement("button");
+ deleteButton.className="btn-red";
+ deleteButton.textContent="Eliminar";
+ deleteButton.onclick=()=>deletePage(unit);
+
+ const pageActions=document.createElement("div");
+ pageActions.className="page-actions";
+
+ pageActions.append(
+  templateLabel,
+  selector,
+  deleteButton
+ );
+
+ bar.append(label,pageActions);
 
  const paper=document.createElement("div");
-
  paper.className="paper";
+ paper.dataset.template=selectedId;
 
  const editor=document.createElement("div");
 
@@ -548,30 +976,204 @@ function newPage(content=""){
  editor.spellcheck=true;
  editor.innerHTML=content;
 
- editor.addEventListener("focus",function(){
-  setActive(editor);
- });
-
  const pageNumber=document.createElement("div");
-
  pageNumber.className="page-number";
  pageNumber.textContent=number;
 
- paper.appendChild(editor);
- paper.appendChild(pageNumber);
+ paper.append(editor,pageNumber);
 
- pagesContainer.appendChild(bar);
- pagesContainer.appendChild(paper);
+ unit.append(bar,paper);
+
+ if(afterUnit&&afterUnit.parentNode){
+
+  afterUnit.after(unit);
+
+ }else{
+
+  pagesContainer.appendChild(unit);
+
+ }
+
+ selector.addEventListener("change",function(){
+
+  setPaperTemplate(paper,this.value);
+  setActive(editor);
+
+ });
+
+ editor.addEventListener("input",function(){
+
+  setActive(editor);
+
+  schedulePagination();
+
+ });
+
+ editor.addEventListener("focus",function(){
+
+  setActive(editor);
+
+ });
+
+ setPaperTemplate(paper,selectedId);
 
  setActive(editor);
 
- editor.focus();
+ renumberPages();
+
+ updateStatus();
+
+ return unit;
+
+}
+
+/* ===================================
+   CAMBIAR PLANTILLA DE UNA PÁGINA
+=================================== */
+
+function setPaperTemplate(paper,id){
+
+ const template=getTemplate(id);
+
+ if(!template)return;
+
+ paper.dataset.template=id;
+
+ paper.style.backgroundImage=
+  `url("${template.src}")`;
+
+ const unit=paper.closest(".page-unit");
+ const selector=unit?.querySelector(".pagebar select");
+
+ if(selector){
+  selector.value=id;
+ }
+
+}
+
+/* CAMBIAR DESDE EL PANEL */
+
+function changeCurrentTemplate(id){
+
+ if(!activePaper){
+  activePaper=getPapers()[0];
+ }
+
+ if(!activePaper)return;
+
+ setPaperTemplate(activePaper,id);
+
+}
+
+/* APLICAR A TODAS */
+
+function applyAllTemplates(){
+
+ if(!activePaper){
+  activePaper=getPapers()[0];
+ }
+
+ if(!activePaper)return;
+
+ const id=activePaper.dataset.template;
+
+ if(!confirm("¿Aplicar esta plantilla a todas las páginas?"))return;
+
+ getPapers().forEach(paper=>{
+
+  setPaperTemplate(paper,id);
+
+ });
+
+}
+
+/* ===================================
+   NUEVO DOCUMENTO
+=================================== */
+
+function newDocument(){
+
+ if(!confirm("¿Comenzar un documento nuevo? El contenido actual se perderá si no lo guardaste.")){
+  return;
+ }
+
+ pagesContainer.innerHTML="";
+
+ newPage();
+
+}
+
+/* ===================================
+   ELIMINAR PÁGINA
+=================================== */
+
+function deletePage(unit){
+
+ if(getUnits().length<=1){
+
+  alert("Debe existir al menos una página.");
+
+  return;
+
+ }
+
+ if(!confirm("¿Eliminar esta página?"))return;
+
+ unit.remove();
+
+ renumberPages();
+
+ activeEditor=getEditors()[0];
+
+ setActive(activeEditor);
 
  updateStatus();
 
 }
 
-/* INSERTAR IMAGEN */
+/* ===================================
+   NUMERAR PÁGINAS
+=================================== */
+
+function renumberPages(){
+
+ getUnits().forEach((unit,index)=>{
+
+  const number=index+1;
+
+  unit.querySelector(".page-label").textContent=
+   "Página "+number;
+
+  unit.querySelector(".page-number").textContent=
+   number;
+
+ });
+
+}
+
+/* ===================================
+   FORMATO DE TEXTO
+=================================== */
+
+function format(command,value=null){
+
+ if(!activeEditor){
+
+  activeEditor=getEditors()[0];
+
+ }
+
+ if(!activeEditor)return;
+
+ activeEditor.focus();
+
+ document.execCommand(command,false,value);
+
+}
+
+/* ===================================
+   INSERTAR IMAGEN
+=================================== */
 
 function insertImage(){
 
@@ -579,64 +1181,340 @@ function insertImage(){
 
 }
 
-document.getElementById("imageInput").addEventListener("change",function(e){
+document.getElementById("imageInput").addEventListener("change",async function(e){
 
  const file=e.target.files[0];
 
  if(!file)return;
 
  if(!file.type.startsWith("image/")){
+
   alert("Selecciona una imagen válida.");
+
   return;
+
  }
 
- const reader=new FileReader();
+ const src=await readFile(file);
 
- reader.onload=function(){
+ if(!activeEditor){
 
-  if(!activeEditor){
-   activeEditor=getEditors()[0];
-  }
+  activeEditor=getEditors()[0];
 
-  activeEditor.focus();
+ }
 
-  document.execCommand(
-   "insertImage",
-   false,
-   reader.result
-  );
+ activeEditor.focus();
 
- };
+ const img=document.createElement("img");
 
- reader.readAsDataURL(file);
+ img.src=src;
+ img.alt="Imagen insertada";
+
+ const selection=window.getSelection();
+
+ if(
+  selection.rangeCount&&
+  activeEditor.contains(selection.anchorNode)
+ ){
+
+  const range=selection.getRangeAt(0);
+
+  range.deleteContents();
+  range.insertNode(img);
+
+ }else{
+
+  activeEditor.appendChild(img);
+
+ }
+
+ schedulePagination();
 
  e.target.value="";
 
 });
 
-/* LIMPIAR PÁGINA */
+/* ===================================
+   LIMPIAR PÁGINA
+=================================== */
 
 function clearPage(){
 
- if(!activeEditor){
-  activeEditor=getEditors()[0];
- }
+ if(!activeEditor)return;
 
- if(confirm("¿Deseas borrar el contenido de esta página?")){
+ if(confirm("¿Borrar el contenido de esta página?")){
 
   activeEditor.innerHTML="";
+
+  schedulePagination();
 
  }
 
 }
 
-/* GUARDAR BORRADOR */
+/* ===================================
+   PAGINACIÓN AUTOMÁTICA
+=================================== */
+
+/*
+  Comprueba si el contenido supera el espacio
+  disponible en una página.
+
+  Los bloques completos pasan a la página siguiente.
+  Si un solo párrafo es demasiado largo, se divide
+  en dos partes conservando el formato HTML.
+*/
+
+function isOverflowing(editor){
+
+ return editor.scrollHeight>
+  editor.clientHeight+2;
+
+}
+
+/* OBTENER EL PUNTO DE CORTE DE TEXTO */
+
+function splitLongBlock(block,editor){
+
+ const text=block.textContent||"";
+
+ if(text.length<20)return false;
+
+ const ratio=Math.max(
+  0.1,
+  Math.min(
+   0.9,
+   editor.clientHeight/editor.scrollHeight
+  )
+ );
+
+ let cut=Math.floor(text.length*ratio*0.92);
+
+ cut=Math.max(1,Math.min(cut,text.length-1));
+
+ const space=text.lastIndexOf(" ",cut);
+
+ if(space>cut*0.55){
+  cut=space;
+ }
+
+ const walker=document.createTreeWalker(
+  block,
+  NodeFilter.SHOW_TEXT
+ );
+
+ let node;
+ let position=0;
+ let startNode=null;
+ let startOffset=0;
+
+ while(node=walker.nextNode()){
+
+  const length=node.nodeValue.length;
+
+  if(position+length>=cut){
+
+   startNode=node;
+   startOffset=cut-position;
+
+   break;
+
+  }
+
+  position+=length;
+
+ }
+
+ if(!startNode)return false;
+
+ const range=document.createRange();
+
+ range.setStart(startNode,startOffset);
+ range.setEnd(block,block.childNodes.length);
+
+ const extracted=range.extractContents();
+
+ if(!extracted.textContent.trim())return false;
+
+ const tail=block.cloneNode(false);
+
+ tail.appendChild(extracted);
+
+ if(!tail.textContent.trim())return false;
+
+ const nextEditor=getNextEditor(editor);
+
+ if(!nextEditor)return false;
+
+ nextEditor.insertBefore(
+  tail,
+  nextEditor.firstChild
+ );
+
+ return true;
+
+}
+
+/* OBTENER EDITOR SIGUIENTE */
+
+function getNextEditor(editor){
+
+ const unit=editor.closest(".page-unit");
+
+ if(!unit)return null;
+
+ let next=unit.nextElementSibling;
+
+ if(!next){
+
+  newPage("",unit.querySelector(".paper").dataset.template,unit);
+
+  next=unit.nextElementSibling;
+
+ }
+
+ return next?.querySelector(".editor")||null;
+
+}
+
+/* PROCESAR UNA PÁGINA */
+
+function processOverflow(editor){
+
+ let changed=false;
+
+ let safety=0;
+
+ while(isOverflowing(editor)&&safety<100){
+
+  safety++;
+
+  const nextEditor=getNextEditor(editor);
+
+  if(!nextEditor)break;
+
+  if(editor.children.length>1){
+
+   const last=editor.lastElementChild||
+    editor.lastChild;
+
+   if(!last)break;
+
+   nextEditor.insertBefore(
+    last,
+    nextEditor.firstChild
+   );
+
+   changed=true;
+
+   continue;
+
+  }
+
+  const block=editor.lastElementChild;
+
+  if(block&&splitLongBlock(block,editor)){
+
+   changed=true;
+
+   continue;
+
+  }
+
+  /*
+    Si no es posible dividir un bloque,
+    se detiene para evitar perder información.
+  */
+
+  break;
+
+ }
+
+ return changed;
+
+}
+
+/* REVISAR TODAS LAS PÁGINAS */
+
+function schedulePagination(){
+
+ if(paginationRunning)return;
+
+ requestAnimationFrame(()=>{
+
+  paginateAll();
+
+ });
+
+}
+
+function paginateAll(){
+
+ if(paginationRunning)return;
+
+ paginationRunning=true;
+
+ try{
+
+  let changed=true;
+  let rounds=0;
+
+  while(changed&&rounds<100){
+
+   changed=false;
+   rounds++;
+
+   const editors=getEditors();
+
+   for(let i=0;i<editors.length;i++){
+
+    if(isOverflowing(editors[i])){
+
+     const result=processOverflow(editors[i]);
+
+     if(result){
+      changed=true;
+      break;
+     }
+
+    }
+
+   }
+
+  }
+
+  renumberPages();
+
+  updateStatus();
+
+ }finally{
+
+  paginationRunning=false;
+
+ }
+
+}
+
+/* ===================================
+   GUARDAR DOCUMENTO
+=================================== */
 
 function saveDraft(){
 
  const data={
-  pages:getEditors().map(editor=>editor.innerHTML),
-  date:new Date().toISOString()
+
+  version:3,
+
+  pages:getPapers().map(paper=>({
+
+   content:paper.querySelector(".editor").innerHTML,
+
+   template:paper.dataset.template
+
+  })),
+
+  saved:new Date().toISOString()
+
  };
 
  try{
@@ -646,17 +1524,19 @@ function saveDraft(){
    JSON.stringify(data)
   );
 
-  alert("Documento guardado correctamente en este dispositivo.");
+  alert("Documento guardado correctamente.");
 
  }catch(error){
 
-  alert("No se pudo guardar. Puede que el documento tenga imágenes demasiado grandes.");
+  alert("No se pudo guardar. El documento puede ser demasiado grande.");
 
  }
 
 }
 
-/* ABRIR BORRADOR */
+/* ===================================
+   ABRIR DOCUMENTO
+=================================== */
 
 function openDraft(){
 
@@ -670,85 +1550,89 @@ function openDraft(){
 
  }
 
- if(!confirm("¿Deseas abrir el borrador guardado?")){
-  return;
- }
+ if(!confirm("¿Abrir el último documento guardado?"))return;
 
- const data=JSON.parse(saved);
+ try{
 
- pagesContainer.innerHTML="";
+  const data=JSON.parse(saved);
 
- const contents=data.pages||[""];
+  pagesContainer.innerHTML="";
 
- contents.forEach((content,index)=>{
+  (data.pages||[]).forEach(page=>{
 
-  const number=index+1;
+   newPage(
+    page.content,
+    page.template
+   );
 
-  const bar=document.createElement("div");
-
-  bar.className="pagebar";
-
-  bar.innerHTML=`
-   <span>Página ${number}</span>
-   <span>Plantilla oficial GGC</span>
-  `;
-
-  const paper=document.createElement("div");
-
-  paper.className="paper";
-
-  const editor=document.createElement("div");
-
-  editor.className="editor";
-  editor.contentEditable="true";
-  editor.spellcheck=true;
-  editor.innerHTML=content;
-
-  editor.addEventListener("focus",function(){
-   setActive(editor);
   });
 
-  const pageNumber=document.createElement("div");
+  if(!getUnits().length){
+   newPage();
+  }
 
-  pageNumber.className="page-number";
-  pageNumber.textContent=number;
+  renumberPages();
 
-  paper.append(editor,pageNumber);
+  activeEditor=getEditors()[0];
 
-  pagesContainer.append(bar,paper);
+  setActive(activeEditor);
 
- });
+  updateStatus();
 
- activeEditor=getEditors()[0];
+  schedulePagination();
 
- updateStatus();
+  alert("Documento abierto correctamente.");
 
- alert("Documento abierto correctamente.");
+ }catch(e){
+
+  alert("No se pudo abrir el documento guardado.");
+
+ }
 
 }
 
-/* DESCARGAR PDF */
+/* ===================================
+   EXPORTAR PDF
+=================================== */
 
 function downloadPDF(){
 
- // Abre la ventana de impresión.
- // Selecciona "Guardar como PDF" para descargar.
+ /*
+  Antes de imprimir, revisamos el contenido
+  y distribuimos el texto que desborde.
+ */
+
+ paginateAll();
+
+ /*
+  El navegador permite guardar el documento
+  como PDF y conserva las plantillas.
+ */
 
  window.print();
 
 }
 
-/* INICIALIZACIÓN */
+/* ===================================
+   ACTUALIZAR ESTADO
+=================================== */
 
-activeEditor=getEditors()[0];
+function updateStatus(){
 
-activeEditor.addEventListener("focus",function(){
+ const total=getUnits().length;
 
- setActive(activeEditor);
+ document.getElementById("status").textContent=
+  "Documento · "+total+" página(s)";
 
-});
+}
 
-updateStatus();
+/* ===================================
+   INICIO
+=================================== */
+
+loadTemplates();
+
+newPage();
 
 </script>
 
