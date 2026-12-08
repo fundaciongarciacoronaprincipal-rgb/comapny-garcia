@@ -1,0 +1,949 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>Administración de Servicios | Grupo García Corona</title>
+<link rel="icon" href="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+ --navy:#102b46;
+ --blue:#175b88;
+ --gold:#c99a32;
+ --light:#f2f5f9;
+ --white:#fff;
+ --text:#203246;
+ --green:#168653;
+ --red:#c43c3c;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--light);
+ color:var(--text);
+}
+header{
+ background:linear-gradient(120deg,var(--navy),var(--blue));
+ color:white;
+ padding:18px 25px;
+ display:flex;
+ align-items:center;
+ gap:15px;
+ box-shadow:0 4px 18px #102b4630;
+}
+header img{
+ width:58px;
+ height:58px;
+ object-fit:contain;
+ background:white;
+ border-radius:10px;
+ padding:5px;
+}
+header h1{font-size:19px;margin:0}
+header small{opacity:.85}
+main{max-width:1200px;margin:30px auto;padding:0 18px}
+.card{
+ background:white;
+ padding:23px;
+ border-radius:14px;
+ box-shadow:0 5px 22px #102b4610;
+ margin-bottom:20px;
+}
+h2{color:var(--navy);margin-top:0}
+input{
+ width:100%;
+ padding:13px;
+ margin:7px 0 15px;
+ border:1px solid #d5dce5;
+ border-radius:8px;
+ font-size:15px;
+ outline:none;
+}
+input:focus{
+ border-color:var(--blue);
+ box-shadow:0 0 0 3px #175b8815;
+}
+label{
+ font-weight:bold;
+ font-size:14px;
+ color:var(--navy);
+}
+button{
+ border:0;
+ border-radius:8px;
+ padding:12px 17px;
+ cursor:pointer;
+ font-weight:bold;
+ font-size:14px;
+ background:var(--blue);
+ color:white;
+ margin:4px;
+}
+button:hover{filter:brightness(1.1)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.secondary{background:#e8edf3;color:var(--navy)}
+button.danger{background:var(--red);color:white}
+button.success{background:var(--green)}
+.hidden{display:none!important}
+.notice{
+ padding:13px;
+ border-radius:8px;
+ margin:12px 0;
+ background:#edf4fa;
+ color:var(--navy);
+ overflow-wrap:anywhere;
+}
+.error{background:#fff0f0;color:#a32323}
+.service{
+ border:1px solid #e0e6ed;
+ border-radius:11px;
+ padding:18px;
+ margin:12px 0;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ flex-wrap:wrap;
+}
+.service h3{margin:0 0 10px;color:var(--navy)}
+.service p{
+ margin:5px 0;
+ font-size:13px;
+ color:#64748b;
+ overflow-wrap:anywhere;
+}
+.service-info{flex:1;min-width:220px}
+.service-meta{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:7px;
+ margin:12px 0;
+}
+.meta-item{
+ background:#f3f6fa;
+ padding:9px;
+ border-radius:7px;
+ font-size:13px;
+ overflow-wrap:anywhere;
+}
+.meta-item strong{
+ display:block;
+ color:var(--navy);
+ margin-bottom:4px;
+}
+.status{
+ font-weight:bold;
+ font-size:12px;
+ padding:6px 10px;
+ border-radius:30px;
+ display:inline-block;
+ margin-top:8px;
+}
+.status.active{background:#e3f7ed;color:#147548}
+.status.inactive{background:#ffeded;color:#b02b2b}
+.actions{display:flex;flex-wrap:wrap;align-items:center}
+.toolbar{
+ display:flex;
+ gap:10px;
+ align-items:center;
+ flex-wrap:wrap;
+}
+.toolbar input{flex:1;min-width:200px;margin:0}
+footer{
+ text-align:center;
+ color:#718096;
+ font-size:12px;
+ padding:25px;
+}
+@media(max-width:650px){
+ header{padding:14px}
+ header img{width:45px;height:45px}
+ header h1{font-size:16px}
+ main{margin:18px auto}
+ .card{padding:17px}
+ .service{align-items:flex-start}
+ .actions{width:100%}
+ .actions button{flex:1}
+ .service-meta{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Grupo García Corona">
+ <div>
+  <h1>Administración de Servicios Digitales</h1>
+  <small>Grupo García Corona, S.A.S.</small>
+ </div>
+</header>
+
+<main>
+
+<section id="loginSection" class="card">
+ <h2>Inicio de sesión</h2>
+ <p>Ingresa con tu cuenta autorizada.</p>
+
+ <label>Correo electrónico</label>
+ <input id="loginEmail" type="email"
+ placeholder="correo@ejemplo.com" autocomplete="username">
+
+ <label>Contraseña</label>
+ <input id="loginPassword" type="password"
+ placeholder="Contraseña" autocomplete="current-password">
+
+ <button id="loginButton" onclick="login()">Iniciar sesión</button>
+ <div id="loginMessage"></div>
+</section>
+
+<section id="appSection" class="hidden">
+
+ <div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+   <div>
+    <h2>Panel administrativo</h2>
+    <div id="userEmail" style="color:#64748b"></div>
+   </div>
+   <button class="danger" onclick="logout()">Cerrar sesión</button>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>Servicios registrados</h2>
+  <p>Consulta y administra los servicios digitales existentes.</p>
+
+  <div class="toolbar">
+   <input id="searchServices" placeholder="Buscar por nombre, número, titular o referencia..." oninput="filterServices()">
+   <button class="secondary" onclick="loadServices()">Actualizar listado</button>
+  </div>
+
+  <div id="servicesCount" style="margin-top:15px;color:#64748b;font-size:13px"></div>
+  <div id="servicesList">Cargando servicios...</div>
+ </div>
+
+</section>
+</main>
+
+<footer>
+ Grupo García Corona, S.A.S. | Administración de Servicios Digitales
+</footer>
+
+<script>
+
+/* =====================================
+   CONFIGURACIÓN SUPABASE
+===================================== */
+
+const SUPABASE_URL="https://fpzutfngcgwghqgdhpcn.supabase.co";
+const SUPABASE_KEY="sb_publishable_qQdsD2P17AEDa2ZgiBM9gA_PV9oPlHi";
+
+const supabaseClient=window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
+let currentUser=null;
+let authorizationTimer=null;
+let loadingServices=false;
+let allServices=[];
+
+/* =====================================
+   UTILIDADES
+===================================== */
+
+function showMessage(elementId,message,isError=false){
+ const el=document.getElementById(elementId);
+ el.className="notice"+(isError?" error":"");
+ el.textContent=message;
+}
+
+function validHttpURL(value){
+ try{
+  const u=new URL(value);
+  return u.protocol==="https:" || u.protocol==="http:";
+ }catch(e){
+  return false;
+ }
+}
+
+function createTextElement(tag,text){
+ const el=document.createElement(tag);
+ el.textContent=text || "";
+ return el;
+}
+
+/* =====================================
+   AUTORIZACIÓN
+===================================== */
+
+async function verifyAuthorization(user){
+
+ if(!user || !user.id) return false;
+
+ const {data,error}=await supabaseClient
+  .from("cuentas_autorizadas")
+  .select("user_id,activo")
+  .eq("user_id",user.id)
+  .maybeSingle();
+
+ if(error){
+  console.error("Error de autorización:",error);
+  return false;
+ }
+
+ return !!(data && data.activo===true);
+}
+
+function showLogin(){
+ document.getElementById("loginSection").classList.remove("hidden");
+ document.getElementById("appSection").classList.add("hidden");
+}
+
+function showApp(){
+ document.getElementById("loginSection").classList.add("hidden");
+ document.getElementById("appSection").classList.remove("hidden");
+ document.getElementById("userEmail").textContent=currentUser.email || "";
+ loadServices();
+}
+
+async function denyAccess(message){
+ await supabaseClient.auth.signOut();
+ currentUser=null;
+ showLogin();
+ showMessage("loginMessage",message,true);
+}
+
+/* =====================================
+   INICIO DE SESIÓN
+===================================== */
+
+async function login(){
+
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+ const button=document.getElementById("loginButton");
+
+ if(!email || !password){
+  showMessage("loginMessage","Ingresa tu correo y contraseña.",true);
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="Verificando...";
+
+ const {data,error}=await supabaseClient.auth.signInWithPassword({
+  email,password
+ });
+
+ button.disabled=false;
+ button.textContent="Iniciar sesión";
+
+ if(error){
+  showMessage("loginMessage","No se pudo iniciar sesión: "+error.message,true);
+  return;
+ }
+
+ if(!(await verifyAuthorization(data.user))){
+  await denyAccess("Acceso denegado. Tu UUID de Supabase Auth no está autorizado o tu cuenta está inactiva.");
+  return;
+ }
+
+ currentUser=data.user;
+ document.getElementById("loginMessage").textContent="";
+ showApp();
+}
+
+async function logout(){
+ clearInterval(authorizationTimer);
+ await supabaseClient.auth.signOut();
+ currentUser=null;
+ allServices=[];
+ showLogin();
+}
+
+async function initialize(){
+
+ const {data:{session},error}=await supabaseClient.auth.getSession();
+
+ if(error || !session || !session.user){
+  showLogin();
+  return;
+ }
+
+ if(await verifyAuthorization(session.user)){
+  currentUser=session.user;
+  showApp();
+ }else{
+  await denyAccess("Tu cuenta no está autorizada para utilizar este sistema.");
+ }
+}
+
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_OUT"){
+  currentUser=null;
+  allServices=[];
+  showLogin();
+ }
+});
+
+authorizationTimer=setInterval(async()=>{
+ if(!currentUser) return;
+
+ if(!(await verifyAuthorization(currentUser))){
+  clearInterval(authorizationTimer);
+  await denyAccess("Tu autorización fue desactivada.");
+ }
+},60000);
+
+/* =====================================
+   CARGAR SERVICIOS
+===================================== */
+
+async function loadServices(){
+
+ if(!currentUser || loadingServices) return;
+
+ loadingServices=true;
+
+ const container=document.getElementById("servicesList");
+ container.textContent="Cargando servicios...";
+
+ const {data,error}=await supabaseClient
+  .from("servicios_digitales")
+  .select("*")
+  .order("fecha_registro",{ascending:false});
+
+ loadingServices=false;
+
+ if(error){
+  container.textContent="Error al cargar servicios: "+error.message;
+  return;
+ }
+
+ allServices=data || [];
+
+ document.getElementById("searchServices").value="";
+ renderServices(allServices);
+}
+
+/* =====================================
+   BUSCADOR
+===================================== */
+
+function filterServices(){
+
+ const query=document.getElementById("searchServices").value
+  .trim().toLowerCase();
+
+ const filtered=allServices.filter(service=>{
+
+  const values=[
+   service.nombre,
+   service.numero_servicio,
+   service.numero_referencia_proyecto,
+   service.nombre_titular,
+   service.descripcion,
+   service.url_destino,
+   service.token_publico
+  ];
+
+  return values.some(value=>
+   String(value || "").toLowerCase().includes(query)
+  );
+ });
+
+ renderServices(filtered);
+}
+
+/* =====================================
+   MOSTRAR SERVICIOS
+===================================== */
+
+function renderServices(services){
+
+ const container=document.getElementById("servicesList");
+
+ document.getElementById("servicesCount").textContent=
+  "Servicios encontrados: "+services.length+
+  " | Total registrado: "+allServices.length;
+
+ container.innerHTML="";
+
+ if(services.length===0){
+  container.textContent="No se encontraron servicios.";
+  return;
+ }
+
+ services.forEach(service=>{
+
+  const item=document.createElement("div");
+  item.className="service";
+
+  const info=document.createElement("div");
+  info.className="service-info";
+
+  const title=createTextElement("h3",service.nombre);
+
+  const meta=document.createElement("div");
+  meta.className="service-meta";
+
+  const fields=[
+   ["Número de servicio",service.numero_servicio || "No registrado"],
+   ["Referencia del proyecto",service.numero_referencia_proyecto || "No registrada"],
+   ["Titular del servicio",service.nombre_titular || "No registrado"],
+   ["Descripción",service.descripcion || "Sin descripción"]
+  ];
+
+  fields.forEach(([label,value])=>{
+   const field=document.createElement("div");
+   field.className="meta-item";
+
+   const strong=createTextElement("strong",label);
+   const span=createTextElement("span",value);
+
+   field.append(strong,span);
+   meta.appendChild(field);
+  });
+
+  const url=createTextElement("p","URL oficial: "+service.url_destino);
+  const token=createTextElement("p","Token público: "+service.token_publico);
+
+  const status=createTextElement(
+   "span",
+   service.estado==="activo"?"ACTIVO":"DESACTIVADO"
+  );
+
+  status.className="status "+(service.estado==="activo"?"active":"inactive");
+
+  info.append(title,meta,url,token,status);
+
+  const actions=document.createElement("div");
+  actions.className="actions";
+
+  const manage=document.createElement("button");
+  manage.textContent="Administrar";
+  manage.onclick=()=>manageService(service);
+
+  const htmlButton=document.createElement("button");
+  htmlButton.className="secondary";
+  htmlButton.textContent="Descargar HTML";
+  htmlButton.onclick=()=>downloadHTML(service);
+
+  const copyButton=document.createElement("button");
+  copyButton.className="secondary";
+  copyButton.textContent="Copiar HTML";
+  copyButton.onclick=()=>copyHTML(service);
+
+  const deleteButton=document.createElement("button");
+  deleteButton.className="danger";
+  deleteButton.textContent="Eliminar servicio";
+  deleteButton.onclick=()=>deleteService(service);
+
+  actions.append(manage,htmlButton,copyButton,deleteButton);
+  item.append(info,actions);
+  container.appendChild(item);
+ });
+}
+
+/* =====================================
+   ACTIVAR / DESACTIVAR
+===================================== */
+
+async function manageService(service){
+
+ const option=prompt(
+  "ADMINISTRAR: "+service.nombre+
+  "\n\nNúmero de servicio: "+(service.numero_servicio || "No registrado")+
+  "\nReferencia: "+(service.numero_referencia_proyecto || "No registrada")+
+  "\nTitular: "+(service.nombre_titular || "No registrado")+
+  "\n\n1. Activar servicio"+
+  "\n2. Desactivar servicio"+
+  "\n3. Cancelar"
+ );
+
+ if(option==="1"){
+
+  const {error}=await supabaseClient
+   .from("servicios_digitales")
+   .update({
+    estado:"activo",
+    mensaje_bloqueo:null,
+    url_informacion:null,
+    fecha_actualizacion:new Date().toISOString()
+   })
+   .eq("id",service.id);
+
+  if(error){
+   alert("Error al activar: "+error.message);
+   return;
+  }
+
+  alert("Servicio activado correctamente.");
+  await loadServices();
+
+ }else if(option==="2"){
+
+  const message=prompt(
+   "Escribe el mensaje que aparecerá si NO configuras una URL informativa:"
+  );
+
+  if(message===null) return;
+
+  const infoURL=prompt(
+   "Escribe la URL informativa que deseas mostrar dentro del servicio.\n\n"+
+   "Si agregas una URL, se mostrará directamente su contenido y NO se mostrará el mensaje.\n"+
+   "Si no deseas una URL, deja este campo vacío."
+  );
+
+  if(infoURL===null) return;
+
+  const cleanURL=infoURL.trim();
+
+  if(cleanURL && !validHttpURL(cleanURL)){
+   alert("La URL informativa no es válida. Debe comenzar con https:// o http://");
+   return;
+  }
+
+  const {error}=await supabaseClient
+   .from("servicios_digitales")
+   .update({
+    estado:"desactivado",
+    mensaje_bloqueo:message.trim() || null,
+    url_informacion:cleanURL || null,
+    fecha_actualizacion:new Date().toISOString()
+   })
+   .eq("id",service.id);
+
+  if(error){
+   alert("Error al desactivar: "+error.message);
+   return;
+  }
+
+  alert("Servicio desactivado correctamente.");
+  await loadServices();
+ }
+}
+
+/* =====================================
+   ELIMINAR SERVICIO
+===================================== */
+
+async function deleteService(service){
+
+ const confirmation=confirm(
+  "¿ESTÁS SEGURO DE ELIMINAR ESTE SERVICIO?\n\n"+
+  "Nombre: "+service.nombre+
+  "\nNúmero de servicio: "+(service.numero_servicio || "No registrado")+
+  "\nTitular: "+(service.nombre_titular || "No registrado")+
+  "\n\nEsta acción es permanente y no se puede deshacer."
+ );
+
+ if(!confirmation) return;
+
+ const secondConfirmation=prompt(
+  'Para confirmar la eliminación escribe exactamente: ELIMINAR'
+ );
+
+ if(secondConfirmation!=="ELIMINAR"){
+  alert("Eliminación cancelada.");
+  return;
+ }
+
+ const {error}=await supabaseClient
+  .from("servicios_digitales")
+  .delete()
+  .eq("id",service.id);
+
+ if(error){
+  alert("No se pudo eliminar el servicio: "+error.message);
+  return;
+ }
+
+ alert("El servicio fue eliminado correctamente.");
+ await loadServices();
+}
+
+/* =====================================
+   GENERADOR HTML INDIVIDUAL
+===================================== */
+
+function generateHTML(token){
+
+ return `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>Servicio digital</title>
+<link rel="icon" href="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png">
+<style>
+*{box-sizing:border-box}
+html,body{
+ margin:0;
+ width:100%;
+ height:100%;
+ font-family:Arial,sans-serif
+}
+#app{width:100%;height:100%;position:relative}
+iframe{
+ width:100%;
+ height:100%;
+ border:0;
+ display:block;
+ background:white
+}
+#blocked{
+ display:none;
+ width:100%;
+ height:100%;
+ background:#f2f5f9
+}
+#blockedMessage{
+ min-height:100%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:25px
+}
+.block-card{
+ max-width:600px;
+ width:100%;
+ background:white;
+ padding:40px 25px;
+ border-radius:15px;
+ box-shadow:0 8px 35px #102b4620
+}
+.logo{
+ width:90px;
+ height:90px;
+ object-fit:contain;
+ margin-bottom:15px
+}
+h1{color:#102b46;font-size:25px}
+p{color:#536579;line-height:1.6}
+#infoFrame{
+ display:none;
+ width:100%;
+ height:100%;
+ border:0;
+ background:white
+}
+#error{
+ display:none;
+ text-align:center;
+ padding:30px;
+ color:#a32323
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+ <iframe id="serviceFrame" title="Servicio digital"></iframe>
+
+ <div id="blocked">
+  <div id="blockedMessage">
+   <div class="block-card">
+    <img class="logo"
+     src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png"
+     alt="Grupo García Corona">
+    <h1>Servicio temporalmente no disponible</h1>
+    <p id="message"></p>
+   </div>
+  </div>
+
+  <iframe id="infoFrame" title="Información del servicio"></iframe>
+ </div>
+
+ <div id="error"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>
+<script>
+const SUPABASE_URL="${SUPABASE_URL}";
+const SUPABASE_KEY="${SUPABASE_KEY}";
+const TOKEN="${token}";
+
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let previousState=null;
+let previousDestination=null;
+
+function showError(text){
+ document.getElementById("serviceFrame").style.display="none";
+ document.getElementById("blocked").style.display="none";
+ const error=document.getElementById("error");
+ error.style.display="block";
+ error.textContent=text;
+}
+
+function validURL(value){
+ try{
+  const u=new URL(value);
+  return u.protocol==="https:" || u.protocol==="http:";
+ }catch(e){
+  return false;
+ }
+}
+
+async function checkService(){
+
+ try{
+
+  const {data,error}=await db.rpc("consultar_servicio",{
+   p_token:TOKEN
+  });
+
+  if(error) throw error;
+
+  if(!data || !data.encontrado){
+   showError("Este servicio no existe o el enlace ya no está disponible.");
+   return;
+  }
+
+  document.getElementById("error").style.display="none";
+
+  if(data.estado==="activo"){
+
+   const destination=data.url_destino;
+
+   if(!validURL(destination)){
+    showError("La dirección del servicio no es válida.");
+    return;
+   }
+
+   document.getElementById("blocked").style.display="none";
+
+   const frame=document.getElementById("serviceFrame");
+   frame.style.display="block";
+
+   if(previousState!=="activo" || previousDestination!==destination){
+    frame.src=destination;
+   }
+
+   previousState="activo";
+   previousDestination=destination;
+
+  }else if(data.estado==="desactivado"){
+
+   const message=data.mensaje || "";
+   const infoURL=data.url_informacion || "";
+
+   const serviceFrame=document.getElementById("serviceFrame");
+   const blocked=document.getElementById("blocked");
+   const messageBox=document.getElementById("blockedMessage");
+   const infoFrame=document.getElementById("infoFrame");
+
+   serviceFrame.style.display="none";
+   blocked.style.display="block";
+
+   if(infoURL){
+
+    if(!validURL(infoURL)){
+     showError("La dirección informativa no es válida.");
+     return;
+    }
+
+    messageBox.style.display="none";
+    infoFrame.style.display="block";
+
+    if(previousState!=="desactivado" || previousDestination!==infoURL){
+     infoFrame.src=infoURL;
+    }
+
+    previousDestination=infoURL;
+
+   }else{
+
+    infoFrame.style.display="none";
+    infoFrame.removeAttribute("src");
+
+    messageBox.style.display="flex";
+
+    document.getElementById("message").textContent=
+     message || "Este servicio se encuentra temporalmente desactivado.";
+
+    previousDestination=null;
+   }
+
+   previousState="desactivado";
+
+  }else{
+   showError("El estado de este servicio no es válido.");
+  }
+
+ }catch(error){
+  console.error(error);
+  showError("No fue posible consultar el estado del servicio. Intenta nuevamente.");
+ }
+}
+
+checkService();
+setInterval(checkService,30000);
+<\/script>
+</body>
+</html>`;
+}
+
+/* =====================================
+   DESCARGAR HTML
+===================================== */
+
+function downloadHTML(service){
+
+ const html=generateHTML(service.token_publico);
+ const blob=new Blob([html],{type:"text/html;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="servicio_"+service.token_publico+".html";
+
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+/* =====================================
+   COPIAR HTML
+===================================== */
+
+async function copyHTML(service){
+
+ const html=generateHTML(service.token_publico);
+
+ try{
+  await navigator.clipboard.writeText(html);
+  alert("HTML copiado correctamente.");
+ }catch(error){
+
+  const textarea=document.createElement("textarea");
+  textarea.value=html;
+  document.body.appendChild(textarea);
+  textarea.select();
+  document.execCommand("copy");
+  textarea.remove();
+
+  alert("HTML copiado.");
+ }
+}
+
+/* =====================================
+   INICIAR SISTEMA
+===================================== */
+
+initialize();
+
+</script>
+</body>
+</html>
