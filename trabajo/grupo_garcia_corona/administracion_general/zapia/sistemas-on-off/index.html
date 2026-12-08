@@ -8,587 +8,803 @@
 <title>Control de Servicios Digitales | Grupo García Corona</title>
 <link rel="icon" href="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--navy:#102b46;--blue:#175b88;--gold:#c99a32;--green:#159957;--red:#d93636;--border:#dce4ed;--muted:#718096}
+:root{
+ --navy:#102b46;--blue:#175b88;--gold:#c99a32;
+ --bg:#eef2f7;--white:#fff;--text:#203247;
+ --muted:#718096;--border:#dce4ed;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f1f4f8;color:#233447}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-header{background:var(--navy);color:white;padding:17px 25px;display:flex;align-items:center;gap:15px;box-shadow:0 4px 15px #102b4630}
-header img{width:55px;height:55px;object-fit:contain;background:white;border-radius:10px;padding:4px}
-header h1{font-size:19px;margin:0}
-header small{display:block;color:#d6e2ef;margin-top:5px}
-.container{width:min(1250px,94%);margin:28px auto}
-.panel{background:white;border-radius:15px;padding:25px;box-shadow:0 5px 22px #102b4610;border:1px solid #e7edf3}
-.login-panel{max-width:430px;margin:65px auto}
-h2{color:var(--navy);margin:0 0 20px}
-.field{margin-bottom:16px}
-.field label{display:block;font-weight:bold;font-size:13px;margin-bottom:7px;color:var(--navy)}
-input,textarea{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:9px;outline:none;background:#fff;color:#233447}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+header{
+ background:linear-gradient(120deg,#102b46,#175b88);color:white;
+ padding:18px 24px;display:flex;align-items:center;
+ justify-content:space-between;gap:15px;flex-wrap:wrap;
+ box-shadow:0 4px 18px #102b4630
+}
+.brand{display:flex;align-items:center;gap:13px}
+.brand img{width:58px;height:58px;object-fit:contain;background:white;border-radius:12px;padding:5px}
+.brand h1{font-size:19px;margin:0}
+.brand small{display:block;margin-top:5px;color:#d7e5f3}
+main{max-width:1250px;margin:30px auto;padding:0 16px}
+.panel{background:white;border:1px solid var(--border);border-radius:16px;padding:24px;box-shadow:0 8px 30px #102b4610;margin-bottom:20px}
+.login-panel{max-width:440px;margin:55px auto}
+h2{color:var(--navy);margin:0 0 18px}
+input,textarea{width:100%;padding:13px 14px;border:1px solid #cbd5e1;border-radius:9px;font-size:15px;outline:none;background:#fff}
 input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #175b8818}
-textarea{min-height:160px;resize:vertical}
-.btn{border:0;border-radius:8px;padding:11px 15px;font-weight:bold;transition:.2s}
-.btn:hover{filter:brightness(.94);transform:translateY(-1px)}
-.btn-primary{background:var(--blue);color:white}
-.btn-navy{background:var(--navy);color:white}
-.btn-gold{background:var(--gold);color:white}
-.btn-green{background:var(--green);color:white}
-.btn-red{background:var(--red);color:white}
-.btn-gray{background:#e8edf3;color:var(--navy)}
-.btn-outline{background:white;color:var(--blue);border:1px solid var(--blue)}
-.btn-block{width:100%}
-.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
-.search{max-width:460px}
-.service-card{border:1px solid var(--border);border-radius:13px;padding:19px;margin-bottom:15px;background:#fff}
-.service-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;flex-wrap:wrap}
-.service-title{font-size:18px;font-weight:bold;color:var(--navy);margin-bottom:8px}
-.status{display:inline-block;padding:6px 12px;border-radius:30px;font-size:12px;font-weight:bold}
-.status.active{background:#e0f7eb;color:#087c42}
-.status.inactive{background:#fde8e8;color:#b42323}
-.service-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:16px 0}
-.info-item{background:#f5f8fb;padding:11px;border-radius:8px;overflow-wrap:anywhere}
-.info-item small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}
-.info-item strong{font-size:13px;color:var(--navy)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;padding-top:14px;border-top:1px solid #edf1f5}
-.actions .btn{font-size:12px;padding:10px 12px}
-.toggle-btn{min-width:83px;font-size:14px!important}
-.empty{text-align:center;padding:40px 15px;color:var(--muted)}
+label{font-size:13px;font-weight:bold;display:block;margin:15px 0 7px;color:#42566c}
+button{border:0;border-radius:9px;padding:11px 15px;cursor:pointer;font-weight:bold;font-size:13px;transition:.2s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.primary{background:var(--blue);color:white}
+.gold{background:var(--gold);color:#182638}
+.danger{background:#c0392b;color:white}
+.success{background:#168653;color:white}
+.dark{background:var(--navy);color:white}
+.light{background:#e8eef5;color:var(--navy)}
+.full{width:100%;margin-top:18px}
 .hidden{display:none!important}
-.editor-screen{position:fixed;inset:0;z-index:1000;background:#fff;overflow-y:auto;padding:25px 16px 50px}
-.editor-wrap{width:min(850px,100%);margin:20px auto}
-.editor-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:25px;border-bottom:1px solid #e5eaf0;padding-bottom:17px}
-.editor-top h2{margin:0}
-.editor-data,.editor-input{background:#fff;border:1px solid #e0e6ed;border-radius:12px;padding:20px;box-shadow:0 4px 18px #102b460c}
-.editor-data{margin-bottom:22px}
-.editor-data h3{margin:0 0 15px;color:var(--navy)}
-.editor-data-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.editor-data .info-item{background:#f6f8fa}
-.editor-input label{display:block;color:var(--navy);font-weight:bold;margin-bottom:10px}
-.editor-input textarea{min-height:190px;font-size:15px}
-.editor-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.editor-hint{color:var(--muted);font-size:12px;margin-top:9px}
-#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:2000;background:var(--navy);color:white;padding:13px 20px;border-radius:9px;box-shadow:0 5px 20px #0002;display:none;max-width:90%;text-align:center}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.toolbar input{flex:1;min-width:220px}
+.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:16px}
+.service-card{border:1px solid var(--border);border-radius:13px;padding:18px;background:#fff;box-shadow:0 4px 16px #102b4609}
+.service-card h3{margin:0 0 12px;color:var(--navy);font-size:18px;overflow-wrap:anywhere}
+.detail{font-size:13px;color:#526579;margin:7px 0;overflow-wrap:anywhere}
+.detail strong{color:#243c55}
+.status{display:inline-block;padding:6px 10px;border-radius:30px;font-size:11px;font-weight:bold;margin:8px 0 13px}
+.status.on{background:#e0f5e9;color:#137347}
+.status.off{background:#fde9e7;color:#b12b20}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.actions button{padding:10px 5px;font-size:12px}
+.muted{color:var(--muted);font-size:13px}
+.notice{padding:12px;border-radius:9px;background:#edf5fb;color:#28516f;font-size:13px;margin:12px 0}
+.error{background:#fff0ef;color:#a12d24;padding:12px;border-radius:9px;margin:12px 0;overflow-wrap:anywhere}
+.editor-info{background:#f1f5f9;border-radius:10px;padding:14px;margin:14px 0}
+.editor-info p{margin:6px 0;font-size:13px}
+#toast{position:fixed;bottom:22px;right:22px;z-index:1000;background:#102b46;color:white;padding:13px 18px;border-radius:10px;box-shadow:0 5px 25px #0003;display:none;max-width:90%}
+.sync-indicator{font-size:12px;color:#dceaf6;display:flex;align-items:center;gap:6px}
+.sync-dot{width:8px;height:8px;background:#65e6a2;border-radius:50%;display:inline-block}
+.empty{text-align:center;padding:35px;color:#718096}
 @media(max-width:600px){
-header{padding:13px}
-header img{width:45px;height:45px}
-header h1{font-size:16px}
-.container{width:94%;margin:17px auto}
-.panel{padding:17px}
-.service-card{padding:14px}
-.actions .btn{flex:1 1 42%;min-width:110px}
-.editor-screen{padding:15px 12px 35px}
-.editor-wrap{margin:8px auto}
+ header{padding:14px}.brand h1{font-size:16px}.brand img{width:48px;height:48px}
+ main{margin:18px auto}.panel{padding:17px}.actions{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
-<img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Grupo García Corona">
-<div>
-<h1>Grupo García Corona, S.A.S.</h1>
-<small>Control de Servicios Digitales</small>
-</div>
+ <div class="brand">
+  <img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Grupo García Corona">
+  <div>
+   <h1>Grupo García Corona, S.A.S.</h1>
+   <small>Control de Servicios Digitales</small>
+  </div>
+ </div>
+ <div class="sync-indicator" id="syncIndicator">
+  <span class="sync-dot"></span>
+  Actualización automática cada segundo
+ </div>
 </header>
 
-<main id="loginView" class="container">
-<section class="panel login-panel">
-<h2>Acceso administrativo</h2>
-<p style="color:#718096;font-size:13px;margin-top:-10px">Ingresa con tu cuenta autorizada.</p>
-<form id="loginForm">
-<div class="field">
-<label>Correo electrónico</label>
-<input id="email" type="email" required autocomplete="username">
-</div>
-<div class="field">
-<label>Contraseña</label>
-<input id="password" type="password" required autocomplete="current-password">
-</div>
-<button class="btn btn-primary btn-block" id="loginButton" type="submit">Iniciar sesión</button>
-</form>
-<p id="loginError" style="color:#c62828;font-size:13px"></p>
-</section>
+<main>
+ <section id="loginSection" class="panel login-panel">
+  <h2>Acceso administrativo</h2>
+  <p class="muted">Ingresa con tu cuenta autorizada para administrar los servicios digitales.</p>
+
+  <div>
+   <label for="email">Correo electrónico</label>
+   <input id="email" type="email" autocomplete="username" placeholder="Correo electrónico">
+
+   <label for="password">Contraseña</label>
+   <input id="password" type="password" autocomplete="current-password" placeholder="Contraseña">
+
+   <button class="primary full" type="button" id="loginButton">Iniciar sesión</button>
+  </div>
+
+  <div id="loginError" class="error hidden"></div>
+ </section>
+
+ <section id="dashboardSection" class="hidden">
+  <div class="panel">
+   <div class="topline">
+    <div>
+     <h2>Servicios registrados</h2>
+     <p class="muted">Consulta y administra los servicios digitales de la organización.</p>
+    </div>
+    <button class="danger" id="logoutButton">Cerrar sesión</button>
+   </div>
+
+   <div class="notice">
+    <strong>Sincronización automática activa.</strong>
+    Los cambios realizados por otros administradores se mostrarán automáticamente cada segundo.
+   </div>
+
+   <div class="toolbar">
+    <input id="searchInput" type="search" placeholder="Buscar por nombre, titular, número, referencia, URL o token...">
+    <button class="light" id="refreshButton">Actualizar ahora</button>
+   </div>
+
+   <div class="muted" id="lastUpdate">Esperando actualización...</div>
+  </div>
+  <div id="serviceList" class="service-grid"></div>
+ </section>
+
+ <section id="editorSection" class="panel hidden">
+  <div class="topline">
+   <h2 id="editorTitle">Editar servicio</h2>
+   <button class="light" id="backButton">Regresar</button>
+  </div>
+
+  <div class="editor-info" id="editorDetails"></div>
+  <label id="editorLabel" for="editorValue">Contenido</label>
+  <textarea id="editorValue" rows="7" placeholder="Escribe aquí..."></textarea>
+
+  <div class="toolbar">
+   <button class="primary" id="saveEditorButton">Guardar cambios</button>
+   <button class="light" id="cancelEditorButton">Cancelar</button>
+  </div>
+  <div id="editorError" class="error hidden"></div>
+ </section>
 </main>
 
-<main id="appView" class="container hidden">
-<div class="topbar">
-<div>
-<h2 style="margin-bottom:5px">Servicios digitales</h2>
-<span style="font-size:13px;color:#718096">Administración y control de servicios registrados</span>
-</div>
-<button class="btn btn-gray" id="logoutButton">Cerrar sesión</button>
-</div>
-
-<section class="panel">
-<div class="topbar">
-<div>
-<strong style="color:#102b46">Listado de servicios</strong>
-<div id="serviceCount" style="font-size:12px;color:#718096;margin-top:5px">Cargando...</div>
-</div>
-<input class="search" id="searchInput" type="search" placeholder="Buscar por nombre, titular, número, referencia...">
-</div>
-<div id="servicesList"><div class="empty">Cargando servicios...</div></div>
-</section>
-</main>
-
-<section id="editorScreen" class="editor-screen hidden">
-<div class="editor-wrap">
-<div class="editor-top">
-<div>
-<h2 id="editorTitle">Configurar servicio</h2>
-<div style="font-size:13px;color:#718096;margin-top:5px" id="editorSubtitle"></div>
-</div>
-<button class="btn btn-gray" id="backButton">← Regresar</button>
-</div>
-
-<div class="editor-data">
-<h3>Información del servicio</h3>
-<div class="editor-data-grid">
-<div class="info-item"><small>TITULAR DEL SERVICIO</small><strong id="editHolder">—</strong></div>
-<div class="info-item"><small>NÚMERO DE SERVICIO</small><strong id="editNumber">—</strong></div>
-<div class="info-item"><small>NÚMERO DE REFERENCIA DEL PROYECTO</small><strong id="editReference">—</strong></div>
-<div class="info-item"><small>NOMBRE DEL SISTEMA</small><strong id="editSystem">—</strong></div>
-</div>
-</div>
-
-<div class="editor-input">
-<label id="editorLabel" for="editorValue">Contenido</label>
-<textarea id="editorValue" placeholder="Escribe aquí..."></textarea>
-<div class="editor-hint" id="editorHint"></div>
-<div class="editor-actions">
-<button class="btn btn-primary" id="saveEditorButton">Guardar cambios</button>
-<button class="btn btn-gray" id="cancelEditorButton">Cancelar</button>
-</div>
-</div>
-</div>
-</section>
-
-<div id="notice"></div>
+<div id="toast"></div>
 
 <script>
+"use strict";
+
+/* CONFIGURACIÓN SUPABASE */
 const SUPABASE_URL="https://fpzutfngcgwghqgdhpcn.supabase.co";
 const SUPABASE_KEY="sb_publishable_qQdsD2P17AEDa2ZgiBM9gA_PV9oPlHi";
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const LOGO_URL="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png";
+
+/* VERIFICAR QUE SUPABASE SE HAYA CARGADO */
+if(!window.supabase || !window.supabase.createClient){
+ document.getElementById("loginError").textContent="No se pudo cargar la conexión de Supabase. Revisa tu conexión a Internet y vuelve a abrir el portal.";
+ document.getElementById("loginError").classList.remove("hidden");
+ throw new Error("No se pudo cargar Supabase JS");
+}
+
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
+ auth:{
+  persistSession:true,
+  autoRefreshToken:true,
+  detectSessionInUrl:true
+ }
+});
 
 let currentUser=null;
-let allServices=[];
+let services=[];
 let editingService=null;
-let editingMode=null;
+let editorMode=null;
+let refreshTimer=null;
+let refreshInProgress=false;
+let lastRenderedSignature="";
 
 const $=id=>document.getElementById(id);
 
-function notify(message){
-const box=$("notice");
-box.textContent=message;
-box.style.display="block";
-clearTimeout(window.noticeTimer);
-window.noticeTimer=setTimeout(()=>box.style.display="none",3500);
+function toast(message){
+ const el=$("toast");
+ el.textContent=message;
+ el.style.display="block";
+ clearTimeout(el._timer);
+ el._timer=setTimeout(()=>el.style.display="none",3000);
+}
+
+function showError(id,message){
+ const el=$(id);
+ el.textContent=message;
+ el.classList.remove("hidden");
+}
+
+function hideError(id){
+ $(id).textContent="";
+ $(id).classList.add("hidden");
 }
 
 function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,char=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-})[char]);
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[char]));
 }
 
-function safeURL(value){
-try{
-const url=new URL(String(value||"").trim());
-return ["http:","https:"].includes(url.protocol)?url.href:"";
-}catch{return "";}
+function formatDate(value){
+ if(!value)return "No disponible";
+ const date=new Date(value);
+ return isNaN(date.getTime())?"No disponible":date.toLocaleString("es-MX");
 }
 
-function showLogin(){
-$("loginView").classList.remove("hidden");
-$("appView").classList.add("hidden");
-$("editorScreen").classList.add("hidden");
+function isEditorOpen(){
+ return !$("editorSection").classList.contains("hidden");
 }
 
-function showApp(){
-$("loginView").classList.add("hidden");
-$("appView").classList.remove("hidden");
-$("editorScreen").classList.add("hidden");
-}
-
+/* AUTORIZACIÓN DEL USUARIO */
 async function verifyAuthorization(userId){
-const {data,error}=await supabaseClient
-.from("cuentas_autorizadas")
-.select("user_id,activo")
-.eq("user_id",userId)
-.eq("activo",true)
-.maybeSingle();
+ const {data,error}=await db
+  .from("cuentas_autorizadas")
+  .select("user_id,activo")
+  .eq("user_id",userId)
+  .eq("activo",true)
+  .maybeSingle();
 
-if(error)throw new Error("No se pudo verificar la autorización.");
-if(!data)throw new Error("Tu cuenta no está autorizada para administrar servicios.");
-return true;
+ if(error)throw new Error("No se pudo verificar la autorización: "+error.message);
+ return !!data;
 }
 
-$("loginForm").addEventListener("submit",async event=>{
-event.preventDefault();
-$("loginButton").disabled=true;
-$("loginButton").textContent="Verificando...";
-$("loginError").textContent="";
+/* INICIO DE SESIÓN SIN RECARGAR LA PÁGINA */
+async function login(){
+ hideError("loginError");
 
-try{
-const {data,error}=await supabaseClient.auth.signInWithPassword({
-email:$("email").value.trim(),
-password:$("password").value
-});
-if(error)throw error;
-currentUser=data.user;
-await verifyAuthorization(currentUser.id);
-showApp();
-await loadServices();
-}catch(error){
-console.error(error);
-$("loginError").textContent=error.message||"No fue posible iniciar sesión.";
-await supabaseClient.auth.signOut();
-currentUser=null;
-}finally{
-$("loginButton").disabled=false;
-$("loginButton").textContent="Iniciar sesión";
-}
-});
+ const email=$("email").value.trim();
+ const password=$("password").value;
 
-$("logoutButton").addEventListener("click",async()=>{
-await supabaseClient.auth.signOut();
-currentUser=null;
-allServices=[];
-showLogin();
-});
+ if(!email || !password){
+  showError("loginError","Escribe tu correo electrónico y contraseña.");
+  return;
+ }
 
-async function initialize(){
-const {data}=await supabaseClient.auth.getSession();
-const user=data?.session?.user;
-if(!user){showLogin();return;}
-try{
-await verifyAuthorization(user.id);
-currentUser=user;
-showApp();
-await loadServices();
-}catch(error){
-console.error(error);
-await supabaseClient.auth.signOut();
-showLogin();
-$("loginError").textContent=error.message;
-}
-}
+ const button=$("loginButton");
+ button.disabled=true;
+ button.textContent="Verificando acceso...";
 
-async function loadServices(){
-$("servicesList").innerHTML='<div class="empty">Cargando servicios...</div>';
-const {data,error}=await supabaseClient
-.from("servicios_digitales")
-.select("*")
-.order("fecha_registro",{ascending:false});
+ try{
+  const {data,error}=await db.auth.signInWithPassword({
+   email:email,
+   password:password
+  });
 
-if(error){
-console.error(error);
-$("servicesList").innerHTML='<div class="empty">No fue posible cargar los servicios. Verifica los permisos de Supabase.</div>';
-return;
-}
-allServices=data||[];
-filterServices();
+  if(error)throw new Error(error.message);
+
+  if(!data.user){
+   throw new Error("Supabase no devolvió información del usuario.");
+  }
+
+  const authorized=await verifyAuthorization(data.user.id);
+
+  if(!authorized){
+   await db.auth.signOut();
+   throw new Error("Tu cuenta inició sesión, pero no está autorizada. Verifica que tu UUID esté registrado en cuentas_autorizadas y que activo sea true.");
+  }
+
+  currentUser=data.user;
+
+  $("loginSection").classList.add("hidden");
+  $("dashboardSection").classList.remove("hidden");
+  $("editorSection").classList.add("hidden");
+
+  toast("Sesión iniciada correctamente.");
+
+  await loadServices(false);
+  startAutomaticRefresh();
+
+ }catch(error){
+  console.error("Error de inicio de sesión:",error);
+  showError("loginError",error.message || "No se pudo iniciar sesión.");
+ }finally{
+  button.disabled=false;
+  button.textContent="Iniciar sesión";
+ }
 }
 
-function filterServices(){
-const term=$("searchInput").value.trim().toLowerCase();
-const filtered=allServices.filter(service=>{
-const text=[
-service.nombre,service.nombre_titular,service.numero_servicio,
-service.numero_referencia_proyecto,service.descripcion,
-service.url_destino,service.token_publico
-].join(" ").toLowerCase();
-return text.includes(term);
-});
-renderServices(filtered);
+/* CERRAR SESIÓN */
+async function logout(){
+ stopAutomaticRefresh();
+
+ try{
+  await db.auth.signOut();
+ }catch(error){
+  console.error(error);
+ }
+
+ currentUser=null;
+ services=[];
+ editingService=null;
+ editorMode=null;
+ lastRenderedSignature="";
+
+ $("dashboardSection").classList.add("hidden");
+ $("editorSection").classList.add("hidden");
+ $("loginSection").classList.remove("hidden");
+ $("password").value="";
+ $("email").value="";
+ $("serviceList").innerHTML="";
+ hideError("loginError");
 }
 
-$("searchInput").addEventListener("input",filterServices);
+/* CARGAR SERVICIOS */
+async function loadServices(showErrors=false){
+ if(!currentUser || refreshInProgress || isEditorOpen())return;
 
-function renderServices(services){
-$("serviceCount").textContent=`${services.length} servicio(s) encontrado(s)`;
+ refreshInProgress=true;
 
-if(!services.length){
-$("servicesList").innerHTML='<div class="empty">No hay servicios que coincidan con la búsqueda.</div>';
-return;
+ try{
+  const {data,error}=await db
+   .from("servicios_digitales")
+   .select("*")
+   .order("fecha_registro",{ascending:false});
+
+  if(error)throw error;
+
+  const newServices=data||[];
+  const signature=JSON.stringify(newServices);
+
+  services=newServices;
+
+  if(signature!==lastRenderedSignature){
+   lastRenderedSignature=signature;
+   renderServices();
+  }
+
+  $("lastUpdate").textContent="Última sincronización: "+new Date().toLocaleTimeString("es-MX");
+
+ }catch(error){
+  console.error("Error cargando servicios:",error);
+  if(showErrors)toast("Error al actualizar: "+error.message);
+ }finally{
+  refreshInProgress=false;
+ }
 }
 
-$("servicesList").innerHTML=services.map(service=>{
-const active=service.estado==="activo";
-return `
-<article class="service-card">
-<div class="service-head">
-<div>
-<div class="service-title">${escapeHTML(service.nombre||"Servicio sin nombre")}</div>
-<span class="status ${active?"active":"inactive"}">${active?"ACTIVO":"DESACTIVADO"}</span>
-</div>
-</div>
-
-<div class="service-info">
-<div class="info-item"><small>TITULAR</small><strong>${escapeHTML(service.nombre_titular||"No registrado")}</strong></div>
-<div class="info-item"><small>NÚMERO DE SERVICIO</small><strong>${escapeHTML(service.numero_servicio||"No registrado")}</strong></div>
-<div class="info-item"><small>REFERENCIA DEL PROYECTO</small><strong>${escapeHTML(service.numero_referencia_proyecto||"No registrada")}</strong></div>
-<div class="info-item"><small>NOMBRE DEL SISTEMA</small><strong>${escapeHTML(service.nombre||"No registrado")}</strong></div>
-</div>
-
-<div class="actions">
-<button class="btn ${active?"btn-red":"btn-green"} toggle-btn" onclick="toggleService('${service.id}')">
-${active?"OFF":"ON"}
-</button>
-<button class="btn btn-navy" onclick="openEditor('${service.id}','mensaje')">Mensaje</button>
-<button class="btn btn-primary" onclick="openEditor('${service.id}','link')">Link</button>
-<button class="btn btn-gold" onclick="downloadHTML('${service.id}')">Descargar HTML</button>
-<button class="btn btn-outline" onclick="copyHTML('${service.id}')">Copiar HTML</button>
-<button class="btn btn-red" onclick="deleteService('${service.id}')">Eliminar servicio</button>
-</div>
-</article>`;
-}).join("");
+/* BUSCADOR */
+function serviceSearchText(service){
+ return [
+  service.nombre,
+  service.nombre_titular,
+  service.numero_servicio,
+  service.numero_referencia_proyecto,
+  service.descripcion,
+  service.url_destino,
+  service.token_publico,
+  service.estado
+ ].join(" ").toLowerCase();
 }
 
-/* OFF aparece si está activo: al pulsar, desactiva.
-   ON aparece si está desactivado: al pulsar, activa. */
+/* MOSTRAR SERVICIOS */
+function renderServices(){
+ const query=$("searchInput").value.trim().toLowerCase();
+
+ const filtered=services.filter(service=>
+  !query || serviceSearchText(service).includes(query)
+ );
+
+ const container=$("serviceList");
+
+ if(filtered.length===0){
+  container.innerHTML='<div class="panel empty" style="grid-column:1/-1">No se encontraron servicios registrados.</div>';
+  return;
+ }
+
+ container.innerHTML=filtered.map(service=>{
+  const active=service.estado==="activo";
+  const status=active
+   ? '<span class="status on">ACTIVO</span>'
+   : '<span class="status off">DESACTIVADO</span>';
+
+  const toggleLabel=active?"OFF":"ON";
+  const toggleClass=active?"danger":"success";
+
+  return `
+   <article class="service-card">
+    <h3>${escapeHTML(service.nombre||"Servicio sin nombre")}</h3>
+    <div class="detail"><strong>Titular:</strong> ${escapeHTML(service.nombre_titular||"No registrado")}</div>
+    <div class="detail"><strong>Número de servicio:</strong> ${escapeHTML(service.numero_servicio||"No registrado")}</div>
+    <div class="detail"><strong>Referencia del proyecto:</strong> ${escapeHTML(service.numero_referencia_proyecto||"No registrada")}</div>
+    <div class="detail"><strong>Descripción:</strong> ${escapeHTML(service.descripcion||"Sin descripción")}</div>
+    <div class="detail"><strong>Fecha de registro:</strong> ${escapeHTML(formatDate(service.fecha_registro))}</div>
+    <div class="detail"><strong>Token:</strong> ${escapeHTML(service.token_publico||"")}</div>
+    ${status}
+    <div class="actions">
+     <button class="${toggleClass}" onclick="toggleService('${escapeHTML(service.id)}')">${toggleLabel}</button>
+     <button class="primary" onclick="openEditor('${escapeHTML(service.id)}','mensaje')">Mensaje</button>
+     <button class="gold" onclick="openEditor('${escapeHTML(service.id)}','link')">Link</button>
+     <button class="dark" onclick="downloadService('${escapeHTML(service.id)}')">Descargar HTML</button>
+     <button class="light" onclick="copyService('${escapeHTML(service.id)}')">Copiar HTML</button>
+     <button class="danger" onclick="deleteService('${escapeHTML(service.id)}')">Eliminar</button>
+    </div>
+   </article>
+  `;
+ }).join("");
+}
+
+/* ACTIVAR Y DESACTIVAR SIN CONFIRMACIÓN */
 async function toggleService(id){
-const service=allServices.find(item=>item.id===id);
-if(!service)return;
+ const service=services.find(item=>item.id===id);
+ if(!service)return;
 
-const newState=service.estado==="activo"?"desactivado":"activo";
-const action=newState==="activo"?"activar":"desactivar";
+ const newStatus=service.estado==="activo"?"desactivado":"activo";
 
-if(!confirm(`¿Deseas ${action} el servicio "${service.nombre}"?`))return;
+ try{
+  const {error}=await db
+   .from("servicios_digitales")
+   .update({
+    estado:newStatus,
+    fecha_actualizacion:new Date().toISOString()
+   })
+   .eq("id",id);
 
-const {error}=await supabaseClient
-.from("servicios_digitales")
-.update({estado:newState,fecha_actualizacion:new Date().toISOString()})
-.eq("id",id);
+  if(error)throw error;
 
-if(error){
-console.error(error);
-notify("No se pudo cambiar el estado del servicio.");
-return;
+  toast(newStatus==="activo"?"Servicio activado.":"Servicio desactivado.");
+  await loadServices(true);
+
+ }catch(error){
+  toast("No se pudo cambiar el estado: "+error.message);
+ }
 }
 
-notify(newState==="activo"?"Servicio activado correctamente.":"Servicio desactivado correctamente.");
-await loadServices();
-}
-
+/* ABRIR EDITOR */
 function openEditor(id,mode){
-const service=allServices.find(item=>item.id===id);
-if(!service)return;
+ const service=services.find(item=>item.id===id);
+ if(!service)return;
 
-editingService=service;
-editingMode=mode;
+ editingService=service;
+ editorMode=mode;
 
-$("editorTitle").textContent=mode==="mensaje"?"Configurar mensaje":"Configurar enlace";
-$("editorSubtitle").textContent=mode==="mensaje"
-?"Escribe el mensaje que aparecerá cuando el servicio esté desactivado."
-:"Escribe el enlace que aparecerá cuando el servicio esté desactivado.";
+ $("dashboardSection").classList.add("hidden");
+ $("editorSection").classList.remove("hidden");
+ hideError("editorError");
 
-$("editorLabel").textContent=mode==="mensaje"?"Mensaje informativo":"Enlace informativo";
-$("editorHint").textContent=mode==="mensaje"
-?"El mensaje se mostrará cuando el servicio esté desactivado y no exista un enlace informativo."
-:"Debe ser una dirección completa que comience con https:// o http://. El enlace tendrá prioridad sobre el mensaje.";
+ $("editorDetails").innerHTML=`
+  <p><strong>Sistema:</strong> ${escapeHTML(service.nombre||"")}</p>
+  <p><strong>Titular:</strong> ${escapeHTML(service.nombre_titular||"No registrado")}</p>
+  <p><strong>Número de servicio:</strong> ${escapeHTML(service.numero_servicio||"No registrado")}</p>
+  <p><strong>Referencia:</strong> ${escapeHTML(service.numero_referencia_proyecto||"No registrada")}</p>
+ `;
 
-$("editorValue").value=mode==="mensaje"?(service.mensaje_bloqueo||""):(service.url_informacion||"");
-$("editorValue").placeholder=mode==="mensaje"
-?"Escribe aquí el mensaje que deseas mostrar..."
-:"https://ejemplo.com/informacion";
-
-$("editHolder").textContent=service.nombre_titular||"No registrado";
-$("editNumber").textContent=service.numero_servicio||"No registrado";
-$("editReference").textContent=service.numero_referencia_proyecto||"No registrada";
-$("editSystem").textContent=service.nombre||"No registrado";
-
-$("appView").classList.add("hidden");
-$("loginView").classList.add("hidden");
-$("editorScreen").classList.remove("hidden");
-window.scrollTo(0,0);
+ if(mode==="mensaje"){
+  $("editorTitle").textContent="Mensaje de desactivación";
+  $("editorLabel").textContent="Mensaje que verá el visitante";
+  $("editorValue").value=service.mensaje_bloqueo||"";
+  $("editorValue").placeholder="Escribe el mensaje que aparecerá cuando el servicio esté desactivado...";
+ }else{
+  $("editorTitle").textContent="Enlace informativo";
+  $("editorLabel").textContent="Enlace que se mostrará al visitante";
+  $("editorValue").value=service.url_informacion||"";
+  $("editorValue").placeholder="https://ejemplo.com";
+ }
 }
 
 function closeEditor(){
-editingService=null;
-editingMode=null;
-$("editorScreen").classList.add("hidden");
-$("appView").classList.remove("hidden");
+ editingService=null;
+ editorMode=null;
+ $("editorSection").classList.add("hidden");
+ $("dashboardSection").classList.remove("hidden");
+ loadServices(true);
 }
 
-$("backButton").addEventListener("click",closeEditor);
-$("cancelEditorButton").addEventListener("click",closeEditor);
+/* GUARDAR MENSAJE O LINK */
+async function saveEditor(){
+ if(!editingService || !editorMode)return;
 
-$("saveEditorButton").addEventListener("click",async()=>{
-if(!editingService||!editingMode)return;
-const value=$("editorValue").value.trim();
-let update={};
+ const value=$("editorValue").value.trim();
+ hideError("editorError");
 
-if(editingMode==="mensaje"){
-update={
-mensaje_bloqueo:value,
-url_informacion:null,
-fecha_actualizacion:new Date().toISOString()
-};
-}else{
-if(value&&!safeURL(value)){
-notify("Escribe una URL válida que comience con https:// o http://.");
-return;
+ if(editorMode==="link" && value && !/^https?:\/\/.+/i.test(value)){
+  showError("editorError","Ingresa un enlace válido que comience con http:// o https://.");
+  return;
+ }
+
+ if(editorMode==="mensaje" && !value){
+  showError("editorError","Escribe el mensaje antes de guardar.");
+  return;
+ }
+
+ const button=$("saveEditorButton");
+ button.disabled=true;
+
+ try{
+  const update=editorMode==="mensaje"
+   ? {
+      mensaje_bloqueo:value,
+      url_informacion:null,
+      fecha_actualizacion:new Date().toISOString()
+     }
+   : {
+      url_informacion:value,
+      mensaje_bloqueo:null,
+      fecha_actualizacion:new Date().toISOString()
+     };
+
+  const {error}=await db
+   .from("servicios_digitales")
+   .update(update)
+   .eq("id",editingService.id);
+
+  if(error)throw error;
+
+  toast("Cambios guardados correctamente.");
+  closeEditor();
+
+ }catch(error){
+  showError("editorError","No se pudieron guardar los cambios: "+error.message);
+ }finally{
+  button.disabled=false;
+ }
 }
-update={
-url_informacion:value||null,
-mensaje_bloqueo:null,
-fecha_actualizacion:new Date().toISOString()
-};
-}
 
-$("saveEditorButton").disabled=true;
-$("saveEditorButton").textContent="Guardando...";
-
-try{
-const {error}=await supabaseClient
-.from("servicios_digitales")
-.update(update)
-.eq("id",editingService.id);
-
-if(error)throw error;
-notify(editingMode==="mensaje"?"Mensaje guardado correctamente.":"Enlace guardado correctamente.");
-closeEditor();
-await loadServices();
-}catch(error){
-console.error(error);
-notify("No se pudieron guardar los cambios: "+error.message);
-}finally{
-$("saveEditorButton").disabled=false;
-$("saveEditorButton").textContent="Guardar cambios";
-}
-});
-
+/* ELIMINAR CON DOBLE CONFIRMACIÓN */
 async function deleteService(id){
-const service=allServices.find(item=>item.id===id);
-if(!service)return;
-if(!confirm(`¿Estás seguro de eliminar definitivamente "${service.nombre}"? Esta acción no se puede deshacer.`))return;
-const typed=prompt("Para confirmar la eliminación escribe exactamente ELIMINAR");
-if(typed!=="ELIMINAR"){notify("Eliminación cancelada.");return;}
+ const service=services.find(item=>item.id===id);
+ if(!service)return;
 
-const {error}=await supabaseClient.from("servicios_digitales").delete().eq("id",id);
-if(error){console.error(error);notify("No se pudo eliminar el servicio: "+error.message);return;}
-notify("Servicio eliminado correctamente.");
-await loadServices();
+ const first=confirm(
+  '¿Estás seguro de eliminar el servicio "'+
+  (service.nombre||"Sin nombre")+
+  '"?\n\nEsta acción no se puede deshacer.'
+ );
+
+ if(!first)return;
+
+ const confirmation=prompt('Para confirmar la eliminación escribe exactamente: ELIMINAR');
+
+ if(confirmation!=="ELIMINAR"){
+  toast("Eliminación cancelada.");
+  return;
+ }
+
+ try{
+  const {error}=await db
+   .from("servicios_digitales")
+   .delete()
+   .eq("id",id);
+
+  if(error)throw error;
+
+  toast("Servicio eliminado correctamente.");
+  await loadServices(true);
+
+ }catch(error){
+  toast("No se pudo eliminar: "+error.message);
+ }
 }
 
-function generateHTML(service){
-const token=service.token_publico;
-if(!token)throw new Error("Este servicio no tiene token público.");
-const title=escapeHTML(service.nombre||"Servicio digital");
+/* GENERAR HTML INDIVIDUAL DEL SERVICIO */
+function generateServiceHTML(service){
+ const config={
+  url:SUPABASE_URL,
+  key:SUPABASE_KEY,
+  token:service.token_publico,
+  logo:LOGO_URL,
+  nombre:service.nombre||"Servicio digital"
+ };
 
-return `<!DOCTYPE html>
+ const configString=JSON.stringify(config).replace(/</g,"\\u003c");
+
+ return `<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102b46">
-<title>${title}</title>
+<title>${escapeHTML(service.nombre||"Servicio digital")}</title>
+<link rel="icon" href="${LOGO_URL}">
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;font-family:Arial,sans-serif}
-body{background:#fff}
-#frame{width:100%;height:100%;border:0;display:none}
-#message{display:none;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:30px;background:#fff;color:#102b46}
-#messageContent{max-width:700px;font-size:18px;line-height:1.7;white-space:pre-wrap}
-#loading{display:flex;min-height:100vh;align-items:center;justify-content:center;color:#175b88}
+body{margin:0;font-family:Arial,sans-serif;background:#eaf0f6;color:#203247}
+#app{min-height:100vh}
+iframe{width:100%;height:100vh;border:0;background:white}
+.notice-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:25px;background:linear-gradient(145deg,#e8eef5,#f8fafc)}
+.notice-card{width:100%;max-width:650px;background:white;border-radius:20px;padding:35px;text-align:center;box-shadow:0 15px 50px #102b4620;border:1px solid #dce4ed}
+.logo{width:95px;height:95px;object-fit:contain;margin-bottom:15px}
+h1{color:#102b46;margin:8px 0 12px;font-size:25px}
+h2{color:#175b88;font-size:18px;margin:0 0 15px}
+.message{background:#f0f5fa;border-left:4px solid #c99a32;border-radius:10px;padding:20px;text-align:left;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.footer{font-size:12px;color:#8492a3;margin-top:25px}
+.loading{display:flex;align-items:center;justify-content:center;min-height:100vh;color:#175b88}
 </style>
 </head>
 <body>
-<div id="loading">Verificando servicio...</div>
-<div id="message"><div id="messageContent"></div></div>
-<iframe id="frame" allow="fullscreen; clipboard-read; clipboard-write"></iframe>
+<div id="app"><div class="loading">Cargando servicio...</div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>
 <script>
-const SUPABASE_URL=${JSON.stringify(SUPABASE_URL)};
-const SUPABASE_KEY=${JSON.stringify(SUPABASE_KEY)};
-const TOKEN=${JSON.stringify(token)};
-const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const CONFIG=${configString};
+const client=window.supabase.createClient(CONFIG.url,CONFIG.key);
+let lastView="";
+let busy=false;
+
+function esc(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+}
+
+function showMessage(data){
+ const message=data.mensaje || "Este servicio se encuentra temporalmente desactivado.";
+ document.getElementById("app").innerHTML=
+ '<div class="notice-wrap"><section class="notice-card">'+
+ '<img class="logo" src="'+CONFIG.logo+'" alt="Grupo García Corona">'+
+ '<h2>Grupo García Corona, S.A.S.</h2>'+
+ '<h1>'+esc(CONFIG.nombre)+'</h1>'+
+ '<div class="message">'+esc(message)+'</div>'+
+ '<div class="footer">Servicio administrado por Grupo García Corona, S.A.S.</div>'+
+ '</section></div>';
+}
+
+function showInformation(url){
+ if(lastView==="info:"+url)return;
+ lastView="info:"+url;
+ document.getElementById("app").innerHTML=
+ '<iframe title="Información del servicio" src="'+esc(url)+'"></iframe>';
+}
+
+function showActive(url){
+ if(lastView==="active:"+url)return;
+ lastView="active:"+url;
+ document.getElementById("app").innerHTML=
+ '<iframe title="Servicio digital" src="'+esc(url)+'"></iframe>';
+}
 
 async function checkService(){
-const loading=document.getElementById("loading");
-const frame=document.getElementById("frame");
-const message=document.getElementById("message");
-const messageContent=document.getElementById("messageContent");
+ if(busy)return;
+ busy=true;
 
-try{
-const {data,error}=await client.rpc("consultar_servicio",{p_token:TOKEN});
-if(error)throw error;
+ try{
+  const {data,error}=await client.rpc("consultar_servicio",{p_token:CONFIG.token});
+  if(error)throw error;
 
-loading.style.display="none";
-frame.style.display="none";
-message.style.display="none";
+  const result=Array.isArray(data)?data[0]:data;
 
-if(!data||!data.encontrado){
-messageContent.textContent="Este servicio ya no se encuentra disponible.";
-message.style.display="flex";
-return;
-}
+  if(!result || result.encontrado===false){
+   if(lastView!=="missing"){
+    lastView="missing";
+    document.getElementById("app").innerHTML=
+     '<div class="notice-wrap"><section class="notice-card">'+
+     '<img class="logo" src="'+CONFIG.logo+'" alt="Grupo García Corona">'+
+     '<h1>Servicio no disponible</h1>'+
+     '<div class="message">Este servicio ya no se encuentra registrado.</div>'+
+     '</section></div>';
+   }
+   return;
+  }
 
-if(data.estado==="activo"&&data.url_destino){
-frame.src=data.url_destino;
-frame.style.display="block";
-return;
-}
+  if(result.estado==="activo" && result.url_destino){
+   showActive(result.url_destino);
+  }else if(result.url_informacion){
+   showInformation(result.url_informacion);
+  }else{
+   const signature="message:"+String(result.mensaje||"");
+   if(lastView!==signature){
+    lastView=signature;
+    showMessage(result);
+   }
+  }
 
-if(data.estado!=="activo"){
-if(data.url_informacion){
-frame.src=data.url_informacion;
-frame.style.display="block";
-return;
-}
-messageContent.textContent=data.mensaje||"Este servicio se encuentra temporalmente desactivado.";
-message.style.display="flex";
-return;
-}
-
-messageContent.textContent="Este servicio no tiene una dirección configurada.";
-message.style.display="flex";
-}catch(error){
-console.error(error);
-loading.textContent="No fue posible verificar el servicio. Intenta nuevamente.";
-}
+ }catch(error){
+  console.error("Error consultando servicio:",error);
+ }finally{
+  busy=false;
+ }
 }
 
 checkService();
-setInterval(checkService,30000);
+setInterval(checkService,1000);
 <\/script>
 </body>
 </html>`;
 }
 
-function downloadHTML(id){
-const service=allServices.find(item=>item.id===id);
-if(!service)return;
-try{
-const html=generateHTML(service);
-const blob=new Blob([html],{type:"text/html;charset=utf-8"});
-const url=URL.createObjectURL(blob);
-const anchor=document.createElement("a");
-anchor.href=url;
-anchor.download=`servicio_${service.numero_servicio||service.id}.html`;
-document.body.appendChild(anchor);
-anchor.click();
-anchor.remove();
-URL.revokeObjectURL(url);
-notify("HTML descargado correctamente.");
-}catch(error){
-console.error(error);
-notify(error.message);
-}
+/* DESCARGAR HTML */
+function downloadService(id){
+ const service=services.find(item=>item.id===id);
+ if(!service)return;
+
+ const html=generateServiceHTML(service);
+ const blob=new Blob([html],{type:"text/html;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+
+ a.href=url;
+ a.download=(service.nombre||"servicio").replace(/[^a-z0-9-_]/gi,"_")+".html";
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
+ toast("Archivo HTML descargado.");
 }
 
-async function copyHTML(id){
-const service=allServices.find(item=>item.id===id);
-if(!service)return;
-try{
-const html=generateHTML(service);
-await navigator.clipboard.writeText(html);
-notify("HTML copiado al portapapeles.");
-}catch(error){
-console.error(error);
-notify("No fue posible copiar el HTML. Comprueba los permisos del navegador.");
+/* COPIAR HTML */
+async function copyService(id){
+ const service=services.find(item=>item.id===id);
+ if(!service)return;
+
+ const html=generateServiceHTML(service);
+
+ try{
+  await navigator.clipboard.writeText(html);
+  toast("HTML copiado correctamente.");
+ }catch(error){
+  const textarea=document.createElement("textarea");
+  textarea.value=html;
+  document.body.appendChild(textarea);
+  textarea.select();
+
+  try{
+   document.execCommand("copy");
+   toast("HTML copiado correctamente.");
+  }catch(e){
+   toast("No fue posible copiar automáticamente.");
+  }
+
+  textarea.remove();
+ }
 }
+
+/* ACTUALIZACIÓN AUTOMÁTICA CADA SEGUNDO */
+function startAutomaticRefresh(){
+ stopAutomaticRefresh();
+
+ refreshTimer=setInterval(()=>{
+  if(!currentUser)return;
+  if(isEditorOpen())return;
+  loadServices(false);
+ },1000);
+}
+
+function stopAutomaticRefresh(){
+ if(refreshTimer){
+  clearInterval(refreshTimer);
+  refreshTimer=null;
+ }
+}
+
+/* EVENTOS DE BOTONES */
+$("loginButton").addEventListener("click",login);
+
+$("password").addEventListener("keydown",event=>{
+ if(event.key==="Enter"){
+  event.preventDefault();
+  login();
+ }
+});
+
+$("email").addEventListener("keydown",event=>{
+ if(event.key==="Enter"){
+  event.preventDefault();
+  $("password").focus();
+ }
+});
+
+$("logoutButton").addEventListener("click",logout);
+$("backButton").addEventListener("click",closeEditor);
+$("cancelEditorButton").addEventListener("click",closeEditor);
+$("saveEditorButton").addEventListener("click",saveEditor);
+
+$("refreshButton").addEventListener("click",()=>{
+ loadServices(true);
+});
+
+$("searchInput").addEventListener("input",renderServices);
+
+/* RECUPERAR SESIÓN EXISTENTE */
+async function initialize(){
+ try{
+  const {data,error}=await db.auth.getSession();
+  if(error)throw error;
+
+  const session=data.session;
+  if(!session)return;
+
+  const authorized=await verifyAuthorization(session.user.id);
+
+  if(!authorized){
+   await db.auth.signOut();
+   showError("loginError","La sesión existe, pero esta cuenta no tiene autorización administrativa activa.");
+   return;
+  }
+
+  currentUser=session.user;
+
+  $("loginSection").classList.add("hidden");
+  $("dashboardSection").classList.remove("hidden");
+
+  await loadServices(false);
+  startAutomaticRefresh();
+
+ }catch(error){
+  console.error("Error recuperando sesión:",error);
+  showError("loginError","No se pudo recuperar la sesión: "+error.message);
+ }
 }
 
 initialize();
