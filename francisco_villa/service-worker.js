@@ -11,7 +11,7 @@ self.addEventListener('install', e => {
         'https://companygarciacorona.com.mx/francisco_villa/imagenes/escuela_francisco_villa_192x192.png',
 
         // LOGO 512 x 512 PIXELES
-        './imagenes/LOGO_512.png'
+        'https://companygarciacorona.com.mx/francisco_villa/imagenes/escuela_francisco_villa_512x512.png'
       ]);
     })
   );
