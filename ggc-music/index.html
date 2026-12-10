@@ -11,8 +11,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GGC Music">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="https://companygarciacorona.com.mx/ggcmusic/icono-192.png">
-<link rel="apple-touch-icon" href="https://companygarciacorona.com.mx/ggcmusic/icono-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://companygarciacorona.com.mx/ggc-music/icon-192%20(1).png">
+<link rel="icon" type="image/png" sizes="512x512" href="https://companygarciacorona.com.mx/ggc-music/icon-512%20(1).png">
+<link rel="apple-touch-icon" href="https://companygarciacorona.com.mx/ggc-music/icon-192%20(1).png">
 <title>GGC Music | Tu espacio musical</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -72,7 +73,7 @@ body{padding-bottom:245px}
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><img class="brandmark" src="https://companygarciacorona.com.mx/ggc-music/icono-192.png" alt="Logo de GGC Music" width="47" height="47"><div class="brandname">GGC <span>Music</span></div></div>
+  <div class="brand"><img class="brandmark" src="https://companygarciacorona.com.mx/ggc-music/icon-192%20(1).png" alt="Logo de GGC Music" width="47" height="47"><div class="brandname">GGC <span>Music</span></div></div>
 
 </header>
 <main class="wrap">
@@ -106,7 +107,7 @@ body{padding-bottom:245px}
 <div class="overlay" id="selectPlaylistModal" onclick="cerrarFondo(event,'selectPlaylistModal')"><section class="modal"><div class="modalhead"><div><h2>Agregar a playlist</h2><div class="sub" id="selectSongName"></div></div><button class="close" onclick="cerrar('selectPlaylistModal')">✕</button></div><div id="selectPlaylistList"></div></section></div>
 <div class="lyrics" id="lyricsModal" onclick="cerrarFondo(event,'lyricsModal')"><section class="lyricsbox"><div class="lyricshead"><img id="lyricsCover" alt="Portada"><div style="flex:1;min-width:0"><div class="lyricstitle" id="lyricsTitle">Letra</div><div class="lyricsartist" id="lyricsArtist"></div></div><button class="close" onclick="cerrar('lyricsModal')">✕</button></div><div class="lyricscontent" id="lyricsContent"></div></section></div>
 
-<div class="overlay" id="profileModal" onclick="cerrarFondo(event,'profileModal')"><section class="modal"><div class="modalhead"><div><h2>Mi perfil</h2><div class="sub">Personaliza tu espacio en GGC Music</div></div><button class="close" onclick="cerrar('profileModal')">✕</button></div><div class="profileCard"><img id="profilePreview" class="profileAvatar" src="https://companygarciacorona.com.mx/ggcmusic/icono-192.png" alt="Foto de perfil"><div><div class="profileName" id="profileDisplayName">Oyente de GGC Music</div><div class="profileHint">Tu perfil personal en este dispositivo</div></div></div><label class="sub" for="profileNameInput">Nombre de perfil</label><input id="profileNameInput" class="field" maxlength="40" placeholder="¿Cómo te llamas?"><label class="sub" for="profilePhotoInput">Foto de perfil (opcional)</label><input id="profilePhotoInput" class="field" type="file" accept="image/*"><div class="row" style="margin-top:12px"><button class="primary" style="flex:1" onclick="guardarPerfil()">Guardar perfil</button><button class="btn" onclick="restablecerPerfil()">Restablecer</button></div><p class="profileHint" style="margin-top:13px">Por ahora, el perfil se guarda localmente en este dispositivo; no es una cuenta ni sincroniza datos entre dispositivos.</p></section></div>
+<div class="overlay" id="profileModal" onclick="cerrarFondo(event,'profileModal')"><section class="modal"><div class="modalhead"><div><h2>Mi perfil</h2><div class="sub">Personaliza tu espacio en GGC Music</div></div><button class="close" onclick="cerrar('profileModal')">✕</button></div><div class="profileCard"><img id="profilePreview" class="profileAvatar" src="https://companygarciacorona.com.mx/ggc-music/icon-192%20(1).png" alt="Foto de perfil"><div><div class="profileName" id="profileDisplayName">Oyente de GGC Music</div><div class="profileHint">Tu perfil personal en este dispositivo</div></div></div><label class="sub" for="profileNameInput">Nombre de perfil</label><input id="profileNameInput" class="field" maxlength="40" placeholder="¿Cómo te llamas?"><label class="sub" for="profilePhotoInput">Foto de perfil (opcional)</label><input id="profilePhotoInput" class="field" type="file" accept="image/*"><div class="row" style="margin-top:12px"><button class="primary" style="flex:1" onclick="guardarPerfil()">Guardar perfil</button><button class="btn" onclick="restablecerPerfil()">Restablecer</button></div><p class="profileHint" style="margin-top:13px">Por ahora, el perfil se guarda localmente en este dispositivo; no es una cuenta ni sincroniza datos entre dispositivos.</p></section></div>
 
 <div class="player hidden" id="player">
   <div class="progress"><div class="progressrow"><span class="stamp" id="currentTime">0:00</span><input id="seek" type="range" min="0" max="0" value="0" step=".1" aria-label="Progreso de reproducción" disabled><span class="stamp" id="duration">0:00</span></div></div>
@@ -124,7 +125,7 @@ body{padding-bottom:245px}
   <button onclick="abrirModal('colaModal');renderCola()" title="Cola de reproducción"><span class="navIcon">☷</span><span>Cola</span></button>
   <button onclick="abrirPlaylists()" title="Playlists"><span class="navIcon">♫</span><span>Playlists</span></button>
   <button onclick="abrirLikes()" title="Me gusta"><span class="navIcon">♥</span><span>Favoritos</span></button>
-  <button class="profileNav" onclick="abrirPerfil()" title="Mi perfil"><img id="navProfileAvatar" src="https://companygarciacorona.com.mx/ggcmusic/icono-192.png" alt=""><span>Perfil</span></button>
+  <button class="profileNav" onclick="abrirPerfil()" title="Mi perfil"><img id="navProfileAvatar" src="https://companygarciacorona.com.mx/ggc-music/icon-192%20(1).png" alt=""><span>Perfil</span></button>
 </nav>
 <button id="installBtn" class="install" type="button">📲 Instalar GGC Music</button>
 <audio id="audio" preload="metadata"></audio>
@@ -264,7 +265,7 @@ function letraTexto(c){return c?.letra_lrc||c?.lyrics_lrc||c?.lrc||c?.letra||c?.
 function parseLRC(raw){const out=[];String(raw||"").split(/\r?\n/).forEach(line=>{const marks=[...line.matchAll(/\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\]/g)],text=line.replace(/\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\]/g,"").trim();marks.forEach(m=>out.push({time:Number(m[1])*60+Number(m[2])+Number("0."+(m[3]||"0")),text:text||"♪"}))});return out.sort((a,b)=>a.time-b.time)}
 function abrirLetra(){const c=canciones[indiceActual]||seleccionada;if(!c){aviso("Selecciona una canción primero.");return}document.getElementById("lyricsTitle").textContent=c.titulo||"Letra";document.getElementById("lyricsArtist").textContent=c.artista||"GGC Music";document.getElementById("lyricsCover").src=cover(c);const raw=letraTexto(c);lrc=parseLRC(raw);lineaActiva=-1;const el=document.getElementById("lyricsContent");if(!raw){el.innerHTML='<div class="empty">La letra todavía no está disponible para esta canción.</div>'}else if(lrc.length){el.innerHTML=lrc.map((x,i)=>`<div class="lyricline" data-i="${i}" data-t="${x.time}">${escapeHTML(x.text)}</div>`).join("");el.querySelectorAll(".lyricline").forEach(n=>n.onclick=()=>{audio.currentTime=Number(n.dataset.t);actualizarLetra(true)})}else{el.textContent=raw}abrirModal("lyricsModal");actualizarLetra(true)}
 function actualizarLetra(force=false){if(!lrc.length)return;let n=-1;for(let i=0;i<lrc.length;i++){if(lrc[i].time<=audio.currentTime+.04)n=i;else break}if(n===lineaActiva&&!force)return;lineaActiva=n;const el=document.getElementById("lyricsContent");el.querySelectorAll(".lyricline").forEach((x,i)=>{x.classList.toggle("active",i===n);x.classList.toggle("past",i<n)});if(n>=0)el.querySelector(`[data-i="${n}"]`)?.scrollIntoView({behavior:force?"auto":"smooth",block:"center"})}
-const PROFILE_DEFAULT_AVATAR="https://companygarciacorona.com.mx/ggcmusic/icono-192.png";
+const PROFILE_DEFAULT_AVATAR="https://companygarciacorona.com.mx/ggc-music/icon-192%20(1).png";
 let perfilGGC=(()=>{try{return JSON.parse(localStorage.getItem("ggc_music_profile")||"{}")||{}}catch{return {}}})();
 function pintarPerfil(){const name=perfilGGC.nombre||"Oyente de GGC Music",avatar=perfilGGC.avatar||PROFILE_DEFAULT_AVATAR;document.getElementById("profileDisplayName").textContent=name;document.getElementById("profilePreview").src=avatar;document.getElementById("navProfileAvatar").src=avatar;document.getElementById("profileNameInput").value=perfilGGC.nombre||""}
 function abrirPerfil(){pintarPerfil();document.getElementById("profilePhotoInput").value="";abrirModal("profileModal")}
