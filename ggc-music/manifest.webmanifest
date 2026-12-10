@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "GGC Music",
+  "short_name": "GGC Music",
+  "description": "Tu espacio musical de Grupo García Corona.",
+  "lang": "es-MX",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090a13",
+  "theme_color": "#100d20",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    {
+      "src": "https://companygarciacorona.com.mx/ggcmusic/icono-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
