@@ -5,14 +5,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>OFTV No. 0216 "Francisco Villa" | Presentación Institucional</title>
+<title>OFTV No. 0216 "Francisco Villa" | Sitio oficial</title>
 
 <!-- ===== PWA ===== -->
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#0d47a1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Francisco Villa">
-<link rel="apple-touch-icon" href="./imagenes/logo_telesecundaria.png">
+<link rel="apple-touch-icon" href="https://companygarciacorona.com.mx/francisco_villa/imagenes/escuela_francisco_villa_512x512.png">
 
 <style>
 
@@ -34,7 +34,7 @@
     0 20px 50px rgba(7,28,53,.12);
 
     --imagen-institucional:
-    url("./imagenes/logo_telesecundaria.png");
+    url("https://companygarciacorona.com.mx/francisco_villa/imagenes/escuela_francisco_villa_512x512.png");
 
 }
 
@@ -439,7 +439,7 @@ nav a:hover{
         rgba(5,19,37,.30)
     ),
 
-    var(--imagen-institucional);
+    url("https://companygarciacorona.com.mx/francisco_villa/imagenes/escuela_francisco_villa_512x512.png") /* IMAGEN EDITABLE: reemplazar esta URL para cambiar esta imagen */;
 
     background-position:center;
 
@@ -703,7 +703,7 @@ section{
         rgba(11,31,58,.35)
     ),
 
-    var(--imagen-institucional);
+    url("https://companygarciacorona.com.mx/francisco_villa/imagenes/escuela_francisco_villa_512x512.png") /* IMAGEN EDITABLE: reemplazar esta URL para cambiar esta imagen */;
 
     background-position:center;
 
@@ -957,7 +957,7 @@ section{
         rgba(4,17,34,.95)
     ),
 
-    var(--imagen-institucional);
+    url("https://companygarciacorona.com.mx/francisco_villa/imagenes/escuela_francisco_villa_512x512.png") /* IMAGEN EDITABLE: reemplazar esta URL para cambiar esta imagen */;
 
     background-size:contain;
     background-repeat:no-repeat;
@@ -980,7 +980,7 @@ section{
         rgba(4,17,34,.95)
     ),
 
-    var(--imagen-institucional);
+    url("https://companygarciacorona.com.mx/francisco_villa/imagenes/escuela_francisco_villa_512x512.png") /* IMAGEN EDITABLE: reemplazar esta URL para cambiar esta imagen */;
 
 }
 
@@ -993,7 +993,7 @@ section{
         rgba(4,17,34,.95)
     ),
 
-    var(--imagen-institucional);
+    url("https://companygarciacorona.com.mx/francisco_villa/imagenes/escuela_francisco_villa_512x512.png") /* IMAGEN EDITABLE: reemplazar esta URL para cambiar esta imagen */;
 
 }
 
@@ -1123,7 +1123,7 @@ section{
         rgba(18,57,104,.92)
     ),
 
-    var(--imagen-institucional);
+    url("https://companygarciacorona.com.mx/francisco_villa/imagenes/escuela_francisco_villa_512x512.png") /* IMAGEN EDITABLE: reemplazar esta URL para cambiar esta imagen */;
 
     background-position:center;
 
@@ -1296,7 +1296,7 @@ section{
         rgba(7,23,43,.97)
     ),
 
-    var(--imagen-institucional);
+    url("https://companygarciacorona.com.mx/francisco_villa/imagenes/escuela_francisco_villa_512x512.png") /* IMAGEN EDITABLE: reemplazar esta URL para cambiar esta imagen */;
 
     background-position:center;
 
@@ -1813,6 +1813,184 @@ footer li{
 
 }
 
+
+/* =====================================================
+   MEJORAS VISUALES, IMÁGENES EDITABLES Y CONECTIVIDAD
+===================================================== */
+:root {
+    --azul-profundo: #07182d;
+    --dorado-brillo: #f0cf68;
+}
+.loader {
+    background: radial-gradient(circle at 50% 42%, #173d68 0%, #0b1f3a 48%, #061426 100%);
+}
+.loader-logo {
+    width: clamp(150px, 24vw, 230px);
+    height: clamp(150px, 24vw, 230px);
+    border: 2px solid var(--dorado2);
+    border-radius: 26px;
+    box-shadow: 0 0 0 10px rgba(201,162,39,.08), 0 18px 55px rgba(0,0,0,.35);
+    animation: loaderPulse 1.35s ease-in-out infinite;
+}
+.loader-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 8px;
+}
+@keyframes loaderPulse {
+    0%, 100% { transform: scale(.88); }
+    50% { transform: scale(1.08); }
+}
+.loader p {
+    margin-top: 4px;
+    font-weight: 700;
+    color: var(--dorado2);
+}
+.hero {
+    background-color: #07182d;
+}
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(5,19,37,.94), rgba(5,19,37,.66) 55%, rgba(5,19,37,.24));
+}
+.hero-content, .hero-bottom {
+    z-index: 1;
+}
+section {
+    scroll-margin-top: 90px;
+}
+.card, .service-card, .info-item, .contact-item {
+    transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.card:hover, .service-card:hover, .info-item:hover, .contact-item:hover {
+    box-shadow: 0 18px 38px rgba(7,28,53,.12);
+}
+.connection-status {
+    position: fixed;
+    z-index: 1200;
+    right: 16px;
+    bottom: 16px;
+    padding: 9px 13px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 30px;
+    background: rgba(7,24,45,.88);
+    color: #8ce0b4;
+    backdrop-filter: blur(12px);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.18);
+}
+.connection-status.offline {
+    color: #ffd27a;
+}
+.company {
+    background: radial-gradient(circle at 12% 20%, #e7edf5 0%, #f4f7fb 48%, #e9eff7 100%);
+}
+.company-box-link {
+    display: block;
+    color: white;
+    border-radius: 18px;
+    outline-offset: 5px;
+}
+.company-box {
+    background: linear-gradient(135deg, rgba(7,24,45,.82), rgba(11,40,72,.72));
+    border: 1px solid rgba(255,255,255,.24);
+    border-radius: 18px;
+    padding: clamp(28px, 6vw, 70px);
+    box-shadow: 0 25px 70px rgba(7,24,45,.22), inset 0 1px 0 rgba(255,255,255,.16);
+    backdrop-filter: blur(18px);
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.company-box-link:hover .company-box {
+    transform: translateY(-6px);
+    border-color: rgba(240,207,104,.65);
+    box-shadow: 0 32px 80px rgba(7,24,45,.28), inset 0 1px 0 rgba(255,255,255,.2);
+}
+.company-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+.nexel-logo {
+    width: clamp(92px, 14vw, 150px);
+    height: clamp(92px, 14vw, 150px);
+    object-fit: contain;
+    border-radius: 18px;
+    padding: 10px;
+    background: rgba(255,255,255,.94);
+    border: 1px solid rgba(255,255,255,.5);
+}
+.company-brand-row .company-name {
+    margin: 10px 0 0;
+    font-size: clamp(28px, 4.2vw, 54px);
+}
+.company-extra {
+    margin-top: 18px;
+}
+.group-brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 28px;
+    padding: 18px 20px;
+    max-width: 620px;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 12px;
+    background: rgba(255,255,255,.09);
+    backdrop-filter: blur(10px);
+}
+.group-logo {
+    width: 76px;
+    height: 76px;
+    flex: 0 0 76px;
+    object-fit: contain;
+    padding: 7px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.95);
+}
+.group-brand strong, .group-brand span {
+    display: block;
+}
+.group-brand strong {
+    color: var(--dorado2);
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+.group-brand span {
+    color: rgba(255,255,255,.72);
+    font-size: 12px;
+    line-height: 1.5;
+}
+.company-footer {
+    color: rgba(255,255,255,.7);
+}
+@media(max-width:600px) {
+    .company-brand-row {
+        align-items: flex-start;
+        gap: 16px;
+    }
+    .group-brand {
+        align-items: flex-start;
+        padding: 14px;
+    }
+    .group-logo {
+        width: 62px;
+        height: 62px;
+        flex-basis: 62px;
+    }
+    .connection-status {
+        right: 10px;
+        bottom: 10px;
+    }
+}
+
 </style>
 
 </head>
@@ -1829,13 +2007,16 @@ footer li{
 
     <div class="loader-logo">
 
+        <!-- IMAGEN DE INICIO / LOADER: cambiar esta URL de forma independiente -->
+        <!-- IMAGEN EDITABLE: loader -->
+        <!-- IMAGEN EDITABLE: logotipo del encabezado -->
         <img
-        src="./imagenes/logo_telesecundaria.png"
+        src="https://companygarciacorona.com.mx/francisco_villa/imagenes/escuela_francisco_villa_512x512.png"
         alt="OFTV No. 0216 Francisco Villa">
 
     </div>
 
-    <p>CARGANDO PRESENTACIÓN</p>
+    <p>INICIANDO SITIO</p>
 
 </div>
 
@@ -1844,6 +2025,8 @@ footer li{
 <!-- =====================================================
      HEADER
 ===================================================== -->
+
+<div class="connection-status" id="connectionStatus" role="status" aria-live="polite">● CONECTADO</div>
 
 <header id="header">
 
@@ -1854,7 +2037,7 @@ footer li{
     <div class="logo-mark">
 
         <img
-        src="./imagenes/logo_telesecundaria.png"
+        src="https://companygarciacorona.com.mx/francisco_villa/imagenes/escuela_francisco_villa_512x512.png"
         alt="Logo Francisco Villa">
 
     </div>
@@ -1916,7 +2099,7 @@ footer li{
 
 <div class="hero-content reveal">
 
-<div class="eyebrow">PRESENTACIÓN INSTITUCIONAL</div>
+<div class="eyebrow">OFTV NO. 0216 · FRANCISCO VILLA</div>
 
 <h1>
 OFTV No. 0216
@@ -1948,7 +2131,8 @@ Educación, disciplina, estudio y honor. Una institución comprometida con la fo
 
 <div class="container about-grid">
 
-<div class="about-image reveal"></div>
+<!-- IMAGEN EDITABLE: fotografía/imagen de institución -->
+<div class="about-image reveal" role="img" aria-label="Imagen de la institución" style="background-image: url(&quot;https://companygarciacorona.com.mx/francisco_villa/imagenes/escuela_francisco_villa_512x512.png&quot;);"></div>
 
 <div class="reveal">
 
@@ -2321,24 +2505,43 @@ La institución incorpora herramientas digitales para facilitar la gestión esco
 
 <div class="container">
 
-<div class="company-box reveal">
+<!-- TODO EL RECUADRO ES UN ENLACE A CORPORATIVO NEXEL DIGITAL -->
+<a class="company-box-link reveal" href="https://companygarciacorona.com.mx/corporativo_nexel_digital" target="_blank" rel="noopener" aria-label="Visitar Corporativo Nexel Digital">
+
+<div class="company-box">
 
 <div class="company-content">
 
-<div class="company-label">REPRESENTACIÓN TECNOLÓGICA</div>
-
-<div class="company-name">
-CORPORATIVO
-<span>NEXEL DIGITAL</span>
+<div class="company-brand-row">
+    <!-- LOGO EDITABLE: CORPORATIVO NEXEL DIGITAL -->
+    <img class="nexel-logo" src="https://companygarciacorona.com.mx/corporativo_nexel_digital/imagenes/logo_corporativo_nexel_digital_1.png" alt="Logo Corporativo Nexel Digital">
+    <div>
+        <div class="company-label">ÁREA · MARCA · SUBEMPRESA</div>
+        <div class="company-name">CORPORATIVO <span>NEXEL DIGITAL</span></div>
+    </div>
 </div>
 
 <p>
 Empresa dedicada al desarrollo de soluciones digitales, sistemas web y herramientas tecnológicas orientadas a las necesidades de organizaciones e instituciones.
 </p>
 
+<p class="company-extra">
+Corporativo Nexel Digital es un área, marca o subempresa de <strong>GRUPO GARCIA CORONA</strong>, enfocada en impulsar proyectos tecnológicos, plataformas digitales, desarrollo web y herramientas que apoyan la operación y transformación digital de instituciones y organizaciones.
+</p>
+
+<div class="group-brand">
+    <!-- LOGO EDITABLE: GRUPO GARCIA CORONA -->
+    <img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Logo Grupo Garcia Corona" class="group-logo">
+    <div>
+        <strong>GRUPO GARCIA CORONA</strong>
+        <span>Grupo empresarial al que pertenece Corporativo Nexel Digital.</span>
+    </div>
+</div>
+
 <div class="company-footer">
-DESARROLLO TECNOLÓGICO POR
-<strong>GRUPO GARCIA CORONA</strong>
+VISITAR CORPORATIVO NEXEL DIGITAL ↗
+<br><br>
+DESARROLLO TECNOLÓGICO POR <strong>GRUPO GARCIA CORONA</strong>
 <br><br>
 La infraestructura, desarrollo y componentes tecnológicos deberán identificarse de acuerdo con los contratos, autorizaciones y condiciones aplicables.
 </div>
@@ -2346,6 +2549,7 @@ La infraestructura, desarrollo y componentes tecnológicos deberán identificars
 </div>
 
 </div>
+</a>
 
 </div>
 
@@ -2431,11 +2635,12 @@ Para información académica, administrativa o institucional, puedes utilizar lo
 <div>
 
 <div class="footer-logo">
-<img src="./imagenes/logo_telesecundaria.png" alt="OFTV No. 0216 Francisco Villa">
+<!-- IMAGEN EDITABLE: logotipo del pie de página -->
+<img src="https://companygarciacorona.com.mx/francisco_villa/imagenes/escuela_francisco_villa_512x512.png" alt="OFTV No. 0216 Francisco Villa">
 </div>
 
 <p>
-OFTV No. 0216 "Francisco Villa". Presentación institucional de la comunidad educativa. Información académica, institucional y tecnológica para nuestros estudiantes, familias y colaboradores.
+OFTV No. 0216 "Francisco Villa". Información académica, institucional y tecnológica para nuestros estudiantes, familias y colaboradores.
 </p>
 
 </div>
@@ -2490,6 +2695,19 @@ window.addEventListener("load", () => {
     }, 700);
   }, 900);
 });
+
+
+/* ESTADO DE CONEXIÓN: el Service Worker existente conserva el funcionamiento PWA */
+const connectionStatus = document.getElementById("connectionStatus");
+function updateConnectionStatus() {
+  if (!connectionStatus) return;
+  const online = navigator.onLine;
+  connectionStatus.textContent = online ? "● CONECTADO" : "● MODO SIN CONEXIÓN";
+  connectionStatus.classList.toggle("offline", !online);
+}
+window.addEventListener("online", updateConnectionStatus);
+window.addEventListener("offline", updateConnectionStatus);
+updateConnectionStatus();
 
 /* HEADER SCROLL */
 window.addEventListener("scroll", () => {
