@@ -1,6 +1,6 @@
 /* GGC Music · Service Worker: interfaz disponible sin conexión.
    La música se guarda individualmente en IndexedDB desde la aplicación. */
-const CACHE_NAME = "ggc-music-shell-v2";
+const CACHE_NAME = "ggc-music-shell-v3";
 const SHELL = ["./", "./manifest.webmanifest"];
 const SUPABASE_SDK = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
 
