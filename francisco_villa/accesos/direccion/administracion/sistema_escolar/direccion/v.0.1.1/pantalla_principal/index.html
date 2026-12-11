@@ -329,6 +329,76 @@ body{
 
 }
 
+
+/* ===== REDISEÑO MODERNO DEL PORTAL ===== */
+:root{
+  --azul-950:#071d36; --azul-900:#0b2b4f; --azul-800:#123b6d;
+  --azul-700:#1762a5; --azul-100:#eaf3fc; --fondo:#f3f6fb;
+  --texto:#172b43; --muted:#64748b; --borde:#e3eaf2;
+}
+body{background:radial-gradient(circle at 10% 0%,#e5effb 0,transparent 32%),var(--fondo);color:var(--texto)}
+.header{
+  position:relative; overflow:hidden;
+  background:linear-gradient(120deg,var(--azul-950),#104b7e 65%,#1762a5);
+  padding:38px 22px 34px;
+}
+.header:after{
+  content:"";position:absolute;width:380px;height:380px;border:1px solid rgba(255,255,255,.10);
+  border-radius:50%;right:-120px;top:-220px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025);
+}
+.header-content{position:relative;z-index:1;max-width:1240px;gap:28px}
+.logo{width:118px;height:118px;border-radius:24px;padding:10px;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.header-info h1{letter-spacing:-.6px;line-height:1.15}
+.header-info p{line-height:1.6}
+.dato{border-radius:999px;background:rgba(255,255,255,.10);backdrop-filter:blur(8px)}
+.titulo-seccion{max-width:1240px;margin:34px auto 18px}
+.titulo-seccion h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.5px}
+.titulo-seccion p{font-size:15px}
+.contenedor{max-width:1240px;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:20px}
+.boton{
+  min-height:205px;border:1px solid var(--borde);border-radius:20px;
+  box-shadow:0 7px 22px rgba(15,35,60,.055);background:rgba(255,255,255,.94);
+}
+.boton:before{height:5px;background:linear-gradient(90deg,#1762a5,#58a6e8)}
+.boton:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(15,35,60,.13);border-color:#b8d0e9}
+.boton a{padding:28px 18px}
+.boton img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(20,50,80,.08))}
+.boton h3{font-size:17px;line-height:1.35}
+.boton p{font-size:13px;line-height:1.45}
+.footer{background:linear-gradient(120deg,#071d36,#0d3b68);margin-top:28px}
+.footer p{max-width:1000px;margin:8px auto;line-height:1.7}
+.estado-conexion{
+  max-width:1240px;margin:18px auto 0;padding:0 20px;
+}
+.estado-panel{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  background:#fff;border:1px solid var(--borde);border-radius:16px;padding:13px 16px;
+  box-shadow:0 5px 18px rgba(15,35,60,.045)
+}
+.estado-izq{display:flex;align-items:center;gap:11px}
+.estado-punto{width:11px;height:11px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 5px #dcfce7}
+.estado-panel.sin-conexion .estado-punto{background:#dc2626;box-shadow:0 0 0 5px #fee2e2}
+.estado-titulo{font-weight:750;font-size:14px}
+.estado-detalle{font-size:12px;color:var(--muted);margin-top:2px}
+.estado-etiqueta{font-size:11px;font-weight:800;letter-spacing:.5px;color:#15803d}
+.sin-conexion .estado-etiqueta{color:#b91c1c}
+.estado-accion{
+  border:0;border-radius:10px;padding:10px 14px;background:var(--azul-800);color:white;
+  font-weight:700;cursor:pointer
+}
+.estado-accion:hover{background:#1762a5}
+.aviso-offline{
+  display:none;max-width:1240px;margin:12px auto 0;padding:0 20px;color:#92400e;font-size:12px
+}
+.aviso-offline span{display:block;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:11px 14px}
+@media(max-width:650px){
+ .header{padding:28px 16px}.header-content{gap:16px}
+ .estado-conexion{padding:0 12px}.estado-panel{align-items:flex-start}
+ .estado-accion{width:100%}.contenedor{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .boton{min-height:172px;border-radius:16px}.boton a{padding:22px 10px}
+}
+@media(max-width:400px){.contenedor{grid-template-columns:1fr}}
+
 </style>
 
 </head>
@@ -379,6 +449,26 @@ body{
     </div>
 
 </header>
+
+
+<!-- ESTADO DE CONEXIÓN -->
+<section class="estado-conexion" aria-live="polite">
+  <div class="estado-panel" id="estadoPanel">
+    <div class="estado-izq">
+      <span class="estado-punto" aria-hidden="true"></span>
+      <div>
+        <div class="estado-titulo" id="estadoTitulo">Comprobando conexión...</div>
+        <div class="estado-detalle" id="estadoDetalle">Verificando acceso a internet</div>
+      </div>
+    </div>
+    <div class="estado-etiqueta" id="estadoEtiqueta">VERIFICANDO</div>
+    <button class="estado-accion" id="btnVerificar" type="button">Verificar conexión</button>
+  </div>
+</section>
+<div class="aviso-offline" id="avisoOffline">
+  <span>Estás sin conexión. El portal seguirá visible si ya fue almacenado en este dispositivo, pero los sistemas y enlaces externos pueden requerir internet.</span>
+</div>
+
 
 
 
@@ -874,6 +964,70 @@ Y
     </p>
 </footer>
 
+
+
+<script>
+(() => {
+  const panel = document.getElementById('estadoPanel');
+  const titulo = document.getElementById('estadoTitulo');
+  const detalle = document.getElementById('estadoDetalle');
+  const etiqueta = document.getElementById('estadoEtiqueta');
+  const aviso = document.getElementById('avisoOffline');
+  const boton = document.getElementById('btnVerificar');
+  let ultimaVerificacion = 0;
+
+  function pintar(conectado, texto) {
+    panel.classList.toggle('sin-conexion', !conectado);
+    titulo.textContent = conectado ? 'Conexión a internet disponible' : 'Sin conexión a internet';
+    etiqueta.textContent = conectado ? 'CONECTADO' : 'SIN CONEXIÓN';
+    detalle.textContent = texto || (conectado
+      ? 'Puedes abrir los servicios que estén disponibles.'
+      : 'El portal está disponible desde la copia guardada en este dispositivo.');
+    aviso.style.display = conectado ? 'none' : 'block';
+  }
+
+  async function comprobar() {
+    boton.disabled = true;
+    boton.textContent = 'Comprobando...';
+    // navigator.onLine solo detecta la interfaz de red; la petición confirma salida real a internet.
+    if (!navigator.onLine) {
+      pintar(false, 'El dispositivo indica que no tiene conexión de red.');
+      boton.disabled = false; boton.textContent = 'Volver a intentar';
+      return;
+    }
+    const controlador = new AbortController();
+    const temporizador = setTimeout(() => controlador.abort(), 5000);
+    try {
+      await fetch('https://companygarciacorona.com.mx/?verificar_conexion=' + Date.now(), {
+        method: 'GET', mode: 'no-cors', cache: 'no-store', signal: controlador.signal
+      });
+      pintar(true, 'Última comprobación: ' + new Date().toLocaleTimeString('es-MX'));
+    } catch (e) {
+      pintar(false, 'No fue posible contactar el servidor. Comprueba tu conexión.');
+    } finally {
+      clearTimeout(temporizador);
+      boton.disabled = false; boton.textContent = 'Verificar conexión';
+      ultimaVerificacion = Date.now();
+    }
+  }
+
+  boton.addEventListener('click', comprobar);
+  window.addEventListener('online', comprobar);
+  window.addEventListener('offline', () => pintar(false, 'Se perdió la conexión de red.'));
+  comprobar();
+  // Comprobación periódica mientras la página permanece abierta.
+  setInterval(() => { if (Date.now() - ultimaVerificacion > 20000) comprobar(); }, 25000);
+
+  // Cachea únicamente este portal. No vuelve offline los sistemas enlazados.
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {
+        console.warn('No se pudo activar la caché offline del portal.');
+      });
+    });
+  }
+})();
+</script>
 
 </body>
 </html>
