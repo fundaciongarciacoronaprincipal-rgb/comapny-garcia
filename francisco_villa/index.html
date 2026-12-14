@@ -1991,6 +1991,35 @@ section {
     }
 }
 
+
+/* ===== HISTORIAS PERMANENTES DE LA COMUNIDAD ===== */
+button.community-link{border:0;background:transparent;padding:0;text-align:left;width:100%;font:inherit;cursor:pointer}
+.story-launch .community-card{isolation:isolate}
+.story-launch .community-card::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,162,39,.13),transparent 55%);pointer-events:none}
+.story-ring{position:absolute;top:18px;left:18px;width:58px;height:58px;border-radius:50%;padding:4px;background:conic-gradient(#e0bd50,#fff2b0,#c9a227,#e0bd50);z-index:4;box-shadow:0 5px 18px #0005}
+.story-ring span{display:flex;width:100%;height:100%;align-items:center;justify-content:center;border:3px solid #fff;border-radius:50%;background:#102b46;color:white;font-size:17px}
+.story-count{display:inline-block;margin-top:9px;color:#f4d77c;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+.story-launch:focus-visible{outline:3px solid #c9a227;outline-offset:5px;border-radius:10px}
+#storyViewer{position:fixed;inset:0;z-index:100000;background:rgba(3,9,18,.97);display:none;align-items:center;justify-content:center;padding:18px;color:#fff}
+#storyViewer.open{display:flex}
+.story-shell{width:min(100%,480px);height:min(92vh,850px);position:relative;background:#111827;border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 25px 90px #0009}
+.story-progress{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:8}
+.story-progress span{height:3px;background:#ffffff55;flex:1;border-radius:9px;overflow:hidden}
+.story-progress span i{display:block;height:100%;width:0;background:#fff}
+.story-top{position:absolute;top:25px;left:16px;right:16px;z-index:9;display:flex;align-items:center;justify-content:space-between;text-shadow:0 2px 8px #000}
+.story-top strong{font-size:14px}
+.story-actions{display:flex;gap:8px}
+.story-icon-btn{border:0;border-radius:50%;width:38px;height:38px;background:#0008;color:white;font-size:19px;cursor:pointer}
+.story-stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#05080d}
+.story-stage img,.story-stage video{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
+.story-stage audio{width:82%;position:absolute;bottom:75px;z-index:7}
+.story-caption{position:absolute;bottom:20px;left:18px;right:18px;z-index:8;text-align:center;text-shadow:0 2px 8px #000;font-weight:600}
+.story-nav{position:absolute;inset:70px 0 70px;display:flex;z-index:6}
+.story-nav button{width:50%;border:0;background:transparent;cursor:pointer}
+.story-empty{padding:30px;text-align:center;color:#fff}
+.story-empty button{margin-top:18px;padding:10px 18px;border:0;border-radius:8px;background:#c9a227;color:#102b46;font-weight:800;cursor:pointer}
+@media(max-width:600px){#storyViewer{padding:0}.story-shell{width:100%;height:100%;border-radius:0;max-height:none}}
+
 </style>
 
 </head>
@@ -2281,32 +2310,26 @@ La institución está integrada por estudiantes, docentes, personal administrati
 
 <div class="grid">
 
-<a href="#LINK_AQUI_ALUMNOS" class="community-link reveal">
+<button type="button" class="community-link reveal story-launch" data-category="alumnos" aria-label="Abrir historias de Alumnos">
 <div class="community-card">
-<div class="community-content">
-<h3>Alumnos</h3>
-<p>El centro de nuestra comunidad educativa.</p>
+<div class="story-ring"><span>▶</span></div>
+<div class="community-content"><h3>Alumnos</h3><p>El centro de nuestra comunidad educativa.</p><small class="story-count" data-count="alumnos">Historias disponibles</small></div>
 </div>
-</div>
-</a>
+</button>
 
-<a href="#LINK_AQUI_DOCENTES" class="community-link reveal">
+<button type="button" class="community-link reveal story-launch" data-category="docentes" aria-label="Abrir historias de Docentes">
 <div class="community-card">
-<div class="community-content">
-<h3>Docentes</h3>
-<p>Profesionales comprometidos con la enseñanza.</p>
+<div class="story-ring"><span>▶</span></div>
+<div class="community-content"><h3>Docentes</h3><p>Profesionales comprometidos con la enseñanza.</p><small class="story-count" data-count="docentes">Historias disponibles</small></div>
 </div>
-</div>
-</a>
+</button>
 
-<a href="#LINK_AQUI_FAMILIAS" class="community-link reveal">
+<button type="button" class="community-link reveal story-launch" data-category="familias" aria-label="Abrir historias de Familias">
 <div class="community-card">
-<div class="community-content">
-<h3>Familias</h3>
-<p>Parte fundamental del proceso educativo.</p>
+<div class="story-ring"><span>▶</span></div>
+<div class="community-content"><h3>Familias</h3><p>Parte fundamental del proceso educativo.</p><small class="story-count" data-count="familias">Historias disponibles</small></div>
 </div>
-</div>
-</a>
+</button>
 
 </div>
 
@@ -2779,5 +2802,97 @@ function enviarMensaje(e) {
 
 </script>
 
+
+<!-- VISOR DE HISTORIAS: público, sin inicio de sesión -->
+<div id="storyViewer" aria-hidden="true">
+  <div class="story-shell">
+    <div class="story-progress" id="storyProgress"></div>
+    <div class="story-top">
+      <strong id="storyHeading">Comunidad</strong>
+      <div class="story-actions">
+        <button class="story-icon-btn" id="storySound" type="button" aria-label="Activar o silenciar audio">♪</button>
+        <button class="story-icon-btn" id="storyPause" type="button" aria-label="Pausar">Ⅱ</button>
+        <button class="story-icon-btn" id="storyClose" type="button" aria-label="Cerrar">×</button>
+      </div>
+    </div>
+    <div class="story-stage" id="storyStage"><div class="story-empty">Cargando historias…</div></div>
+    <div class="story-caption" id="storyCaption"></div>
+    <div class="story-nav"><button type="button" id="storyPrev" aria-label="Historia anterior"></button><button type="button" id="storyNext" aria-label="Siguiente historia"></button></div>
+  </div>
+</div>
+
+<script>
+
+/* ===== Historias públicas OFTV: consulta sin cuenta ===== */
+(() => {
+ const SB_URL = "https://fusjuksimqmhygzdgcsq.supabase.co";
+ const SB_KEY = "sb_publishable_RmQpirS5chKO5urv36Z9sQ_dnLSjI_1";
+ const REST = SB_URL + "/rest/v1/story_items";
+ const names = {alumnos:"Alumnos",docentes:"Docentes",familias:"Familias"};
+ const viewer=document.getElementById("storyViewer"), stage=document.getElementById("storyStage");
+ const progress=document.getElementById("storyProgress"), heading=document.getElementById("storyHeading"), caption=document.getElementById("storyCaption");
+ let items=[], index=0, timer=null, paused=false, muted=false, music=null, currentMedia=null;
+ const headers={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY};
+ async function getStories(category){
+   const url=REST+"?select=id,category,title,media_type,public_url,sort_order,is_background_music&category=eq."+encodeURIComponent(category)+"&is_active=eq.true&order=sort_order.asc,created_at.asc";
+   const r=await fetch(url,{headers}); if(!r.ok) throw new Error("No se pudieron cargar las historias.");
+   return await r.json();
+ }
+ function stopMedia(){clearTimeout(timer); if(currentMedia){try{currentMedia.pause();currentMedia.removeAttribute("src");currentMedia.load()}catch(e){} currentMedia=null;} if(music){music.pause();music=null;}}
+ function close(){stopMedia();viewer.classList.remove("open");viewer.setAttribute("aria-hidden","true");stage.innerHTML="";items=[];document.body.style.overflow="";}
+ function makeProgress(){progress.innerHTML="";items.forEach((_,i)=>{const s=document.createElement("span"),f=document.createElement("i");if(i<index)f.style.width="100%";s.appendChild(f);progress.appendChild(s);});}
+ function advance(){if(index<items.length-1){index++;render();}else close();}
+ function playMusic(){
+   const track=items[index]?._music ? {public_url:items[index]._music} : null;
+   if(track && !music){music=new Audio(track.public_url);music.loop=true;music.volume=.35;music.muted=muted;music.play().catch(()=>{});}
+ }
+ function render(){
+   stopMedia(); makeProgress();
+   const item=items[index]; if(!item){close();return;}
+   heading.textContent=names[item.category]||"Comunidad";
+   caption.textContent=item.title||"";
+   stage.innerHTML="";
+   let el, duration=7000;
+   if(item.media_type==="image"){
+     el=document.createElement("img");el.src=item.public_url;el.alt=item.title||"Publicación escolar";stage.appendChild(el);
+   }else if(item.media_type==="video"){
+     el=document.createElement("video");el.src=item.public_url;el.playsInline=true;el.autoplay=true;el.controls=true;el.muted=muted;stage.appendChild(el);
+     el.addEventListener("ended",advance,{once:true});el.addEventListener("loadedmetadata",()=>{if(el.duration&&isFinite(el.duration))duration=Math.max(3000,el.duration*1000);startProgress(duration);},{once:true});
+   }else if(item.media_type==="audio"){
+     const wrap=document.createElement("div");wrap.className="story-empty";wrap.innerHTML="<div style='font-size:64px'>♫</div><h2>Audio</h2><p>Reproduciendo contenido de la comunidad</p>";
+     el=document.createElement("audio");el.src=item.public_url;el.controls=true;el.autoplay=true;el.style.cssText="width:85%;position:absolute;bottom:90px";stage.append(wrap,el);
+     el.addEventListener("ended",advance,{once:true});duration=30000;
+   }
+   currentMedia=el; playMusic();
+   if(item.media_type!=="video" && item.media_type!=="audio") startProgress(duration);
+ }
+ function startProgress(ms){
+   clearTimeout(timer);const fill=progress.children[index]?.firstElementChild;if(fill){fill.style.transition="none";fill.style.width="0";requestAnimationFrame(()=>{fill.style.transition=`width ${ms}ms linear`;fill.style.width="100%";});}
+   if(!paused)timer=setTimeout(advance,ms);
+ }
+ async function open(category){
+   stopMedia();viewer.classList.add("open");viewer.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+   heading.textContent=names[category]||"Comunidad";stage.innerHTML='<div class="story-empty">Cargando historias…</div>';
+   try{
+     const rows=await getStories(category);
+     const tracks=rows.filter(x=>x.is_background_music);
+     items=rows.filter(x=>!x.is_background_music);
+     // La música opcional se adjunta a cada publicación como pista de fondo.
+     if(tracks.length) items=items.map(x=>({...x,_music:tracks[0].public_url}));
+     if(!items.length){stage.innerHTML='<div class="story-empty"><h2>Aún no hay historias</h2><p>Próximamente habrá contenido en esta sección.</p><button id="storyEmptyClose">Cerrar</button></div>';document.getElementById("storyEmptyClose").onclick=close;return;}
+     index=0;render();
+   }catch(e){stage.innerHTML='<div class="story-empty"><h2>No fue posible cargar las historias</h2><p>Verifica tu conexión e inténtalo de nuevo.</p><button id="storyErrClose">Cerrar</button></div>';document.getElementById("storyErrClose").onclick=close;}
+ }
+ document.querySelectorAll(".story-launch").forEach(b=>b.addEventListener("click",()=>open(b.dataset.category)));
+ document.getElementById("storyClose").onclick=close;
+ document.getElementById("storyNext").onclick=advance;
+ document.getElementById("storyPrev").onclick=()=>{if(index>0){index--;render();}};
+ document.getElementById("storyPause").onclick=()=>{paused=!paused;document.getElementById("storyPause").textContent=paused?"▶":"Ⅱ";if(currentMedia){if(paused)currentMedia.pause();else currentMedia.play().catch(()=>{});}if(paused)clearTimeout(timer);else if(currentMedia?.tagName==="IMG")startProgress(7000);};
+ document.getElementById("storySound").onclick=()=>{muted=!muted;if(currentMedia&&"muted"in currentMedia)currentMedia.muted=muted;if(music)music.muted=muted;};
+ document.addEventListener("keydown",e=>{if(!viewer.classList.contains("open"))return;if(e.key==="Escape")close();if(e.key==="ArrowRight")advance();if(e.key==="ArrowLeft"&&index>0){index--;render();}});
+ // Indicador de cantidad disponible sin bloquear la página si la tabla aún no está creada.
+ for(const c of Object.keys(names)){getStories(c).then(rows=>{const el=document.querySelector(`[data-count="${c}"]`);if(el)el.textContent=rows.filter(x=>!x.is_background_music).length+" historias disponibles";}).catch(()=>{});}
+})();
+</script>
 </body>
 </html>
