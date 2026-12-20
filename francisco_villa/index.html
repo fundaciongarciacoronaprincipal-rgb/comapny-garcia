@@ -2022,6 +2022,82 @@ button.community-link{border:0;background:transparent;padding:0;text-align:left;
 
 </style>
 
+
+<style id="ggc-status-gate-style">
+html.ggc-checking body{visibility:hidden!important}
+#ggc-status-gate{position:fixed;inset:0;z-index:2147483647;background:#f3f6fa;color:#102b46;display:flex;align-items:center;justify-content:center;padding:22px;font-family:Arial,sans-serif;text-align:center}
+#ggc-status-gate .ggc-box{max-width:480px;background:#fff;border:1px solid #e0e7ef;border-radius:16px;padding:30px;box-shadow:0 12px 40px #102b4618}
+#ggc-status-gate img{width:82px;height:82px;object-fit:contain}
+#ggc-status-gate h1{font-size:23px;margin:15px 0 10px}
+#ggc-status-gate p{line-height:1.65;color:#526578}
+#ggc-status-gate a{display:inline-block;margin-top:12px;padding:12px 18px;border-radius:9px;background:#175b88;color:#fff;text-decoration:none;font-weight:bold}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+"use strict";
+var SUPABASE_URL="https://fpzutfngcgwghqgdhpcn.supabase.co";
+var SUPABASE_KEY="sb_publishable_qQdsD2P17AEDa2ZgiBM9gA_PV9oPlHi";
+var SERVICE_TOKEN="fefa6034-4faf-4367-b416-c6cacf4aaf6b";
+document.documentElement.classList.add("ggc-checking");
+function blocked(message){
+ document.documentElement.classList.remove("ggc-checking");
+ var old=document.getElementById("ggc-status-gate"); if(old)old.remove();
+ document.body.innerHTML=
+ '<main id="ggc-status-gate"><section class="ggc-box">'+
+ '<img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Grupo García Corona">'+
+ '<h1>Servicio temporalmente no disponible</h1>'+
+ '<p>'+message+'</p>'+
+ '<a href="https://companygarciacorona.com.mx/ggc/soporte_tecnico/" target="_blank" rel="noopener">SOLICITAR SOPORTE</a>'+
+ '</section></main>';
+}
+function active(){
+ var gate=document.getElementById("ggc-status-gate"); if(gate)gate.remove();
+ document.documentElement.classList.remove("ggc-checking");
+}
+function showChecking(){
+ if(document.getElementById("ggc-status-gate"))return;
+ var el=document.createElement("main");
+ el.id="ggc-status-gate";
+ el.innerHTML='<section class="ggc-box"><img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Grupo García Corona"><h1>Verificando servicio...</h1><p>Grupo García Corona</p></section>';
+ document.body.appendChild(el);
+}
+async function check(){
+ try{
+  if(!window.supabase||!window.supabase.createClient)throw new Error("No se pudo conectar con el sistema de validación.");
+  var db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+  var result=await db.rpc("consultar_servicio",{p_token:SERVICE_TOKEN});
+  if(result.error)throw result.error;
+  var d=result.data;
+  if(Array.isArray(d))d=d[0];
+  if(typeof d==="string"){try{d=JSON.parse(d)}catch(e){}}
+  var status=(d&&(
+    d.estado ||
+    (d.servicio&&d.servicio.estado) ||
+    (d.data&&d.data.estado)
+  ))||null;
+  var found=!!d && (
+    d.encontrado===true ||
+    d.existe===true ||
+    !!status
+  );
+  if(!found)throw new Error("No fue posible validar el servicio.");
+  if(String(status).toLowerCase()==="activo"){active();return;}
+  blocked((d.mensaje_bloqueo||d.mensaje||"El servicio se encuentra suspendido temporalmente. Para solicitar su reactivación, comunícate con soporte técnico de Grupo García Corona."));
+ }catch(err){
+  blocked("No fue posible verificar el estado del servicio. Comprueba tu conexión e inténtalo nuevamente. Si el problema continúa, contacta a soporte técnico.");
+ }
+}
+function boot(){
+ showChecking();
+ check();
+ // Revalidar el estado periódicamente para aplicar suspensiones/reactivaciones sin recargar.
+ setInterval(check,60000);
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)check();});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
+})();
+</script>
 </head>
 
 
