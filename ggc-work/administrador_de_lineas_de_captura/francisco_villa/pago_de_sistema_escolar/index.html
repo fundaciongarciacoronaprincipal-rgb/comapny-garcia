@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+<title>Administración | Líneas de Captura GGC</title>
+<link rel="icon" type="image/png" href="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#102b46;--blue:#175b88;--gold:#c99a32;--bg:#f3f6fa;--ink:#172b40;--muted:#68798a;--line:#dce4ec;--white:#fff;--red:#b42318;--green:#16804a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif}button,input,textarea,select{font:inherit}.top{background:linear-gradient(115deg,#102b46,#175b88);color:#fff;padding:17px 22px;box-shadow:0 4px 18px #102b4625}.topin{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px}.top img{width:54px;height:54px;object-fit:contain;background:#fff;border-radius:12px;padding:4px}.top h1{font-size:18px;margin:0 0 4px}.top p{margin:0;color:#d6e5f1;font-size:12px}.wrap{max-width:1180px;margin:28px auto;padding:0 16px}.login{max-width:430px;margin:55px auto}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 8px 28px #102b460b}.login-logo{display:flex;justify-content:center;margin-bottom:14px}.login-logo img{width:100px;height:75px;object-fit:contain}.h{margin:0 0 6px;color:var(--navy);font-size:21px}.sub{margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.5}.field{margin:13px 0}.field label{display:block;font-weight:700;font-size:12px;margin-bottom:6px;color:#33495d}.field input,.field textarea,.field select{width:100%;border:1px solid #cbd6e1;border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #175b8815}.field textarea{min-height:78px;resize:vertical}.btn{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:pointer;transition:.15s}.btn:disabled{opacity:.55;cursor:wait}.primary{background:var(--blue);color:#fff}.dark{background:var(--navy);color:#fff}.gold{background:var(--gold);color:#172b40}.light{background:#edf3f8;color:var(--navy);border:1px solid var(--line)}.danger{background:#fff0ef;color:var(--red);border:1px solid #f2c4c0}.full{width:100%}.msg{font-size:13px;margin-top:12px;min-height:18px;color:var(--red)}.hidden{display:none!important}.headrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.headrow h2{margin:0;color:var(--navy)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{background:#fff;color:var(--navy);border:1px solid var(--line);padding:10px 15px;border-radius:9px;font-weight:700;cursor:pointer}.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.section-title{font-size:16px;color:var(--navy);margin:0 0 5px}.hint{font-size:12px;color:var(--muted);margin:0 0 16px;line-height:1.5}.actions{display:flex;gap:8px;flex-wrap:wrap}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:680px;background:#fff}th{background:var(--navy);color:#fff;text-align:left;font-size:12px;padding:12px}td{padding:12px;border-bottom:1px solid var(--line);font-size:13px}tr:last-child td{border-bottom:0}.status{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}.on{background:#e6f5ed;color:var(--green)}.off{background:#f0f1f3;color:#667085}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.toolbar input{flex:1;min-width:200px;border:1px solid var(--line);border-radius:9px;padding:10px}.notice{padding:12px 14px;border-radius:10px;background:#fff8e8;border:1px solid #f1dfb7;color:#76530b;font-size:12px;line-height:1.5;margin-bottom:16px}.footer{text-align:center;color:#7b8997;font-size:11px;padding:25px 10px}.modalback{position:fixed;inset:0;background:#081b2dcc;display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:16px;padding:22px}.modalhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.x{border:0;background:#eef2f6;border-radius:8px;padding:7px 10px;cursor:pointer}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.wrap{margin:18px auto}.card{padding:17px}.top{padding:14px}.top img{width:46px;height:46px}.top h1{font-size:15px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Grupo García Corona"><div><h1>GRUPO GARCÍA CORONA, S.A.S.</h1><p>Panel administrativo · Generador de líneas de captura</p></div></div></header>
+<main class="wrap">
+<section id="loginView" class="login card">
+ <div class="login-logo"><img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Logo Grupo García Corona"></div>
+ <h2 class="h">Acceso administrativo</h2><p class="sub">Inicia sesión con la cuenta autorizada para administrar la CLABE y el catálogo de contribuciones.</p>
+ <form id="loginForm"><div class="field"><label>Correo electrónico</label><input id="email" type="email" autocomplete="username" required placeholder="administrador@dominio.com"></div><div class="field"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" required placeholder="Tu contraseña"></div><button class="btn primary full" id="loginBtn">Iniciar sesión</button><div class="msg" id="loginMsg" role="status"></div></form>
+</section>
+<section id="adminView" class="hidden">
+ <div class="headrow"><div><h2>Administración del sistema</h2><div class="sub" style="margin:5px 0 0">Gestiona los datos que utilizará el generador público.</div></div><button class="btn light" id="logoutBtn">Cerrar sesión</button></div>
+ <div class="notice"><b>Acceso restringido.</b> Los cambios se guardan directamente en Supabase. Los conceptos ya utilizados en líneas generadas se conservan como detalle histórico; por integridad, Supabase impedirá eliminar conceptos que ya tengan registros asociados. En ese caso, desactívalos.</div>
+ <nav class="tabs"><button class="tab active" data-tab="config">Datos bancarios</button><button class="tab" data-tab="catalog">Catálogo de contribuciones</button><button class="tab" data-tab="payments">Acreditación de pagos</button></nav>
+ <section id="configPanel" class="card">
+  <h3 class="section-title">Registro de cuenta para transferencias</h3><p class="hint">Registra únicamente los tres datos bancarios. Esta información aparecerá en las nuevas líneas de captura.</p>
+  <div class="grid">
+   <div class="field"><label>Clave interbancaria (CLABE de 18 dígitos)</label><input id="clabe" inputmode="numeric" maxlength="18" minlength="18" pattern="[0-9]{18}" placeholder="123456789012345678" required></div>
+   <div class="field"><label>Institución bancaria</label><input id="bankInstitution" maxlength="120" placeholder="Nombre del banco" required></div>
+   <div class="field"><label>Beneficiario</label><input id="bankBeneficiary" maxlength="160" placeholder="Nombre del titular de la cuenta" required></div>
+  </div>
+  <div class="actions"><button class="btn primary" id="saveConfig">Guardar datos bancarios</button><button class="btn light" id="reloadConfig">Recargar</button></div><div class="msg" id="configMsg" role="status"></div>
+ </section>
+ <section id="catalogPanel" class="card hidden">
+  <div class="headrow"><div><h3 class="section-title">Catálogo de contribuciones</h3><p class="hint" style="margin:5px 0 0">Los conceptos activos aparecerán en el formulario público.</p></div><button class="btn primary" id="newConcept">+ Nuevo concepto</button></div>
+  <div class="toolbar"><input id="searchConcept" placeholder="Buscar por clave o descripción"><button class="btn light" id="refreshCatalog">Actualizar lista</button></div>
+  <div class="table-wrap"><table><thead><tr><th>Orden</th><th>Clave</th><th>Descripción</th><th>Tarifa / tasa</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="catalogRows"><tr><td colspan="6">Cargando catálogo…</td></tr></tbody></table></div><div class="msg" id="catalogMsg" role="status"></div>
+ </section>
+ <section id="paymentsPanel" class="card hidden">
+  <h3 class="section-title">Acreditación de pagos</h3>
+  <p class="hint">Busca una línea por sus 20 dígitos. Al acreditar el pago, el consultador público mostrará <b>Pagado</b>. Si anulas la acreditación, volverá a <b>Pendiente de pago</b>. Cada movimiento queda registrado en la bitácora.</p>
+  <div class="toolbar"><input id="paymentReference" inputmode="numeric" maxlength="24" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX"><button class="btn primary" id="searchPayment">Buscar línea de captura</button></div>
+  <div id="paymentResult" class="notice hidden" style="background:#f5f8fb;border-color:#dce4ec;color:#172b40"></div>
+  <div class="actions" id="paymentActions"></div>
+  <div class="msg" id="paymentMsg" role="status"></div>
+ </section>
+</section>
+<div class="footer">Grupo García Corona, S.A.S. · Administración de líneas de captura</div>
+</main>
+<div id="conceptModal" class="modalback hidden"><div class="modal"><div class="modalhead"><h3 class="h" id="modalTitle">Nuevo concepto</h3><button class="x" id="closeModal">✕</button></div><form id="conceptForm"><input id="conceptId" type="hidden"><div class="field"><label>Clave</label><input id="conceptKey" maxlength="30" required placeholder="Ej. AP002"></div><div class="field"><label>Descripción</label><textarea id="conceptDescription" maxlength="220" required placeholder="Descripción que aparecerá en la línea de captura"></textarea></div><div class="grid"><div class="field"><label>Tarifa o tasa ($ por unidad)</label><input id="conceptRate" type="number" min="0" step="0.01" required placeholder="0.00"></div><div class="field"><label>Orden de aparición</label><input id="conceptOrder" type="number" step="1" value="1" required></div></div><div class="field"><label>Estado</label><select id="conceptActive"><option value="true">Activo</option><option value="false">Inactivo</option></select></div><div class="actions"><button class="btn primary" id="saveConcept" type="submit">Guardar concepto</button><button class="btn light" type="button" id="cancelModal">Cancelar</button></div><div class="msg" id="modalMsg" role="status"></div></form></div></div>
+<script>
+(() => {
+ 'use strict';
+ const SUPABASE_URL='https://omyfnbudrgtvjfnpttgi.supabase.co';
+ const SUPABASE_PUBLISHABLE_KEY='sb_publishable__Ge5NxX2xvFO7EaRqwAtMQ_510OVSxB';
+ const {createClient}=window.supabase;
+ const db=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ const $=id=>document.getElementById(id);
+ let currentUser=null, concepts=[];
+ const msg=(id,text,ok=false)=>{const el=$(id);el.textContent=text;el.style.color=ok?'#16804a':'#b42318'};
+ const money=n=>Number(n||0).toLocaleString('es-MX',{style:'currency',currency:'MXN'});
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function showLogin(){ $('loginView').classList.remove('hidden');$('adminView').classList.add('hidden');currentUser=null; }
+ function showAdmin(){ $('loginView').classList.add('hidden');$('adminView').classList.remove('hidden'); }
+ async function verifyAdmin(user){
+   const {data,error}=await db.from('administradores_sistema').select('usuario_id,nombre,activo').eq('usuario_id',user.id).eq('activo',true).maybeSingle();
+   if(error) throw error;
+   if(!data) throw new Error('Esta cuenta no está autorizada como administradora. Solicita que registren tu UUID en administradores_sistema.');
+   return data;
+ }
+ async function enterAdmin(user){
+   try{await verifyAdmin(user);currentUser=user;showAdmin();await loadConfig();await loadCatalog();}
+   catch(e){await db.auth.signOut();showLogin();msg('loginMsg',e.message||'No tienes autorización administrativa.');}
+ }
+ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('loginBtn');btn.disabled=true;btn.textContent='Verificando…';msg('loginMsg','');
+   const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+   if(error){msg('loginMsg','No se pudo iniciar sesión: '+error.message);btn.disabled=false;btn.textContent='Iniciar sesión';return;}
+   await enterAdmin(data.user);btn.disabled=false;btn.textContent='Iniciar sesión';
+ });
+ $('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();showLogin();$('password').value='';msg('loginMsg','Sesión cerrada.',true)});
+ db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_IN'&&session?.user&&!currentUser) setTimeout(()=>enterAdmin(session.user),0);if(event==='SIGNED_OUT')showLogin();});
+ async function loadConfig(){msg('configMsg','Cargando datos bancarios…',true);const {data,error}=await db.from('configuracion_sistema').select('clabe_interbancaria,institucion_bancaria,beneficiario').eq('id',true).single();if(error){msg('configMsg','No se pudieron cargar los datos bancarios: '+error.message);return;}
+  $('clabe').value=data.clabe_interbancaria||'';$('bankInstitution').value=data.institucion_bancaria||'';$('bankBeneficiary').value=data.beneficiario||'';msg('configMsg','Datos bancarios cargados.',true);
+ }
+ $('reloadConfig').addEventListener('click',loadConfig);
+ $('saveConfig').addEventListener('click',async()=>{const clabe=$('clabe').value.replace(/\D/g,'');const institucion=$('bankInstitution').value.trim();const beneficiario=$('bankBeneficiary').value.trim();if(!/^\d{18}$/.test(clabe)){msg('configMsg','La CLABE debe contener exactamente 18 dígitos numéricos.');return;}if(!institucion||!beneficiario){msg('configMsg','Completa institución bancaria y beneficiario.');return;}
+  const payload={clabe_interbancaria:clabe,institucion_bancaria:institucion,beneficiario:beneficiario,actualizado_at:new Date().toISOString()};
+  const btn=$('saveConfig');btn.disabled=true;const {error}=await db.from('configuracion_sistema').update(payload).eq('id',true);btn.disabled=false;if(error){msg('configMsg','No se pudieron guardar los datos: '+error.message);return;}msg('configMsg','CLABE, institución bancaria y beneficiario guardados correctamente.',true);
+ });
+ async function loadCatalog(){const body=$('catalogRows');body.innerHTML='<tr><td colspan="6">Cargando…</td></tr>';const {data,error}=await db.from('catalogo_contribuciones').select('*').order('orden',{ascending:true}).order('clave',{ascending:true});if(error){body.innerHTML='<tr><td colspan="6">No se pudo cargar el catálogo.</td></tr>';msg('catalogMsg','Error: '+error.message);return;}concepts=data||[];renderCatalog();}
+ function renderCatalog(){const q=$('searchConcept').value.trim().toLowerCase();const list=concepts.filter(x=>(x.clave+' '+x.descripcion).toLowerCase().includes(q));$('catalogRows').innerHTML=list.length?list.map(x=>`<tr><td>${esc(x.orden)}</td><td><b>${esc(x.clave)}</b></td><td>${esc(x.descripcion)}</td><td>${money(x.tarifa_tasa)}</td><td><span class="status ${x.activo?'on':'off'}">${x.activo?'Activo':'Inactivo'}</span></td><td><div class="actions"><button class="btn light" data-edit="${x.id}">Editar</button><button class="btn ${x.activo?'danger':'gold'}" data-toggle="${x.id}">${x.activo?'Desactivar':'Activar'}</button><button class="btn danger" data-delete="${x.id}">Eliminar</button></div></td></tr>`).join(''):'<tr><td colspan="6">No hay conceptos que coincidan.</td></tr>';}
+ $('searchConcept').addEventListener('input',renderCatalog);$('refreshCatalog').addEventListener('click',loadCatalog);
+ // ---------------------------------------------------------
+ // ACREDITACION DE PAGOS: consulta publica de referencia y
+ // cambios exclusivos mediante RPC protegido por UUID admin.
+ // ---------------------------------------------------------
+ let paymentReferenceFound='';
+ function normalizeReference(value){return String(value||'').replace(/\D/g,'').slice(0,20)}
+ function formatReference(value){return normalizeReference(value).replace(/(\d{4})(?=\d)/g,'$1-')}
+ function renderPaymentResult(data){
+   paymentReferenceFound=data.referencia;
+   const paid=data.estado_pago==='pagado';
+   const cancelled=data.estado_pago==='cancelada';
+   $('paymentResult').classList.remove('hidden');
+   $('paymentResult').innerHTML='<b>Referencia:</b> '+esc(data.referencia)+'<br><b>Estado actual:</b> '+(paid?'<span class="status on">PAGADO</span>':cancelled?'<span class="status off">CANCELADA</span>':'<span class="status off">PENDIENTE DE PAGO</span>');
+   $('paymentActions').innerHTML=cancelled?'':paid?'<button class="btn danger" id="annulPayment">Anular pago</button>':'<button class="btn primary" id="markPaid">Pagado</button>';
+ }
+ async function searchPayment(){
+   const ref=normalizeReference($('paymentReference').value);
+   $('paymentActions').innerHTML='';$('paymentResult').classList.add('hidden');paymentReferenceFound='';msg('paymentMsg','');
+   if(ref.length!==20){msg('paymentMsg','Escribe una referencia de exactamente 20 dígitos.');return;}
+   const btn=$('searchPayment');btn.disabled=true;btn.textContent='Buscando…';
+   try{const {data,error}=await db.rpc('consultar_estado_linea',{p_referencia:ref});if(error)throw error;if(!data?.encontrada)throw new Error('No se encontró una línea de captura con esa referencia.');renderPaymentResult(data);msg('paymentMsg','Línea localizada correctamente.',true);}
+   catch(e){msg('paymentMsg','No se pudo consultar: '+(e.message||'Error desconocido.'));}
+   finally{btn.disabled=false;btn.textContent='Buscar línea de captura';}
+ }
+ async function changePayment(action){
+   if(!paymentReferenceFound)return;
+   const isAnnul=action==='anular_acreditacion_linea';
+   if(isAnnul&&!confirm('¿Confirmas anular la acreditación? El estado público regresará a PENDIENTE DE PAGO.'))return;
+   const button=isAnnul?$('annulPayment'):$('markPaid');if(button)button.disabled=true;msg('paymentMsg',isAnnul?'Anulando acreditación…':'Acreditando pago…',true);
+   try{const {data,error}=await db.rpc(action,{p_referencia:paymentReferenceFound});if(error)throw error;if(!data?.ok)throw new Error('Supabase no confirmó el cambio de estado.');
+     const check=await db.rpc('consultar_estado_linea',{p_referencia:paymentReferenceFound});if(check.error)throw check.error;renderPaymentResult(check.data);msg('paymentMsg',isAnnul?'La acreditación fue anulada. El estado volvió a pendiente de pago.':'Pago acreditado correctamente. El estado ahora es PAGADO.',true);
+   }catch(e){msg('paymentMsg','No se pudo actualizar el pago: '+(e.message||'Error desconocido.'));if(button)button.disabled=false;}
+ }
+ $('searchPayment').addEventListener('click',searchPayment);
+ $('paymentReference').addEventListener('input',e=>{e.target.value=formatReference(e.target.value)});
+ $('paymentReference').addEventListener('keydown',e=>{if(e.key==='Enter')searchPayment()});
+ $('paymentActions').addEventListener('click',e=>{if(e.target.closest('#markPaid'))changePayment('acreditar_pago_linea');if(e.target.closest('#annulPayment'))changePayment('anular_acreditacion_linea')});
+ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===b));['config','catalog','payments'].forEach(name=>$(name+'Panel').classList.toggle('hidden',b.dataset.tab!==name));if(b.dataset.tab==='payments')$('paymentReference').focus();}));
+ function openModal(item=null){$('conceptForm').reset();$('conceptId').value=item?.id||'';$('modalTitle').textContent=item?'Editar concepto':'Nuevo concepto';$('conceptKey').value=item?.clave||'';$('conceptDescription').value=item?.descripcion||'';$('conceptRate').value=item?.tarifa_tasa??'0.00';$('conceptOrder').value=item?.orden??(concepts.length+1);$('conceptActive').value=String(item?.activo??true);msg('modalMsg','');$('conceptModal').classList.remove('hidden');}
+ function closeModal(){$('conceptModal').classList.add('hidden')}
+ $('newConcept').addEventListener('click',()=>openModal());$('closeModal').addEventListener('click',closeModal);$('cancelModal').addEventListener('click',closeModal);$('conceptModal').addEventListener('click',e=>{if(e.target===$('conceptModal'))closeModal()});
+ $('catalogRows').addEventListener('click',async e=>{const edit=e.target.closest('[data-edit]'),toggle=e.target.closest('[data-toggle]'),del=e.target.closest('[data-delete]');
+  if(edit){const item=concepts.find(x=>x.id===edit.dataset.edit);if(item)openModal(item);return;}
+  if(toggle){const item=concepts.find(x=>x.id===toggle.dataset.toggle);if(!item)return;toggle.disabled=true;const {error}=await db.from('catalogo_contribuciones').update({activo:!item.activo,actualizado_at:new Date().toISOString()}).eq('id',item.id);if(error)msg('catalogMsg','No se pudo cambiar el estado: '+error.message);else msg('catalogMsg','Estado actualizado.',true);await loadCatalog();return;}
+  if(del){const item=concepts.find(x=>x.id===del.dataset.delete);if(!item)return;if(!confirm(`¿Eliminar el concepto ${item.clave} - ${item.descripcion}? Si ya fue utilizado, la base de datos impedirá eliminarlo. Puedes desactivarlo en su lugar.`))return;del.disabled=true;const {error}=await db.from('catalogo_contribuciones').delete().eq('id',item.id);if(error)msg('catalogMsg','No se pudo eliminar. Si ya está asociado a una línea generada, desactívalo en lugar de eliminarlo. Detalle: '+error.message);else msg('catalogMsg','Concepto eliminado.',true);await loadCatalog();}
+ });
+ $('conceptForm').addEventListener('submit',async e=>{e.preventDefault();const id=$('conceptId').value;const clave=$('conceptKey').value.trim().toUpperCase();const descripcion=$('conceptDescription').value.trim();const tarifa=Number($('conceptRate').value);const orden=Number($('conceptOrder').value);if(!clave||!descripcion||!Number.isFinite(tarifa)||tarifa<0||!Number.isInteger(orden)){msg('modalMsg','Revisa la clave, descripción, tarifa y orden.');return;}
+  const payload={clave,descripcion,tarifa_tasa:tarifa,orden,activo:$('conceptActive').value==='true',actualizado_at:new Date().toISOString()};const btn=$('saveConcept');btn.disabled=true;btn.textContent='Guardando…';let result=id?await db.from('catalogo_contribuciones').update(payload).eq('id',id):await db.from('catalogo_contribuciones').insert(payload);btn.disabled=false;btn.textContent='Guardar concepto';if(result.error){msg('modalMsg','No se pudo guardar: '+result.error.message);return;}closeModal();msg('catalogMsg',id?'Concepto actualizado.':'Concepto creado correctamente.',true);await loadCatalog();
+ });
+ (async()=>{const {data:{session}}=await db.auth.getSession();if(session?.user)await enterAdmin(session.user);})();
+})();
+</script>
+</body>
+</html>
