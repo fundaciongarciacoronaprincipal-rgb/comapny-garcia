@@ -1,0 +1,1046 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>Mi Portal Accionario | Grupo García Corona</title>
+<link rel="icon" href="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+ --navy:#102b46;--blue:#175b88;--gold:#c99a32;
+ --bg:#f3f6fa;--white:#fff;--muted:#718096;
+ --border:#e5eaf0;--green:#16845b;--red:#b42318;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Arial,sans-serif}
+body{background:var(--bg);color:#26394c;min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.btn{border:0;border-radius:10px;padding:13px 17px;background:var(--navy);color:white;font-weight:700;transition:.2s}
+.btn:hover{background:var(--blue)}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn-gold{background:var(--gold);color:#182c40}
+.btn-light{background:#edf3f8;color:var(--navy)}
+.btn-red{background:#fff0f0;color:var(--red)}
+.btn-block{width:100%}
+.auth-bg{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#102b46,#175b88)}
+.auth-card{width:100%;max-width:450px;background:white;padding:32px;border-radius:21px;box-shadow:0 25px 70px #061a2c55}
+.logo{width:90px;height:90px;object-fit:contain;display:block;margin:0 auto 17px}
+.auth-card h1{text-align:center;font-size:23px;color:var(--navy)}
+.subtitle{text-align:center;color:var(--muted);font-size:13px;margin:10px 0 23px;line-height:1.6}
+.gold-line{width:55px;height:3px;background:var(--gold);margin:15px auto;border-radius:5px}
+.field{margin:14px 0}
+.field label{display:block;color:var(--navy);font-size:13px;font-weight:700;margin-bottom:7px}
+.field input,.field select{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:10px;outline:none;background:white}
+.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #175b8818}
+.auth-link{display:block;text-align:center;border:0;background:transparent;color:var(--blue);font-size:13px;font-weight:700;margin:17px auto 0}
+.auth-footer{text-align:center;border-top:1px solid var(--border);padding-top:17px;margin-top:23px;font-size:11px;color:var(--muted);line-height:1.7}
+.message{font-size:13px;padding:12px;border-radius:9px;margin-top:14px;overflow-wrap:anywhere}
+.message.error{background:#fff0f0;color:#a52d2d}
+.message.success{background:#eaf8f0;color:#167344}
+.message.info{background:#edf5fc;color:#175b88}
+.step-indicator{font-size:11px;color:var(--blue);font-weight:700;text-align:center;margin-bottom:16px;letter-spacing:1px}
+.question-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:6px}
+#portal{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:255px;background:var(--navy);color:white;padding:22px 15px;z-index:20;transition:.25s}
+.brand{display:flex;align-items:center;gap:10px;padding:5px 8px 22px;border-bottom:1px solid #ffffff20}
+.brand img{width:45px;height:45px;object-fit:contain}
+.brand strong{font-size:12px;line-height:1.5}
+.brand small{display:block;font-size:10px;color:#b9cbd9;font-weight:400}
+.nav-title{font-size:10px;color:#9db2c5;letter-spacing:1.4px;margin:25px 10px 10px}
+.nav-btn{width:100%;border:0;background:transparent;color:#dce7f0;text-align:left;padding:12px;border-radius:9px;margin:3px 0;font-size:13px}
+.nav-btn:hover,.nav-btn.active{background:#ffffff19;color:white}
+.main{margin-left:255px;min-height:100vh}
+.topbar{height:72px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:10}
+.topbar h2{font-size:16px;color:var(--navy)}
+.menu-toggle{display:none;border:0;background:#edf3f8;padding:9px 12px;border-radius:8px;color:var(--navy)}
+.content{padding:27px;max-width:1400px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.heading{margin-bottom:22px}
+.heading h1{font-size:25px;color:var(--navy)}
+.heading p{font-size:13px;color:var(--muted);margin-top:7px}
+.hero{background:linear-gradient(115deg,#102b46,#175b88);color:white;border-radius:17px;padding:28px;margin-bottom:22px}
+.hero small{color:#dbe8f2;letter-spacing:1px;font-size:11px}
+.hero h1{font-size:27px;margin:12px 0}
+.hero p{font-size:13px;color:#dce8f2}
+.card{background:white;border:1px solid var(--border);border-radius:15px;padding:22px;margin-bottom:19px}
+.card h3{font-size:16px;color:var(--navy);margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.stat{background:white;border:1px solid var(--border);padding:19px;border-radius:14px}
+.stat span{font-size:12px;color:var(--muted)}
+.stat strong{display:block;color:var(--navy);font-size:29px;margin-top:9px}
+.stat small{font-size:11px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:13px 11px;border-bottom:1px solid var(--border);font-size:12px}
+th{background:#f7f9fb;color:#607286;text-transform:uppercase;font-size:10px}
+.badge{display:inline-block;padding:5px 9px;border-radius:30px;background:#e8f7ef;color:#167344;font-size:10px;font-weight:700}
+.empty{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+.profile-line{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid var(--border);font-size:13px}
+.profile-line span{color:var(--muted)}
+.helper{font-size:11px;color:var(--muted);margin-top:6px}
+.result-box{background:#f7f9fb;border:1px solid var(--border);padding:12px;border-radius:9px;font-size:13px;color:var(--navy);line-height:1.5}
+#toast{display:none;position:fixed;bottom:20px;right:20px;background:var(--navy);color:white;padding:14px 18px;border-radius:10px;z-index:100;font-size:13px}
+@media(max-width:850px){
+ .sidebar{transform:translateX(-100%)}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0}
+ .menu-toggle{display:block}
+ .topbar{padding:0 15px}
+ .content{padding:18px 14px}
+}
+@media(max-width:550px){
+ .stats{grid-template-columns:1fr 1fr}
+ .auth-card{padding:25px 20px}
+ .card{padding:16px}
+ .hero h1{font-size:23px}
+ .profile-line{flex-direction:column;gap:5px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="authScreen" class="auth-bg">
+<div class="auth-card">
+<img class="logo" src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png">
+
+<section id="loginView">
+<h1>Mi Portal Accionario</h1>
+<div class="gold-line"></div>
+<p class="subtitle">Accede a tu información accionaria de manera segura.</p>
+
+<form id="loginForm">
+<div class="field">
+<label>Correo electrónico</label>
+<input type="email" id="loginEmail" required placeholder="Tu correo de accionista" autocomplete="username">
+</div>
+<div class="field">
+<label>Contraseña</label>
+<input type="password" id="loginPassword" required placeholder="Tu contraseña" autocomplete="current-password">
+</div>
+<button class="btn btn-block" id="loginButton">INICIAR SESIÓN</button>
+</form>
+
+<button class="auth-link" id="showActivate">¿Eres nuevo? Activa tu cuenta aquí</button>
+<button class="auth-link" id="showRecovery">¿Olvidaste tu contraseña?</button>
+<div id="loginMessage"></div>
+</section>
+
+<section id="activateView" class="hidden">
+<h1>Activar mi cuenta</h1>
+<div class="gold-line"></div>
+<p class="subtitle">Utiliza los datos que recibiste al registrarte como accionista.</p>
+
+<div id="activationStep1">
+<div class="step-indicator">PASO 1 DE 2 · VALIDACIÓN</div>
+<form id="validateActivationForm">
+<div class="field">
+<label>Correo de accionista</label>
+<input type="email" id="activationEmail" required placeholder="Tu correo de accionista">
+</div>
+<div class="field">
+<label>Folio de accionista</label>
+<input id="activationFolio" required placeholder="Tu folio de accionista">
+</div>
+<button class="btn btn-block" id="validateActivationButton">BUSCAR MI REGISTRO</button>
+</form>
+</div>
+
+<div id="activationStep2" class="hidden">
+<div class="step-indicator">PASO 2 DE 2 · CONFIGURAR CUENTA</div>
+<div class="message success" id="activationWelcome">Registro validado. Configura tu cuenta.</div>
+
+<form id="finishActivationForm">
+<div class="field">
+<label>Nueva contraseña</label>
+<input type="password" id="newActivationPassword" minlength="8" required autocomplete="new-password" placeholder="Mínimo 8 caracteres">
+</div>
+<div class="field">
+<label>Confirmar contraseña</label>
+<input type="password" id="confirmActivationPassword" minlength="8" required placeholder="Repite tu contraseña">
+</div>
+<div id="activationQuestions"></div>
+<button class="btn btn-gold btn-block" id="finishActivationButton">ACTIVAR MI CUENTA</button>
+</form>
+</div>
+
+<div id="activationMessage"></div>
+<button class="auth-link" data-back-login>Volver al inicio de sesión</button>
+</section>
+
+<section id="recoveryView" class="hidden">
+<h1>Recuperar contraseña</h1>
+<div class="gold-line"></div>
+<p class="subtitle">Verificaremos tu identidad con tus preguntas de seguridad.</p>
+
+<div id="recoveryStep1">
+<div class="step-indicator">PASO 1 · IDENTIFICACIÓN</div>
+<form id="recoveryEmailForm">
+<div class="field">
+<label>Correo de accionista</label>
+<input type="email" id="recoveryEmail" required placeholder="Tu correo registrado">
+</div>
+<button class="btn btn-block" id="recoverySearchButton">CONTINUAR</button>
+</form>
+</div>
+
+<div id="recoveryStep2" class="hidden">
+<div class="step-indicator">PASO 2 · SEGURIDAD Y CONTRASEÑA</div>
+<div class="message info">Contesta tus tres preguntas de seguridad y establece tu nueva contraseña.</div>
+<form id="recoveryQuestionsForm">
+<div id="recoveryQuestions"></div>
+<div class="field">
+<label>Nueva contraseña</label>
+<input type="password" id="recoveryNewPassword" minlength="8" required autocomplete="new-password">
+</div>
+<div class="field">
+<label>Confirmar contraseña</label>
+<input type="password" id="recoveryConfirmPassword" minlength="8" required>
+</div>
+<button class="btn btn-gold btn-block" id="saveRecoveryButton">VALIDAR Y CAMBIAR CONTRASEÑA</button>
+</form>
+</div>
+
+<div id="recoveryMessage"></div>
+<button class="auth-link" data-back-login>Volver al inicio de sesión</button>
+</section>
+
+<div class="auth-footer">
+<b>GRUPO GARCÍA CORONA, S.A.S.</b><br>
+Portal privado de accionistas
+</div>
+</div>
+</div>
+
+<div id="portal" class="hidden">
+<aside class="sidebar" id="sidebar">
+<div class="brand">
+<img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png">
+<strong>GRUPO GARCÍA CORONA<small>PORTAL DEL ACCIONISTA</small></strong>
+</div>
+
+<div class="nav-title">MI ESPACIO</div>
+<button class="nav-btn active" data-page="home">⌂ &nbsp; Mi resumen</button>
+<button class="nav-btn" data-page="profile">♙ &nbsp; Mi perfil</button>
+<button class="nav-btn" data-page="folios">▦ &nbsp; Mis folios de acciones</button>
+<button class="nav-btn" data-page="history">◷ &nbsp; Historial de movimientos</button>
+
+<div class="nav-title">CUENTA</div>
+<button class="nav-btn" id="logoutButton">↪ &nbsp; Cerrar sesión</button>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div style="display:flex;align-items:center;gap:13px">
+<button class="menu-toggle" id="menuToggle">☰</button>
+<h2 id="sectionTitle">Mi resumen</h2>
+</div>
+<span class="badge">Cuenta activa</span>
+</header>
+
+<div class="content">
+<section class="page active" id="page-home">
+<div class="hero">
+<small>PORTAL DEL ACCIONISTA</small>
+<h1 id="homeName">Bienvenido</h1>
+<p id="homeFolio">Folio de accionista</p>
+</div>
+
+<div class="stats">
+<div class="stat">
+<span>Mis acciones</span>
+<strong id="totalShares">0</strong>
+<small>Acciones en propiedad</small>
+</div>
+<div class="stat">
+<span>Folios individuales</span>
+<strong id="totalFolios">0</strong>
+<small>Identificadores registrados</small>
+</div>
+<div class="stat">
+<span>Movimientos</span>
+<strong id="totalMovements">0</strong>
+<small>Historial de operaciones</small>
+</div>
+</div>
+
+<div class="card">
+<h3>Bienvenido a tu espacio accionario</h3>
+<p style="font-size:13px;color:#718096;line-height:1.8">
+Desde aquí puedes consultar las acciones que tienes asignadas, revisar sus folios individuales y consultar tu historial de recepción de acciones.
+</p>
+</div>
+
+<div class="card">
+<h3>Últimos movimientos</h3>
+<div id="recentMovements" class="empty">Cargando información...</div>
+</div>
+</section>
+
+<section class="page" id="page-profile">
+<div class="heading">
+<h1>Mi perfil</h1>
+<p>Información de tu registro como accionista.</p>
+</div>
+<div class="card">
+<h3>Datos personales y accionarios</h3>
+<div class="profile-line"><span>Nombre completo</span><b id="profileName">—</b></div>
+<div class="profile-line"><span>Correo corporativo</span><b id="profileEmail">—</b></div>
+<div class="profile-line"><span>Folio de accionista</span><b id="profileFolio">—</b></div>
+<div class="profile-line"><span>Estado de cuenta</span><b><span class="badge">Activa</span></b></div>
+<div class="profile-line"><span>Fecha de registro</span><b id="profileDate">—</b></div>
+</div>
+<div class="card">
+<h3>Seguridad de mi cuenta</h3>
+<p style="font-size:13px;color:#718096;line-height:1.7">
+Tus preguntas de seguridad sirven para verificar tu identidad cuando necesites recuperar el acceso.
+</p>
+<button class="btn btn-light" id="goRecovery">Recuperar contraseña</button>
+</div>
+</section>
+
+<section class="page" id="page-folios">
+<div class="heading">
+<h1>Mis folios de acciones</h1>
+<p>Consulta los identificadores individuales de las acciones que tienes asignadas.</p>
+</div>
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+<h3 style="margin:0">Mis acciones registradas</h3>
+<button class="btn btn-light" id="refreshFolios">ACTUALIZAR</button>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Número</th><th>Folio accionario</th><th>Fecha de asignación</th><th>Estado</th></tr>
+</thead>
+<tbody id="foliosTable">
+<tr><td colspan="4" class="empty">Cargando folios...</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="page" id="page-history">
+<div class="heading">
+<h1>Historial de movimientos</h1>
+<p>Consulta las acciones que has recibido y las fechas de registro.</p>
+</div>
+<div class="card">
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Fecha y hora</th><th>Movimiento</th><th>Cantidad</th><th>Descripción</th></tr>
+</thead>
+<tbody id="historyTable">
+<tr><td colspan="4" class="empty">Cargando historial...</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ==================================================
+// CONFIGURACIÓN SUPABASE
+// ==================================================
+const SUPABASE_URL="https://yntkqakxxkvrpnjindlm.supabase.co";
+const SUPABASE_KEY="sb_publishable_ybZ0x_mR7H6-NaXEwEpOjw__oNd_owr";
+
+// FUNCIÓN ORIGINAL: NO SE MODIFICA
+const EDGE_FUNCTION="ggc-accionistas";
+
+// NUEVA FUNCIÓN EXCLUSIVA PARA SEGURIDAD
+const SECURITY_FUNCTION="ggc-accionistas-seguridad";
+
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const $=id=>document.getElementById(id);
+
+let currentShareholder=null;
+let activationShareholder=null;
+let recoveryEmailValue="";
+let recoveryQuestionsList=[];
+
+const securityOptions=[
+"¿Cuál era el nombre de tu primera escuela?",
+"¿Cómo se llamaba tu primera mascota?",
+"¿En qué ciudad naciste?",
+"¿Cuál era el apodo que tenías de niño?",
+"¿Cuál es el segundo nombre de tu madre?",
+"¿Cuál fue tu primer trabajo?",
+"¿Cuál es el nombre de tu mejor amigo de infancia?",
+"¿Cuál era tu materia favorita?",
+"¿En qué calle vivías durante tu infancia?",
+"¿Cuál fue tu primer automóvil?"
+];
+
+function safe(v){
+return String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function message(id,text,type="error"){
+$(id).innerHTML="";
+const d=document.createElement("div");
+d.className="message "+type;
+d.textContent=text;
+$(id).appendChild(d);
+}
+
+function busy(id,on,label){
+const b=$(id);
+b.disabled=on;
+b.textContent=on?"PROCESANDO...":label;
+}
+
+function toast(t){
+$("toast").textContent=t;
+$("toast").style.display="block";
+setTimeout(()=>$("toast").style.display="none",3500);
+}
+
+// ==================================================
+// CONEXIÓN CON LAS EDGE FUNCTIONS
+// ==================================================
+
+// FUNCIÓN ORIGINAL: ACCIONES DEL PORTAL Y ADMINISTRACIÓN
+async function api(action,payload={}){
+return await invokeFunction(EDGE_FUNCTION,action,payload);
+}
+
+// NUEVA FUNCIÓN: ACTIVACIÓN Y RECUPERACIÓN DE CUENTA
+async function apiSeguridad(action,payload={}){
+return await invokeFunction(SECURITY_FUNCTION,action,payload);
+}
+
+// MÉTODO CENTRAL DE CONEXIÓN
+async function invokeFunction(functionName,action,payload={}){
+const {data,error}=await sb.functions.invoke(functionName,{
+body:{action,...payload}
+});
+
+if(error){
+let detail=error.message||"No se pudo conectar con el servicio.";
+
+try{
+if(error.context && typeof error.context.json==="function"){
+const body=await error.context.json();
+detail=body.error||body.message||detail;
+}
+}catch(_){}
+
+throw new Error(detail);
+}
+
+if(data?.success===false){
+throw new Error(data.error||data.message||"La operación no pudo completarse.");
+}
+
+if(data?.error){
+throw new Error(data.error);
+}
+
+return data||{};
+}
+
+// ==================================================
+// CAMBIO DE VISTAS
+// ==================================================
+function showAuth(view){
+["loginView","activateView","recoveryView"].forEach(id=>{
+$(id).classList.add("hidden");
+});
+$(view).classList.remove("hidden");
+}
+
+function resetActivation(){
+activationShareholder=null;
+$("activationStep1").classList.remove("hidden");
+$("activationStep2").classList.add("hidden");
+$("activationMessage").innerHTML="";
+$("finishActivationForm").reset();
+}
+
+$("showActivate").onclick=()=>{
+resetActivation();
+showAuth("activateView");
+};
+
+$("showRecovery").onclick=()=>{
+resetRecovery();
+showAuth("recoveryView");
+};
+
+document.querySelectorAll("[data-back-login]").forEach(b=>{
+b.onclick=()=>{
+showAuth("loginView");
+};
+});
+
+$("goRecovery").onclick=()=>{
+resetRecovery();
+$("recoveryEmail").value=currentShareholder?.correo_generado||"";
+showAuth("recoveryView");
+};
+
+function resetRecovery(){
+$("recoveryStep1").classList.remove("hidden");
+$("recoveryStep2").classList.add("hidden");
+$("recoveryMessage").innerHTML="";
+$("recoveryEmail").value=currentShareholder?.correo_generado||"";
+$("recoveryQuestions").innerHTML="";
+$("recoveryQuestionsForm").reset();
+recoveryQuestionsList=[];
+recoveryEmailValue="";
+}
+
+// ==================================================
+// CONSTRUIR PREGUNTAS DE ACTIVACIÓN
+// ==================================================
+function renderQuestionFields(target,prefix){
+$(target).innerHTML="";
+
+for(let i=1;i<=3;i++){
+const box=document.createElement("div");
+box.className="field";
+
+const label=document.createElement("label");
+label.textContent="Pregunta de seguridad "+i;
+
+const select=document.createElement("select");
+select.required=true;
+select.id=prefix+"Question"+i;
+
+const initial=document.createElement("option");
+initial.value="";
+initial.textContent="Selecciona una pregunta";
+select.appendChild(initial);
+
+securityOptions.forEach(q=>{
+const o=document.createElement("option");
+o.value=q;
+o.textContent=q;
+select.appendChild(o);
+});
+
+const answerLabel=document.createElement("label");
+answerLabel.style.marginTop="10px";
+answerLabel.textContent="Tu respuesta";
+
+const answer=document.createElement("input");
+answer.required=true;
+answer.maxLength=150;
+answer.id=prefix+"Answer"+i;
+answer.placeholder="Escribe tu respuesta";
+
+const hint=document.createElement("p");
+hint.className="question-note";
+hint.textContent="Utiliza una respuesta que puedas recordar. No compartas esta información.";
+
+box.append(label,select,answerLabel,answer,hint);
+$(target).appendChild(box);
+}
+}
+
+renderQuestionFields("activationQuestions","act");
+
+// ==================================================
+// PASO 1: BUSCAR REGISTRO DE ACCIONISTA
+// USA ggc-accionistas-seguridad
+// ==================================================
+$("validateActivationForm").addEventListener("submit",async e=>{
+e.preventDefault();
+
+busy("validateActivationButton",true,"BUSCAR MI REGISTRO");
+$("activationMessage").innerHTML="";
+
+try{
+const correo=$("activationEmail").value.trim().toLowerCase();
+const folio=$("activationFolio").value.trim().toUpperCase();
+
+const d=await apiSeguridad("buscar_registro_activacion",{
+correo,
+folio_accionista:folio
+});
+
+if(!d.encontrado||!d.puede_activar||!d.accionista){
+throw new Error(d.mensaje||"No fue posible validar tu registro.");
+}
+
+activationShareholder=d.accionista;
+
+$("activationWelcome").textContent=
+"Bienvenido, "+activationShareholder.nombre_completo+
+". Tu registro fue validado. Ahora configura tu cuenta.";
+
+$("activationStep1").classList.add("hidden");
+$("activationStep2").classList.remove("hidden");
+
+$("activationMessage").innerHTML="";
+}catch(err){
+message("activationMessage",err.message);
+}finally{
+busy("validateActivationButton",false,"BUSCAR MI REGISTRO");
+}
+});
+
+// ==================================================
+// PASO 2: ACTIVAR CUENTA
+// USA ggc-accionistas-seguridad
+// ==================================================
+$("finishActivationForm").addEventListener("submit",async e=>{
+e.preventDefault();
+
+if(!activationShareholder){
+message("activationMessage","Primero debes validar tu registro.");
+return;
+}
+
+const password=$("newActivationPassword").value;
+
+if(password.length<8){
+message("activationMessage","La contraseña debe tener al menos 8 caracteres.");
+return;
+}
+
+if(password!==$("confirmActivationPassword").value){
+message("activationMessage","Las contraseñas no coinciden.");
+return;
+}
+
+const preguntas=[];
+const respuestas=[];
+
+for(let i=1;i<=3;i++){
+const pregunta=$("actQuestion"+i).value;
+const respuesta=$("actAnswer"+i).value.trim();
+
+if(!pregunta||!respuesta){
+message("activationMessage","Completa las tres preguntas y sus respuestas.");
+return;
+}
+
+if(preguntas.includes(pregunta)){
+message("activationMessage","Selecciona tres preguntas diferentes.");
+return;
+}
+
+preguntas.push(pregunta);
+respuestas.push(respuesta);
+}
+
+busy("finishActivationButton",true,"ACTIVANDO CUENTA");
+
+try{
+await apiSeguridad("activar_cuenta",{
+correo:activationShareholder.correo_generado,
+folio_accionista:activationShareholder.folio_accionista,
+password,
+pregunta_1:preguntas[0],
+pregunta_2:preguntas[1],
+pregunta_3:preguntas[2],
+respuesta_1:respuestas[0],
+respuesta_2:respuestas[1],
+respuesta_3:respuestas[2]
+});
+
+activationShareholder=null;
+$("finishActivationForm").reset();
+$("validateActivationForm").reset();
+resetActivation();
+
+showAuth("loginView");
+message("loginMessage","¡Tu cuenta fue activada correctamente! Ya puedes iniciar sesión.","success");
+
+}catch(err){
+message("activationMessage",err.message);
+}finally{
+busy("finishActivationButton",false,"ACTIVAR MI CUENTA");
+}
+});
+
+// ==================================================
+// RECUPERACIÓN: OBTENER PREGUNTAS
+// USA ggc-accionistas-seguridad
+// ==================================================
+$("recoveryEmailForm").addEventListener("submit",async e=>{
+e.preventDefault();
+
+busy("recoverySearchButton",true,"BUSCANDO...");
+$("recoveryMessage").innerHTML="";
+
+try{
+recoveryEmailValue=$("recoveryEmail").value.trim().toLowerCase();
+
+const d=await apiSeguridad("obtener_preguntas",{
+correo:recoveryEmailValue
+});
+
+if(!Array.isArray(d.preguntas)||d.preguntas.length!==3){
+throw new Error("No fue posible recuperar las preguntas de seguridad.");
+}
+
+recoveryQuestionsList=d.preguntas;
+
+const container=$("recoveryQuestions");
+container.innerHTML="";
+
+d.preguntas.forEach((q,i)=>{
+const box=document.createElement("div");
+box.className="field";
+
+const label=document.createElement("label");
+label.textContent="Pregunta "+(i+1);
+
+const question=document.createElement("div");
+question.className="result-box";
+question.textContent=q;
+
+const answerLabel=document.createElement("label");
+answerLabel.style.marginTop="9px";
+answerLabel.textContent="Respuesta";
+
+const answer=document.createElement("input");
+answer.required=true;
+answer.maxLength=150;
+answer.id="recoveryAnswer"+i;
+answer.placeholder="Escribe tu respuesta";
+
+box.append(label,question,answerLabel,answer);
+container.appendChild(box);
+});
+
+$("recoveryStep1").classList.add("hidden");
+$("recoveryStep2").classList.remove("hidden");
+
+}catch(err){
+message("recoveryMessage",err.message);
+}finally{
+busy("recoverySearchButton",false,"CONTINUAR");
+}
+});
+
+// ==================================================
+// RECUPERACIÓN: VALIDAR Y CAMBIAR CONTRASEÑA
+// USA ggc-accionistas-seguridad
+// ==================================================
+$("recoveryQuestionsForm").addEventListener("submit",async e=>{
+e.preventDefault();
+
+const password=$("recoveryNewPassword").value;
+const confirmation=$("recoveryConfirmPassword").value;
+
+if(password.length<8){
+message("recoveryMessage","La contraseña debe tener al menos 8 caracteres.");
+return;
+}
+
+if(password!==confirmation){
+message("recoveryMessage","Las contraseñas no coinciden.");
+return;
+}
+
+const respuestas=[0,1,2].map(i=>
+$("recoveryAnswer"+i).value.trim()
+);
+
+if(respuestas.some(x=>!x)){
+message("recoveryMessage","Contesta las tres preguntas de seguridad.");
+return;
+}
+
+busy("saveRecoveryButton",true,"VALIDANDO Y GUARDANDO...");
+
+try{
+await apiSeguridad("recuperar_contrasena",{
+correo:recoveryEmailValue,
+nueva_contrasena:password,
+respuesta_1:respuestas[0],
+respuesta_2:respuestas[1],
+respuesta_3:respuestas[2]
+});
+
+resetRecovery();
+showAuth("loginView");
+
+message("loginMessage","Tu contraseña fue actualizada correctamente. Ya puedes iniciar sesión.","success");
+
+}catch(err){
+message("recoveryMessage",err.message);
+}finally{
+busy("saveRecoveryButton",false,"VALIDAR Y CAMBIAR CONTRASEÑA");
+}
+});
+
+// ==================================================
+// INICIO DE SESIÓN
+// USA SUPABASE AUTH Y ggc-accionistas
+// ==================================================
+$("loginForm").addEventListener("submit",async e=>{
+e.preventDefault();
+
+busy("loginButton",true,"VERIFICANDO...");
+$("loginMessage").innerHTML="";
+
+try{
+const {data,error}=await sb.auth.signInWithPassword({
+email:$("loginEmail").value.trim(),
+password:$("loginPassword").value
+});
+
+if(error)throw error;
+
+const result=await api("mi_perfil");
+
+if(!result.accionista){
+throw new Error("No se encontró el perfil de accionista vinculado.");
+}
+
+currentShareholder=result.accionista;
+openPortal();
+
+}catch(err){
+await sb.auth.signOut();
+message("loginMessage",err.message);
+}finally{
+busy("loginButton",false,"INICIAR SESIÓN");
+}
+});
+
+// ==================================================
+// ABRIR PORTAL
+// ==================================================
+const pageTitles={
+home:"Mi resumen",
+profile:"Mi perfil",
+folios:"Mis folios de acciones",
+history:"Historial de movimientos"
+};
+
+function openPortal(){
+$("authScreen").classList.add("hidden");
+$("portal").classList.remove("hidden");
+
+$("homeName").textContent=
+"Bienvenido, "+(currentShareholder.nombre_completo||"Accionista");
+
+$("homeFolio").textContent=
+"Folio: "+(currentShareholder.folio_accionista||"—");
+
+$("profileName").textContent=currentShareholder.nombre_completo||"—";
+$("profileEmail").textContent=currentShareholder.correo_generado||"—";
+$("profileFolio").textContent=currentShareholder.folio_accionista||"—";
+
+$("profileDate").textContent=
+currentShareholder.fecha_registro
+?new Date(currentShareholder.fecha_registro).toLocaleDateString("es-MX")
+:"—";
+
+loadDashboard();
+}
+
+// ==================================================
+// NAVEGACIÓN
+// ==================================================
+function navigate(page){
+document.querySelectorAll("#portal .page").forEach(x=>
+x.classList.remove("active")
+);
+
+$("page-"+page).classList.add("active");
+
+document.querySelectorAll(".nav-btn[data-page]").forEach(x=>
+x.classList.toggle("active",x.dataset.page===page)
+);
+
+$("sectionTitle").textContent=pageTitles[page]||"Mi portal";
+$("sidebar").classList.remove("open");
+
+if(page==="folios")loadFolios();
+if(page==="history")loadHistory();
+}
+
+document.querySelectorAll(".nav-btn[data-page]").forEach(b=>{
+b.onclick=()=>navigate(b.dataset.page);
+});
+
+$("menuToggle").onclick=()=>
+$("sidebar").classList.toggle("open");
+
+// ==================================================
+// RESUMEN DEL ACCIONISTA
+// USA ggc-accionistas
+// ==================================================
+async function loadDashboard(){
+$("recentMovements").textContent="Cargando información...";
+
+try{
+const [profileResult,sharesResult,historyResult]=await Promise.all([
+api("mi_perfil"),
+api("mis_acciones"),
+api("mi_historial")
+]);
+
+if(profileResult.accionista){
+currentShareholder=profileResult.accionista;
+
+$("homeName").textContent=
+"Bienvenido, "+(currentShareholder.nombre_completo||"Accionista");
+
+$("homeFolio").textContent=
+"Folio: "+(currentShareholder.folio_accionista||"—");
+
+$("profileName").textContent=currentShareholder.nombre_completo||"—";
+$("profileEmail").textContent=currentShareholder.correo_generado||"—";
+$("profileFolio").textContent=currentShareholder.folio_accionista||"—";
+}
+
+const acciones=sharesResult.acciones||[];
+const historial=historyResult.historial||[];
+
+$("totalShares").textContent=
+Number(profileResult.cantidad_acciones??acciones.length).toLocaleString("es-MX");
+
+$("totalFolios").textContent=
+Number(acciones.length).toLocaleString("es-MX");
+
+$("totalMovements").textContent=
+Number(historial.length).toLocaleString("es-MX");
+
+const recientes=historial.slice(0,5);
+
+$("recentMovements").innerHTML=recientes.length
+?recientes.map(m=>`
+<div class="profile-line">
+<span>${safe(m.fecha_movimiento?new Date(m.fecha_movimiento).toLocaleString("es-MX"):"—")} · ${safe(m.tipo_movimiento||"Movimiento")}</span>
+<b>${Number(m.cantidad||0).toLocaleString("es-MX")}</b>
+</div>
+`).join("")
+:'<div class="empty">Todavía no tienes movimientos registrados.</div>';
+
+}catch(e){
+$("recentMovements").textContent=e.message;
+}
+}
+
+// ==================================================
+// FOLIOS INDIVIDUALES
+// USA ggc-accionistas
+// ==================================================
+async function loadFolios(){
+$("foliosTable").innerHTML=
+'<tr><td colspan="4" class="empty">Consultando folios...</td></tr>';
+
+try{
+const d=await api("mis_acciones");
+const list=d.acciones||[];
+
+$("foliosTable").innerHTML=list.length
+?list.map((x,i)=>`
+<tr>
+<td>${i+1}</td>
+<td><b>${safe(x.folio_accionario||"—")}</b></td>
+<td>${safe(x.fecha_asignacion?new Date(x.fecha_asignacion).toLocaleString("es-MX"):"—")}</td>
+<td><span class="badge">${safe(x.estado||"Asignada")}</span></td>
+</tr>
+`).join("")
+:'<tr><td colspan="4" class="empty">Aún no tienes acciones asignadas.</td></tr>';
+
+}catch(e){
+$("foliosTable").innerHTML=
+'<tr><td colspan="4" class="empty">'+safe(e.message)+'</td></tr>';
+}
+}
+
+$("refreshFolios").onclick=loadFolios;
+
+// ==================================================
+// HISTORIAL PERSONAL
+// USA ggc-accionistas
+// ==================================================
+async function loadHistory(){
+$("historyTable").innerHTML=
+'<tr><td colspan="4" class="empty">Cargando...</td></tr>';
+
+try{
+const d=await api("mi_historial");
+const list=d.historial||[];
+
+$("historyTable").innerHTML=list.length
+?list.map(m=>`
+<tr>
+<td>${safe(m.fecha_movimiento?new Date(m.fecha_movimiento).toLocaleString("es-MX"):"—")}</td>
+<td>${safe(m.tipo_movimiento||"—")}</td>
+<td>${Number(m.cantidad||0).toLocaleString("es-MX")}</td>
+<td>${safe(m.descripcion||"—")}</td>
+</tr>
+`).join("")
+:'<tr><td colspan="4" class="empty">No tienes movimientos registrados.</td></tr>';
+
+}catch(e){
+$("historyTable").innerHTML=
+'<tr><td colspan="4" class="empty">'+safe(e.message)+'</td></tr>';
+}
+}
+
+// ==================================================
+// CERRAR SESIÓN
+// ==================================================
+$("logoutButton").onclick=async()=>{
+await sb.auth.signOut();
+
+currentShareholder=null;
+
+$("portal").classList.add("hidden");
+$("authScreen").classList.remove("hidden");
+
+showAuth("loginView");
+$("loginForm").reset();
+
+toast("Sesión cerrada correctamente.");
+};
+
+// ==================================================
+// RESTAURAR SESIÓN
+// ==================================================
+async function restoreSession(){
+try{
+const {data,error}=await sb.auth.getSession();
+
+if(error)throw error;
+
+if(data.session){
+const d=await api("mi_perfil");
+
+if(!d.accionista){
+throw new Error("Perfil no encontrado.");
+}
+
+currentShareholder=d.accionista;
+openPortal();
+}
+}catch(e){
+await sb.auth.signOut();
+console.error("Sesión no restaurada:",e.message);
+}
+}
+
+restoreSession();
+
+</script>
+</body>
+</html>
