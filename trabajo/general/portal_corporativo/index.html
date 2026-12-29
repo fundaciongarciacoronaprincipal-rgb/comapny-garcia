@@ -141,7 +141,6 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #175b8812}
 }
 .drawer-item:hover{background:#e4edf5}
 .drawer-item.active{background:var(--navy);color:white}
-footer{text-align:center;padding:27px 12px;color:#8995a2;font-size:10px}
 
 /* SOPORTE TECNICO */
 .support-card{max-width:680px;margin:0 auto;padding:0;overflow:hidden}
@@ -185,6 +184,8 @@ footer{text-align:center;padding:27px 12px;color:#8995a2;font-size:10px}
  border-top:1px solid #e8edf2;font-size:11px;color:#788695;line-height:1.8
 }
 .support-foot strong{color:var(--navy)}
+footer{text-align:center;padding:27px 12px;color:#8995a2;font-size:10px}
+
 @media(max-width:720px){
  .login-layout{grid-template-columns:1fr}
  .welcome{padding:25px;min-height:230px}
@@ -262,12 +263,12 @@ footer{text-align:center;padding:27px 12px;color:#8995a2;font-size:10px}
  <div class="form-head">
   <div class="eyebrow">Primer acceso</div>
   <h2>Activa tu cuenta corporativa</h2>
-  <p class="sub">Valida tu registro con tu folio de seguimiento y tu identificador de trabajador.</p>
+  <p class="sub">Valida tu registro con tu folio de seguimiento y tu número de trabajador.</p>
  </div>
  <label>Folio de seguimiento (20 caracteres)</label>
  <input id="activationFolio" maxlength="20" placeholder="GGCXXXXXXXXXXXXXXXXX">
- <label>Número de trabajador o correo corporativo</label>
- <input id="activationId" placeholder="Número o correo institucional">
+ <label>Número de trabajador (10 dígitos)</label>
+ <input id="activationId" maxlength="10" inputmode="numeric" placeholder="Escribe tus 10 dígitos">
  <div class="actions">
   <button id="checkActivation" class="btn primary">Validar registro →</button>
   <button class="btn light backLogin">Regresar</button>
@@ -367,7 +368,7 @@ footer{text-align:center;padding:27px 12px;color:#8995a2;font-size:10px}
  </div>
 </section>
 
-<!-- SOPORTE TÉCNICO INTEGRADO -->
+<!-- SOPORTE TÉCNICO -->
 <section id="supportView" class="card support-card hidden">
  <div class="support-header">
   <img class="support-logo"
@@ -445,7 +446,7 @@ footer{text-align:center;padding:27px 12px;color:#8995a2;font-size:10px}
 "use strict";
 
 // ==========================================
-// CONFIGURACIÓN
+// CONFIGURACIÓN SUPABASE
 // ==========================================
 const SUPABASE_URL = "https://ivzvtquprndajglezrgf.supabase.co";
 const SUPABASE_KEY = "sb_publishable_YAsSsAsQvoirMY_TqVi65w_V8SJ3gyt";
@@ -507,7 +508,10 @@ function showLoginError(text){
 async function publicAPI(action,data={}){
  const response = await fetch(API_URL,{
   method:"POST",
-  headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY},
+  headers:{
+   "Content-Type":"application/json",
+   "apikey":SUPABASE_KEY
+  },
   body:JSON.stringify({action,...data})
  });
  const out = await response.json();
@@ -516,6 +520,7 @@ async function publicAPI(action,data={}){
  }
  return out;
 }
+
 async function privateAPI(action,data={}){
  const {data:s} = await sb.auth.getSession();
  if(!s.session) throw new Error("Tu sesión expiró. Inicia sesión nuevamente.");
@@ -591,7 +596,7 @@ document.querySelectorAll(".backLogin").forEach(b=>{
 });
 
 // ==========================================
-// VALIDAR PRIMER ACCESO
+// VALIDAR PRIMER ACCESO - CORREGIDO
 // ==========================================
 $("checkActivation").onclick=async()=>{
  const b=$("checkActivation");
@@ -599,52 +604,101 @@ $("checkActivation").onclick=async()=>{
  activationValidated=false;
  hideNotice("activationMsg");
  hide("activationPasswordBox");
+
  try{
   const folio=$("activationFolio").value.trim().toUpperCase();
-  const identifier=$("activationId").value.trim();
+  const numero=$("activationId").value.trim();
+
   if(!/^GGC[A-Z0-9]{17}$/.test(folio)){
    throw new Error("El folio debe contener 20 caracteres y comenzar con GGC.");
   }
-  if(!identifier) throw new Error("Escribe tu número de trabajador o correo corporativo.");
-  await publicAPI("check_activation",{folio_seguimiento:folio,identificador:identifier});
+
+  if(!/^\d{10}$/.test(numero)){
+   throw new Error("El número de trabajador debe contener exactamente 10 dígitos.");
+  }
+
+  // CAMBIO: ahora se envía numero_trabajador
+  await publicAPI("check_activation",{
+   numero_trabajador:numero,
+   folio_seguimiento:folio
+  });
+
   activationValidated=true;
+
   show("activationPasswordBox");
-  notice("activationMsg","Registro validado correctamente. Crea tu contraseña para activar tu cuenta.","success");
+
+  notice(
+   "activationMsg",
+   "Registro validado correctamente. Crea tu contraseña para activar tu cuenta.",
+   "success"
+  );
   showNotice("activationMsg");
+
  }catch(e){
   notice("activationMsg",e.message,"error");
   showNotice("activationMsg");
- }finally{b.disabled=false;}
+ }finally{
+  b.disabled=false;
+ }
 };
 
 // ==========================================
-// ACTIVAR CUENTA
+// ACTIVAR CUENTA - CORREGIDO
 // ==========================================
 $("activateBtn").onclick=async()=>{
  const b=$("activateBtn");
  b.disabled=true;
+
  try{
-  if(!activationValidated) throw new Error("Primero valida tu registro.");
+  if(!activationValidated){
+   throw new Error("Primero valida tu registro.");
+  }
+
+  const numero=$("activationId").value.trim();
+  const folio=$("activationFolio").value.trim().toUpperCase();
   const password=$("newPassword").value;
   const confirmation=$("confirmPassword").value;
-  if(!validPassword(password)) throw new Error("La contraseña debe tener al menos 10 caracteres.");
-  if(password!==confirmation) throw new Error("Las contraseñas no coinciden.");
+
+  if(!/^\d{10}$/.test(numero)){
+   throw new Error("El número de trabajador debe contener 10 dígitos.");
+  }
+
+  if(!validPassword(password)){
+   throw new Error("La contraseña debe tener al menos 10 caracteres.");
+  }
+
+  if(password!==confirmation){
+   throw new Error("Las contraseñas no coinciden.");
+  }
+
+  // CAMBIO: se utiliza numero_trabajador en lugar de identificador
   await publicAPI("activate",{
-   folio_seguimiento:$("activationFolio").value.trim().toUpperCase(),
-   identificador:$("activationId").value.trim(),
-   password,
+   numero_trabajador:numero,
+   folio_seguimiento:folio,
+   password:password,
    confirm_password:confirmation
   });
-  notice("activationMsg","FELICIDADES, YA ERES MIEMBRO DE GRUPO GARCÍA CORONA. Tu cuenta ha sido activada. Ahora puedes iniciar sesión.","success");
+
+  notice(
+   "activationMsg",
+   "¡FELICIDADES! YA ERES MIEMBRO DE GRUPO GARCÍA CORONA. Tu cuenta ha sido activada. Ahora puedes iniciar sesión.",
+   "success"
+  );
+
   showNotice("activationMsg");
   hide("activationPasswordBox");
+
   $("password").value=password;
-  $("identifier").value=$("activationId").value.trim();
+  $("identifier").value=numero;
+
   activationValidated=false;
+
  }catch(e){
   notice("activationMsg",e.message,"error");
   showNotice("activationMsg");
- }finally{b.disabled=false;}
+ }finally{
+  b.disabled=false;
+ }
 };
 
 // ==========================================
@@ -653,13 +707,20 @@ $("activateBtn").onclick=async()=>{
 $("requestWhatsapp").onclick=()=>{
  const name=$("forgotName").value.trim();
  const number=$("forgotNumber").value.trim();
+
  if(!name||!/^\d{10}$/.test(number)){
   notice("forgotMsg","Escribe tu nombre y un número de trabajador válido de 10 dígitos.","error");
   showNotice("forgotMsg");
   return;
  }
+
  const text=`¡Hola! soy ${name} y mi numero de trabajador es ${number}, me comunico desde el portal corporativo por el motivo de perdida de contraseña y queria pedirle un codigo de verificacion para poder realizar mi cambio de contraseña.`;
- window.open("https://wa.me/525537186669?text="+encodeURIComponent(text),"_blank");
+
+ window.open(
+  "https://wa.me/525537186669?text="+encodeURIComponent(text),
+  "_blank"
+ );
+
  notice("forgotMsg","Se abrió WhatsApp para solicitar tu código. Cuando el administrador te lo proporcione, ingrésalo en el apartado de cambio de contraseña.","success");
  showNotice("forgotMsg");
 };
@@ -671,27 +732,49 @@ $("resetBtn").onclick=async()=>{
  const b=$("resetBtn");
  b.disabled=true;
  hideNotice("forgotMsg");
+
  try{
   const number=$("resetNumber").value.trim();
   const code=$("resetCode").value.trim();
   const password=$("resetPassword").value;
   const confirmation=$("resetConfirm").value;
-  if(!/^\d{10}$/.test(number)) throw new Error("El número de trabajador debe tener 10 dígitos.");
-  if(!/^\d{6}$/.test(code)) throw new Error("El código debe contener 6 dígitos.");
-  if(!validPassword(password)) throw new Error("La contraseña debe tener al menos 10 caracteres.");
-  if(password!==confirmation) throw new Error("Las contraseñas no coinciden.");
+
+  if(!/^\d{10}$/.test(number)){
+   throw new Error("El número de trabajador debe tener 10 dígitos.");
+  }
+
+  if(!/^\d{6}$/.test(code)){
+   throw new Error("El código debe contener 6 dígitos.");
+  }
+
+  if(!validPassword(password)){
+   throw new Error("La contraseña debe tener al menos 10 caracteres.");
+  }
+
+  if(password!==confirmation){
+   throw new Error("Las contraseñas no coinciden.");
+  }
+
   await publicAPI("reset_password",{
-   numero_trabajador:number,codigo:code,password,confirm_password:confirmation
+   numero_trabajador:number,
+   codigo:code,
+   password,
+   confirm_password:confirmation
   });
+
   notice("forgotMsg","Tu contraseña se actualizó correctamente. Ya puedes iniciar sesión.","success");
   showNotice("forgotMsg");
+
   $("resetCode").value="";
   $("resetPassword").value="";
   $("resetConfirm").value="";
+
  }catch(e){
   notice("forgotMsg",e.message,"error");
   showNotice("forgotMsg");
- }finally{b.disabled=false;}
+ }finally{
+  b.disabled=false;
+ }
 };
 
 // ==========================================
@@ -699,11 +782,17 @@ $("resetBtn").onclick=async()=>{
 // ==========================================
 async function loadProfile(){
  const {data:{user},error:userError}=await sb.auth.getUser();
- if(userError||!user) throw new Error("No se pudo verificar tu sesión.");
+
+ if(userError||!user){
+  throw new Error("No se pudo verificar tu sesión.");
+ }
+
  const {data,error}=await sb.from("trabajadores")
   .select("*,empresas(nombre),areas(nombre)")
   .eq("id",user.id).single();
+
  if(error) throw error;
+
  $("photoName").textContent=data.nombre_completo||"Trabajador";
  $("pNombre").textContent=data.nombre_completo||"—";
  $("pPersonal").textContent=data.correo_personal||"—";
@@ -715,10 +804,16 @@ async function loadProfile(){
  $("pCorreo").textContent=data.correo_corporativo||user.email||"—";
  $("pExpediente").textContent=data.folio_expediente||"—";
  $("pFolio").textContent=data.folio_seguimiento||"—";
+
  $("pFecha").textContent=data.fecha_registro
-  ?new Date(data.fecha_registro).toLocaleDateString("es-MX"):"—";
+  ?new Date(data.fecha_registro).toLocaleDateString("es-MX")
+  :"—";
+
  if(data.foto_perfil_path){
-  const {data:publicData}=sb.storage.from("fotos-perfil-trabajadores").getPublicUrl(data.foto_perfil_path);
+  const {data:publicData}=sb.storage
+   .from("fotos-perfil-trabajadores")
+   .getPublicUrl(data.foto_perfil_path);
+
   $("avatar").src=publicData.publicUrl;
  }else{
   $("avatar").src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png";
@@ -728,29 +823,47 @@ async function loadProfile(){
 // ==========================================
 // CAMBIAR FOTOGRAFÍA
 // ==========================================
-$("choosePhoto").onclick=()=>{$("photoInput").click();};
+$("choosePhoto").onclick=()=>{
+ $("photoInput").click();
+};
+
 $("photoInput").onchange=async()=>{
  const file=$("photoInput").files[0];
  if(!file)return;
+
  const b=$("choosePhoto");
  b.disabled=true;
  hideNotice("photoMsg");
+
  try{
   if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
    throw new Error("Solo se permiten imágenes JPG, PNG o WEBP.");
   }
-  if(file.size>5*1024*1024) throw new Error("La imagen no debe superar 5 MB.");
+
+  if(file.size>5*1024*1024){
+   throw new Error("La imagen no debe superar 5 MB.");
+  }
+
   const {data:{user}}=await sb.auth.getUser();
-  if(!user) throw new Error("Inicia sesión nuevamente.");
-  const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+  if(!user)throw new Error("Inicia sesión nuevamente.");
+
+  const ext=file.type==="image/png"?"png":
+   file.type==="image/webp"?"webp":"jpg";
+
   const path=`${user.id}/perfil.${ext}`;
-  const {error:uploadError}=await sb.storage.from("fotos-perfil-trabajadores")
+
+  const {error:uploadError}=await sb.storage
+   .from("fotos-perfil-trabajadores")
    .upload(path,file,{upsert:true,contentType:file.type});
+
   if(uploadError)throw uploadError;
+
   await privateAPI("set_photo",{path});
   await loadProfile();
+
   notice("photoMsg","Fotografía actualizada correctamente.","success");
   showNotice("photoMsg");
+
  }catch(e){
   notice("photoMsg",e.message,"error");
   showNotice("photoMsg");
@@ -765,21 +878,31 @@ $("photoInput").onchange=async()=>{
 // ==========================================
 $("deletePhoto").onclick=async()=>{
  if(!confirm("¿Deseas eliminar tu fotografía de perfil?"))return;
+
  try{
   const {data:{user}}=await sb.auth.getUser();
   if(!user)throw new Error("Inicia sesión nuevamente.");
+
   const {data,error}=await sb.from("trabajadores")
-   .select("foto_perfil_path").eq("id",user.id).single();
+   .select("foto_perfil_path")
+   .eq("id",user.id).single();
+
   if(error)throw error;
+
   if(data?.foto_perfil_path){
-   const {error:removeError}=await sb.storage.from("fotos-perfil-trabajadores")
+   const {error:removeError}=await sb.storage
+    .from("fotos-perfil-trabajadores")
     .remove([data.foto_perfil_path]);
+
    if(removeError)throw removeError;
   }
+
   await privateAPI("set_photo",{path:null});
   await loadProfile();
+
   notice("photoMsg","Fotografía eliminada.","success");
   showNotice("photoMsg");
+
  }catch(e){
   notice("photoMsg",e.message,"error");
   showNotice("photoMsg");
@@ -789,12 +912,19 @@ $("deletePhoto").onclick=async()=>{
 // ==========================================
 // MENÚ CORPORATIVO
 // ==========================================
-$("menuBtn").onclick=()=>show("drawer");
-$("closeMenu").onclick=()=>hide("drawer");
+$("menuBtn").onclick=()=>{
+ show("drawer");
+};
+
+$("closeMenu").onclick=()=>{
+ hide("drawer");
+};
+
 $("goProfile").onclick=()=>{
  hide("drawer");
  showView("profileView");
 };
+
 $("goSupport").onclick=()=>{
  hide("drawer");
  showView("supportView");
@@ -805,9 +935,15 @@ $("goSupport").onclick=()=>{
 // ==========================================
 async function logout(){
  const {error}=await sb.auth.signOut();
- if(error){alert("No se pudo cerrar la sesión: "+error.message);return;}
+
+ if(error){
+  alert("No se pudo cerrar la sesión: "+error.message);
+  return;
+ }
+
  location.reload();
 }
+
 $("profileLogout").onclick=logout;
 $("drawerLogout").onclick=logout;
 
@@ -816,6 +952,7 @@ $("drawerLogout").onclick=logout;
 // ==========================================
 (async()=>{
  const {data:{session}}=await sb.auth.getSession();
+
  if(session){
   try{
    await loadProfile();
