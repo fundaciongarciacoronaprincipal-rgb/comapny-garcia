@@ -1,0 +1,891 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>Administración Accionaria | Grupo García Corona</title>
+<link rel="icon" href="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+--navy:#102b46;--blue:#175b88;--gold:#c99a32;--bg:#f3f6fa;
+--white:#fff;--text:#263445;--muted:#758397;--border:#e3e9f0;
+--green:#16845b;--red:#c43d46;--shadow:0 12px 35px rgba(16,43,70,.09)
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(135deg,#102b46,#175b88)}
+.login-card{width:100%;max-width:430px;background:#fff;padding:38px;border-radius:22px;box-shadow:0 25px 70px rgba(0,0,0,.2)}
+.login-logo{display:block;width:100px;height:100px;object-fit:contain;margin:0 auto 18px}
+.login-card h1{color:var(--navy);text-align:center;font-size:23px;margin:0 0 7px}
+.login-card .subtitle{text-align:center;color:var(--muted);font-size:13px;margin-bottom:28px}
+.field{margin-bottom:17px}
+.field label{display:block;font-weight:650;font-size:13px;margin-bottom:8px}
+.field input,.field select{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:10px;outline:none;background:#fff}
+.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,91,136,.1)}
+.btn{border:0;border-radius:10px;padding:12px 17px;font-weight:700;transition:.2s}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn-primary{background:var(--blue);color:white}
+.btn-gold{background:var(--gold);color:#172b40}
+.btn-danger{background:#fff0f0;color:var(--red)}
+.btn-success{background:#e8f7ef;color:var(--green)}
+.btn-light{background:#edf2f7;color:var(--navy)}
+.btn-block{width:100%}
+.login-error{color:var(--red);font-size:13px;margin-top:13px;text-align:center}
+.app{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:255px;background:var(--navy);color:#fff;padding:22px 15px;z-index:20;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 24px;border-bottom:1px solid rgba(255,255,255,.13)}
+.brand img{width:47px;height:47px;object-fit:contain;background:white;border-radius:10px;padding:4px}
+.brand strong{display:block;font-size:13px;line-height:1.4}
+.brand small{color:#c7d4df;font-size:10px}
+.nav-title{margin:25px 10px 10px;color:#9db1c3;font-size:10px;font-weight:800;letter-spacing:1.2px}
+.nav-btn{width:100%;border:0;color:#dce7ef;background:transparent;text-align:left;padding:13px 12px;border-radius:9px;margin:3px 0;font-size:13px;display:flex;align-items:center;gap:12px}
+.nav-btn:hover,.nav-btn.active{background:rgba(255,255,255,.12);color:#fff}
+.nav-icon{width:20px;text-align:center;font-size:17px}
+.sidebar-bottom{margin-top:35px;padding:15px 8px;border-top:1px solid rgba(255,255,255,.13)}
+.sidebar-bottom small{color:#a9bdce;font-size:11px}
+.logout-btn{width:100%;margin-top:12px;padding:11px;color:white;border:1px solid rgba(255,255,255,.2);border-radius:9px;background:rgba(255,255,255,.08)}
+.main{margin-left:255px;min-height:100vh}
+.topbar{height:72px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:10}
+.topbar-title{font-weight:800;color:var(--navy);font-size:16px}
+.admin-info{display:flex;align-items:center;gap:11px}
+.admin-avatar{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;color:white;background:var(--blue);font-weight:800}
+.admin-info small{display:block;color:var(--muted);font-size:11px}
+.admin-info strong{font-size:12px}
+.content{padding:28px 30px;max-width:1500px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:23px}
+.page-heading h1{margin:0;color:var(--navy);font-size:25px}
+.page-heading p{margin:7px 0 0;color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-bottom:24px}
+.stat-card{background:#fff;border:1px solid var(--border);border-radius:15px;padding:20px;box-shadow:0 4px 15px rgba(16,43,70,.03)}
+.stat-top{display:flex;justify-content:space-between;align-items:center}
+.stat-label{font-size:12px;color:var(--muted);font-weight:650}
+.stat-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#edf4fa;font-size:18px}
+.stat-value{font-size:29px;font-weight:850;color:var(--navy);margin-top:13px}
+.stat-foot{font-size:11px;color:var(--muted);margin-top:5px}
+.panel{background:#fff;border:1px solid var(--border);border-radius:15px;padding:22px;margin-bottom:20px;box-shadow:0 4px 15px rgba(16,43,70,.03)}
+.panel h3{margin:0 0 17px;color:var(--navy);font-size:16px}
+.panel p.help{font-size:12px;color:var(--muted);margin-top:-8px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 17px}
+.form-grid .full{grid-column:1/-1}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th{background:#f6f8fb;color:#64758a;text-align:left;font-size:11px;padding:13px 12px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+td{padding:14px 12px;border-bottom:1px solid var(--border);font-size:12px}
+tbody tr:hover{background:#fafcfe}
+.badge{display:inline-block;padding:5px 9px;border-radius:30px;font-size:10px;font-weight:800}
+.badge-green{background:#e6f6ed;color:#16754e}
+.badge-red{background:#ffeded;color:#b52e3a}
+.badge-gold{background:#fff4d9;color:#946c16}
+.badge-blue{background:#e8f2fa;color:#175b88}
+.empty{text-align:center;color:var(--muted);padding:28px}
+.notice{padding:13px 15px;border-radius:10px;font-size:12px;margin:12px 0;background:#edf5fb;color:#175b88}
+.notice.warning{background:#fff5df;color:#866217}
+.result{margin-top:15px;padding:15px;border-radius:10px;background:#eaf7ef;color:#17643f;font-size:13px;overflow-wrap:anywhere}
+.result.error{background:#fff0f0;color:#b52e3a}
+.search-input{max-width:300px;width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:9px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.mobile-menu{display:none;border:0;background:none;font-size:23px;color:var(--navy)}
+.welcome{background:linear-gradient(115deg,#102b46,#175b88);color:white;border-radius:17px;padding:27px 30px;margin-bottom:22px;overflow:hidden;position:relative}
+.welcome h2{font-size:23px;margin:0 0 7px}
+.welcome p{color:#d5e2ed;font-size:13px;margin:0}
+.welcome:after{content:"GGC";position:absolute;right:30px;top:0;font-size:75px;font-weight:900;color:rgba(255,255,255,.07)}
+.loading{text-align:center;color:var(--muted);padding:20px}
+.modal-overlay{position:fixed;inset:0;background:rgba(5,19,33,.65);z-index:100;display:grid;place-items:center;padding:20px}
+.modal{width:100%;max-width:480px;background:#fff;border-radius:17px;padding:25px;box-shadow:var(--shadow)}
+.modal h3{color:var(--navy);margin:0 0 8px}
+.modal p{color:var(--muted);font-size:13px;line-height:1.6}
+.modal select{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.toast{position:fixed;right:22px;bottom:22px;z-index:200;background:var(--navy);color:#fff;padding:14px 18px;border-radius:10px;box-shadow:var(--shadow);font-size:13px;max-width:360px}
+.folio-list{border:1px solid var(--border);border-radius:11px;max-height:430px;overflow:auto;margin-top:14px}
+.folio-row{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--border);font-size:13px}
+.folio-row:last-child{border-bottom:0}
+.folio-row:hover{background:#f6f9fc}
+.folio-row input{width:17px;height:17px;accent-color:var(--blue)}
+.folio-code{font-weight:750;color:var(--navy);font-family:Consolas,monospace}
+.transfer-summary{display:flex;gap:12px;flex-wrap:wrap;margin:13px 0}
+.summary-chip{background:#edf4fa;padding:10px 14px;border-radius:9px;font-size:12px;color:var(--navy)}
+.summary-chip strong{font-size:16px;margin-left:5px}
+.checkline{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--navy);font-weight:700}
+.checkline input{width:17px;height:17px;accent-color:var(--blue)}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+.sidebar{transform:translateX(-100%);transition:.25s}
+.sidebar.open{transform:translateX(0)}
+.main{margin-left:0}
+.mobile-menu{display:block}
+.topbar{padding:0 16px}
+.content{padding:20px 15px}
+.grid-2,.form-grid{grid-template-columns:1fr}
+.form-grid .full{grid-column:auto}
+.page-heading h1{font-size:21px}
+.cards{gap:10px}
+.stat-card{padding:14px}
+.stat-value{font-size:24px}
+.admin-info .admin-text{display:none}
+}
+@media(max-width:420px){
+.cards{grid-template-columns:1fr 1fr}
+.stat-card{padding:12px}
+.stat-value{font-size:21px}
+.welcome{padding:22px}
+.welcome:after{font-size:50px;right:15px}
+}
+</style>
+</head>
+
+<body>
+
+<section id="loginScreen" class="login-screen">
+<div class="login-card">
+<img class="login-logo" src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Grupo García Corona">
+<h1>Administración Accionaria</h1>
+<div class="subtitle">Grupo García Corona, S.A.S.</div>
+<form id="loginForm">
+<div class="field">
+<label>Correo electrónico</label>
+<input id="loginEmail" type="email" placeholder="Correo de administrador" required autocomplete="username">
+</div>
+<div class="field">
+<label>Contraseña</label>
+<input id="loginPassword" type="password" placeholder="Ingresa tu contraseña" required autocomplete="current-password">
+</div>
+<button id="loginButton" class="btn btn-primary btn-block" type="submit">Iniciar sesión</button>
+<div id="loginError" class="login-error"></div>
+</form>
+<p style="text-align:center;color:#8793a2;font-size:10px;margin:25px 0 0">Plataforma administrativa · Acceso autorizado</p>
+</div>
+</section>
+
+<div id="app" class="app hidden">
+<aside id="sidebar" class="sidebar">
+<div class="brand">
+<img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="GGC">
+<div><strong>GRUPO GARCÍA CORONA</strong><small>S.A.S. · Administración</small></div>
+</div>
+
+<div class="nav-title">MENÚ PRINCIPAL</div>
+<button class="nav-btn active" data-page="dashboard"><span class="nav-icon">⌂</span> Inicio</button>
+<button class="nav-btn" data-page="registro"><span class="nav-icon">＋</span> Registrar accionista</button>
+<button class="nav-btn" data-page="perfiles"><span class="nav-icon">♙</span> Perfiles de accionistas</button>
+
+<div class="nav-title">ADMINISTRACIÓN DE ACCIONES</div>
+<button class="nav-btn" data-page="alta"><span class="nav-icon">▤</span> Alta de acciones</button>
+<button class="nav-btn" data-page="asignar"><span class="nav-icon">⇄</span> Asignar acciones</button>
+<button class="nav-btn" data-page="transferir"><span class="nav-icon">⇆</span> Transferir acciones</button>
+<button class="nav-btn" data-page="historial"><span class="nav-icon">◷</span> Historial de movimientos</button>
+
+<div class="sidebar-bottom">
+<small>Sesión administrativa</small>
+<div id="sidebarAdminName" style="font-size:13px;font-weight:800;margin-top:5px">Administrador</div>
+<button class="logout-btn" onclick="logout()">↪ Cerrar sesión</button>
+</div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div style="display:flex;align-items:center;gap:12px">
+<button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+<div class="topbar-title">Portal de Administración Accionaria</div>
+</div>
+<div class="admin-info">
+<div class="admin-avatar" id="adminInitial">A</div>
+<div class="admin-text"><strong id="topAdminName">Administrador</strong><small>Administrador autorizado</small></div>
+</div>
+</header>
+
+<div class="content">
+
+<section id="page-dashboard" class="page active">
+<div class="welcome">
+<h2 id="welcomeTitle">Bienvenido</h2>
+<p>Panel de control del capital accionario de Grupo García Corona.</p>
+</div>
+<div class="page-heading">
+<div><h1>Resumen general</h1><p>Consulta el estado actual de la administración accionaria.</p></div>
+<button class="btn btn-light" onclick="loadDashboard()">↻ Actualizar</button>
+</div>
+<div class="cards">
+<div class="stat-card"><div class="stat-top"><span class="stat-label">Accionistas registrados</span><span class="stat-icon">♙</span></div><div class="stat-value" id="statShareholders">—</div><div class="stat-foot">Perfiles registrados en el sistema</div></div>
+<div class="stat-card"><div class="stat-top"><span class="stat-label">Acciones disponibles</span><span class="stat-icon">▤</span></div><div class="stat-value" id="statAvailable">—</div><div class="stat-foot">Pendientes de asignación</div></div>
+<div class="stat-card"><div class="stat-top"><span class="stat-label">Acciones asignadas</span><span class="stat-icon">◈</span></div><div class="stat-value" id="statAssigned">—</div><div class="stat-foot">Acciones en poder de accionistas</div></div>
+<div class="stat-card"><div class="stat-top"><span class="stat-label">Movimientos registrados</span><span class="stat-icon">◷</span></div><div class="stat-value" id="statMovements">—</div><div class="stat-foot">Registros del libro de movimientos</div></div>
+</div>
+<div class="panel">
+<h3>Actividad reciente</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Accionista</th><th>Movimiento</th><th>Cantidad</th><th>Fecha</th></tr></thead>
+<tbody id="dashboardActivity"><tr><td colspan="4" class="empty">Cargando actividad...</td></tr></tbody>
+</table></div>
+</div>
+</section>
+
+<section id="page-registro" class="page">
+<div class="page-heading"><div><h1>Registrar accionista</h1><p>Genera un nuevo perfil dentro del sistema accionario.</p></div></div>
+<div class="panel" style="max-width:760px">
+<h3>Información del nuevo accionista</h3>
+<p class="help">Completa los datos para registrar el perfil.</p>
+<form id="registerForm">
+<div class="form-grid">
+<div class="field full"><label>Nombre completo</label><input id="regName" type="text" placeholder="Nombre y apellidos del accionista" required maxlength="150"></div>
+<div class="field full"><label>Correo electrónico de contacto (opcional)</label><input id="regEmail" type="email" placeholder="correo@ejemplo.com"></div>
+</div>
+<div class="notice">El sistema generará el correo institucional y el folio del accionista de acuerdo con la configuración del servidor.</div>
+<button id="registerButton" class="btn btn-primary" type="submit">Registrar accionista</button>
+<div id="registerResult"></div>
+</form>
+</div>
+</section>
+
+<section id="page-perfiles" class="page">
+<div class="page-heading">
+<div><h1>Perfiles de accionistas</h1><p>Consulta, administra, desactiva, reactiva o transfiere las acciones de los perfiles.</p></div>
+<button class="btn btn-light" onclick="loadProfiles()">↻ Actualizar</button>
+</div>
+<div class="panel">
+<div class="toolbar">
+<strong style="color:var(--navy)">Directorio de accionistas</strong>
+<input id="profileSearch" class="search-input" placeholder="Buscar por nombre, correo o folio..." oninput="filterProfiles()">
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Accionista</th><th>Correo institucional</th><th>Folio</th><th>Acciones</th><th>Estado</th><th>Administrar</th></tr></thead>
+<tbody id="profilesTable"><tr><td colspan="6" class="empty">Cargando perfiles...</td></tr></tbody>
+</table></div>
+</div>
+</section>
+
+<section id="page-alta" class="page">
+<div class="page-heading"><div><h1>Alta de acciones</h1><p>Registra nuevas acciones en el inventario general.</p></div></div>
+<div class="grid-2">
+<div class="panel">
+<h3>Crear nuevas acciones</h3>
+<form id="createSharesForm">
+<div class="field"><label>Cantidad de acciones</label><input id="createQuantity" type="number" min="1" max="10000" step="1" placeholder="Ej. 1000" required></div>
+<div class="field"><label>Motivo o descripción</label><input id="createDescription" type="text" placeholder="Alta inicial de acciones" maxlength="250"></div>
+<button class="btn btn-primary" id="createSharesButton" type="submit">Crear acciones</button>
+<div id="createSharesResult"></div>
+</form>
+</div>
+<div class="panel">
+<h3>Inventario de acciones</h3>
+<div style="display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--border)"><span style="font-size:13px;color:var(--muted)">Disponibles</span><strong id="stockAvailable" style="color:var(--green)">—</strong></div>
+<div style="display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--border)"><span style="font-size:13px;color:var(--muted)">Asignadas</span><strong id="stockAssigned" style="color:var(--blue)">—</strong></div>
+<div style="display:flex;justify-content:space-between;padding:13px 0"><span style="font-size:13px;color:var(--muted)">Total de acciones</span><strong id="stockTotal" style="color:var(--navy)">—</strong></div>
+<button class="btn btn-light" onclick="loadStock()">↻ Actualizar inventario</button>
+</div>
+</div>
+</section>
+
+<section id="page-asignar" class="page">
+<div class="page-heading"><div><h1>Asignar acciones</h1><p>Entrega acciones disponibles a un accionista registrado.</p></div></div>
+<div class="panel" style="max-width:700px">
+<h3>Nueva asignación</h3>
+<form id="assignForm">
+<div class="field"><label>Seleccionar accionista</label><select id="assignShareholder" required><option value="">Cargando accionistas...</option></select></div>
+<div class="field"><label>Cantidad de acciones</label><input id="assignQuantity" type="number" min="1" step="1" placeholder="Cantidad a asignar" required></div>
+<div class="field"><label>Motivo (opcional)</label><input id="assignDescription" type="text" maxlength="250" placeholder="Asignación de acciones"></div>
+<div class="notice warning">Verifica el accionista y la cantidad antes de confirmar. La asignación quedará registrada en el historial.</div>
+<button class="btn btn-primary" id="assignButton" type="submit">Confirmar asignación</button>
+<div id="assignResult"></div>
+</form>
+</div>
+</section>
+
+<section id="page-transferir" class="page">
+<div class="page-heading">
+<div><h1>Transferir acciones</h1><p>Selecciona los folios que deseas transferir entre accionistas.</p></div>
+<button class="btn btn-light" onclick="reloadTransferShares()">↻ Actualizar</button>
+</div>
+<div class="panel">
+<h3>1. Seleccionar accionistas</h3>
+<div class="grid-2">
+<div class="field">
+<label>Accionista de origen</label>
+<select id="transferOrigin" onchange="loadTransferShares()"><option value="">Selecciona el accionista que transferirá...</option></select>
+</div>
+<div class="field">
+<label>Accionista de destino</label>
+<select id="transferDestination" onchange="updateTransferSummary()"><option value="">Selecciona quién recibirá las acciones...</option></select>
+</div>
+</div>
+<div class="notice">El accionista de origen debe estar activo. El accionista de destino también debe estar activo y ser diferente al de origen.</div>
+</div>
+
+<div class="panel">
+<h3>2. Seleccionar acciones</h3>
+<div class="toolbar">
+<div><strong style="color:var(--navy)">Folios disponibles para transferir</strong><div style="font-size:11px;color:var(--muted);margin-top:5px" id="transferOriginName">Selecciona primero un accionista de origen.</div></div>
+<input id="folioSearch" class="search-input" placeholder="Buscar folio..." oninput="renderTransferFolios()">
+</div>
+<div class="transfer-summary">
+<div class="summary-chip">Total del accionista <strong id="transferTotal">0</strong></div>
+<div class="summary-chip">Seleccionadas <strong id="transferSelected">0</strong></div>
+</div>
+<div class="toolbar">
+<label class="checkline"><input type="checkbox" id="selectAllFolios" onchange="toggleAllFolios(this.checked)"> Seleccionar todos los folios visibles</label>
+<div class="actions" style="margin:0">
+<button type="button" class="btn btn-light" onclick="selectAllMatching()">Seleccionar todos</button>
+<button type="button" class="btn btn-light" onclick="clearFolioSelection()">Ninguno</button>
+</div>
+</div>
+<div id="transferFolios" class="folio-list"><div class="empty">Selecciona un accionista para consultar sus acciones.</div></div>
+<div id="transferLoadResult"></div>
+</div>
+
+<div class="panel">
+<h3>3. Confirmar transferencia</h3>
+<div class="field"><label>Motivo de la transferencia</label><input id="transferReason" type="text" maxlength="500" placeholder="Ej. Transferencia de acciones entre accionistas"></div>
+<div class="notice warning">La transferencia cambiará la titularidad de los folios seleccionados y registrará los movimientos de salida y entrada. El historial anterior se conserva.</div>
+<div class="actions"><button class="btn btn-primary" id="transferButton" onclick="submitShareTransfer()">Confirmar transferencia</button></div>
+<div id="transferResult"></div>
+</div>
+</section>
+
+<section id="page-historial" class="page">
+<div class="page-heading"><div><h1>Historial de movimientos</h1><p>Consulta los registros de asignaciones y movimientos accionarios.</p></div><button class="btn btn-light" onclick="loadHistory()">↻ Actualizar</button></div>
+<div class="panel">
+<div class="toolbar"><strong style="color:var(--navy)">Libro de movimientos</strong><input id="historySearch" class="search-input" placeholder="Buscar movimiento..." oninput="filterHistory()"></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Accionista</th><th>Tipo</th><th>Cantidad</th><th>Descripción</th><th>Fecha</th></tr></thead>
+<tbody id="historyTable"><tr><td colspan="5" class="empty">Cargando historial...</td></tr></tbody>
+</table></div>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+
+<script>
+const SUPABASE_URL="https://yntkqakxxkvrpnjindlm.supabase.co";
+const SUPABASE_KEY="sb_publishable_ybZ0x_mR7H6-NaXEwEpOjw__oNd_owr";
+const EDGE_FUNCTION="ggc-accionistas";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let currentUser=null;
+let currentAdmin=null;
+let shareholders=[];
+let historyRows=[];
+let transferActions=[];
+let selectedFolios=new Set();
+
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));
+}
+function formatNumber(value){return Number(value||0).toLocaleString("es-MX")}
+function formatDate(value){
+if(!value)return "—";
+const date=new Date(value);
+return Number.isNaN(date.getTime())?"—":date.toLocaleString("es-MX",{dateStyle:"medium",timeStyle:"short"});
+}
+function showToast(message){
+const root=document.getElementById("toastRoot");
+root.innerHTML=`<div class="toast">${escapeHTML(message)}</div>`;
+setTimeout(()=>root.innerHTML="",3500);
+}
+function setResult(id,message,error=false){
+const el=document.getElementById(id);
+if(el)el.innerHTML=`<div class="result ${error?"error":""}">${escapeHTML(message)}</div>`;
+}
+function setBusy(buttonId,busy,text){
+const button=document.getElementById(buttonId);
+if(!button)return;
+button.disabled=busy;
+if(busy){button.dataset.originalText=button.textContent;button.textContent=text||"Procesando..."}
+else button.textContent=button.dataset.originalText||button.textContent;
+}
+function getErrorMessage(error){
+return error?.message||error?.error_description||"Ocurrió un error inesperado.";
+}
+
+async function api(action,payload={}){
+const {data:sessionData}=await sb.auth.getSession();
+const token=sessionData?.session?.access_token;
+if(!token)throw new Error("La sesión ha expirado. Inicia sesión nuevamente.");
+const {data,error}=await sb.functions.invoke(EDGE_FUNCTION,{
+body:{action,...payload},
+headers:{Authorization:`Bearer ${token}`}
+});
+if(error){
+let message=error.message||"No fue posible comunicarse con el servidor.";
+try{
+if(error.context&&typeof error.context.json==="function"){
+const body=await error.context.json();
+message=body.error||body.message||message;
+}
+}catch(_){}
+throw new Error(message);
+}
+if(!data)throw new Error("El servidor no devolvió información.");
+if(data.success===false)throw new Error(data.error||"La operación no pudo completarse.");
+return data;
+}
+
+/* AUTENTICACIÓN */
+document.getElementById("loginForm").addEventListener("submit",async event=>{
+event.preventDefault();
+const email=document.getElementById("loginEmail").value.trim();
+const password=document.getElementById("loginPassword").value;
+const errorBox=document.getElementById("loginError");
+const button=document.getElementById("loginButton");
+errorBox.textContent="";
+button.disabled=true;
+button.textContent="Verificando acceso...";
+try{
+const {data,error}=await sb.auth.signInWithPassword({email,password});
+if(error)throw error;
+currentUser=data.user;
+const {data:admin,error:adminError}=await sb.from("administradores").select("id,nombre_completo,activo").eq("id",currentUser.id).maybeSingle();
+if(adminError)throw adminError;
+if(!admin||admin.activo!==true){
+await sb.auth.signOut();currentUser=null;
+throw new Error("Tu cuenta no tiene autorización para ingresar al panel administrativo.");
+}
+currentAdmin=admin;
+openApp();
+}catch(error){errorBox.textContent=getErrorMessage(error)}
+finally{button.disabled=false;button.textContent="Iniciar sesión"}
+});
+
+function openApp(){
+const name=currentAdmin?.nombre_completo||"Administrador";
+document.getElementById("loginScreen").classList.add("hidden");
+document.getElementById("app").classList.remove("hidden");
+document.getElementById("topAdminName").textContent=name;
+document.getElementById("sidebarAdminName").textContent=name;
+document.getElementById("welcomeTitle").textContent="¡Bienvenido, "+name+"!";
+document.getElementById("adminInitial").textContent=name.trim().charAt(0).toUpperCase();
+loadDashboard();loadStock();
+}
+async function logout(){
+await sb.auth.signOut();
+currentUser=null;currentAdmin=null;shareholders=[];transferActions=[];selectedFolios.clear();
+document.getElementById("app").classList.add("hidden");
+document.getElementById("loginScreen").classList.remove("hidden");
+document.getElementById("loginPassword").value="";
+document.getElementById("loginError").textContent="";
+}
+async function checkExistingSession(){
+const {data}=await sb.auth.getSession();
+if(!data.session)return;
+currentUser=data.session.user;
+const {data:admin,error}=await sb.from("administradores").select("id,nombre_completo,activo").eq("id",currentUser.id).maybeSingle();
+if(error||!admin||admin.activo!==true){await sb.auth.signOut();return}
+currentAdmin=admin;openApp();
+}
+
+/* NAVEGACIÓN */
+document.querySelectorAll(".nav-btn").forEach(button=>button.addEventListener("click",()=>openPage(button.dataset.page)));
+function openPage(page){
+document.querySelectorAll(".nav-btn").forEach(button=>button.classList.toggle("active",button.dataset.page===page));
+document.querySelectorAll(".page").forEach(section=>section.classList.remove("active"));
+document.getElementById("page-"+page)?.classList.add("active");
+document.getElementById("sidebar").classList.remove("open");
+if(page==="perfiles")loadProfiles();
+if(page==="asignar")loadShareholderOptions();
+if(page==="transferir")loadTransferShareholders();
+if(page==="historial")loadHistory();
+if(page==="alta")loadStock();
+}
+function toggleSidebar(){document.getElementById("sidebar").classList.toggle("open")}
+
+/* DASHBOARD */
+async function loadDashboard(){
+try{
+const [dashboard,history]=await Promise.all([api("admin_dashboard"),api("listar_historial")]);
+document.getElementById("statShareholders").textContent=formatNumber(dashboard.total_accionistas);
+document.getElementById("statAvailable").textContent=formatNumber(dashboard.acciones_disponibles);
+document.getElementById("statAssigned").textContent=formatNumber(dashboard.acciones_asignadas);
+document.getElementById("statMovements").textContent=formatNumber(dashboard.total_movimientos);
+const activity=dashboard.actividad_reciente||history.historial||[];
+document.getElementById("dashboardActivity").innerHTML=activity.length?activity.slice(0,8).map(item=>`
+<tr><td><strong>${escapeHTML(item.nombre_completo||item.accionistas?.nombre_completo||"Accionista")}</strong></td>
+<td>${escapeHTML(item.tipo_movimiento||"Movimiento")}</td>
+<td>${formatNumber(item.cantidad)}</td><td>${formatDate(item.fecha_movimiento)}</td></tr>`).join(""):`<tr><td colspan="4" class="empty">Todavía no hay movimientos registrados.</td></tr>`;
+}catch(error){showToast("No se pudo actualizar el panel: "+getErrorMessage(error))}
+}
+
+/* REGISTRAR ACCIONISTA */
+document.getElementById("registerForm").addEventListener("submit",async event=>{
+event.preventDefault();
+const nombre_completo=document.getElementById("regName").value.trim();
+const correo_contacto=document.getElementById("regEmail").value.trim();
+if(!nombre_completo){setResult("registerResult","Escribe el nombre completo del accionista.",true);return}
+setBusy("registerButton",true,"Registrando...");
+try{
+const result=await api("registrar_accionista",{nombre_completo,correo_contacto});
+const accionista=result.accionista||result;
+document.getElementById("registerForm").reset();
+setResult("registerResult","Accionista registrado correctamente. Correo institucional: "+(accionista.correo_generado||"No disponible")+" | Folio: "+(accionista.folio_accionista||"No disponible"));
+showToast("Accionista registrado correctamente.");
+await Promise.all([loadProfiles(),loadDashboard()]);
+}catch(error){setResult("registerResult",getErrorMessage(error),true)}
+finally{setBusy("registerButton",false)}
+});
+
+/* PERFILES DE ACCIONISTAS */
+async function loadProfiles(){
+const tbody=document.getElementById("profilesTable");
+tbody.innerHTML=`<tr><td colspan="6" class="loading">Cargando perfiles...</td></tr>`;
+try{
+const result=await api("listar_accionistas");
+shareholders=result.accionistas||[];
+renderProfiles(shareholders);
+}catch(error){tbody.innerHTML=`<tr><td colspan="6" class="empty">${escapeHTML(getErrorMessage(error))}</td></tr>`}
+}
+
+function renderProfiles(rows){
+const tbody=document.getElementById("profilesTable");
+if(!rows.length){tbody.innerHTML=`<tr><td colspan="6" class="empty">No hay accionistas registrados.</td></tr>`;return}
+tbody.innerHTML=rows.map(person=>{
+const active=person.activo===true;
+const id=escapeHTML(person.id);
+return `<tr>
+<td><strong>${escapeHTML(person.nombre_completo)}</strong></td>
+<td>${escapeHTML(person.correo_generado||"—")}</td>
+<td>${escapeHTML(person.folio_accionista||"—")}</td>
+<td><strong>${formatNumber(person.cantidad_acciones)}</strong></td>
+<td><span class="badge ${active?"badge-green":"badge-red"}">${active?"Activo":"Desactivado"}</span></td>
+<td><div class="actions">
+${active
+?`<button class="btn btn-light" style="padding:7px 9px;font-size:11px" onclick="changeShareholderStatus('${id}',false)">Desactivar</button>`
+:`<button class="btn btn-success" style="padding:7px 9px;font-size:11px" onclick="changeShareholderStatus('${id}',true)">Reactivar</button>`}
+<button class="btn btn-danger" style="padding:7px 9px;font-size:11px" onclick="deleteShareholder('${id}')">Eliminar</button>
+</div></td></tr>`;
+}).join("");
+}
+
+function filterProfiles(){
+const q=document.getElementById("profileSearch").value.toLowerCase().trim();
+renderProfiles(shareholders.filter(person=>[person.nombre_completo,person.correo_generado,person.folio_accionista].some(value=>String(value||"").toLowerCase().includes(q))));
+}
+
+async function changeShareholderStatus(id,activate){
+const confirmation=activate?"¿Deseas reactivar este perfil?":"¿Deseas desactivar este perfil? El historial y las acciones se conservarán.";
+if(!confirm(confirmation))return;
+try{
+await api(activate?"reactivar_accionista":"desactivar_accionista",{accionista_id:id});
+showToast(activate?"Perfil reactivado.":"Perfil desactivado. No se eliminó su historial.");
+await Promise.all([loadProfiles(),loadDashboard()]);
+}catch(error){showToast(getErrorMessage(error))}
+}
+
+/* ELIMINAR / TRANSFERIR TODAS LAS ACCIONES */
+function deleteShareholder(id){
+const person=shareholders.find(p=>p.id===id);
+if(!person){showToast("No se encontró el perfil seleccionado.");return}
+const active=shareholders.filter(p=>p.activo===true&&p.id!==id);
+if(!active.length){
+showToast("No hay otro accionista activo para recibir las acciones.");
+return;
+}
+const options=active.map(p=>`<option value="${escapeHTML(p.id)}">${escapeHTML(p.nombre_completo)} · ${escapeHTML(p.folio_accionista||"Sin folio")}</option>`).join("");
+document.getElementById("modalRoot").innerHTML=`
+<div class="modal-overlay" onclick="if(event.target===this)closeDeleteModal()">
+<div class="modal">
+<h3>Eliminar / Transferir accionista</h3>
+<p>Estás solicitando transferir todas las acciones de <strong>${escapeHTML(person.nombre_completo)}</strong>.</p>
+<div class="notice warning">
+Esta operación transfiere todas las acciones al destinatario elegido. El perfil original y su historial se conservan en la base de datos; esta función no realiza un borrado físico.
+</div>
+<div class="field">
+<label>Accionista que recibirá todas las acciones</label>
+<select id="deleteDestination">${options}</select>
+</div>
+<div class="modal-actions">
+<button class="btn btn-light" onclick="closeDeleteModal()">Cancelar</button>
+<button class="btn btn-danger" id="confirmDeleteButton" onclick="confirmDeleteTransfer('${escapeHTML(id)}')">Confirmar transferencia</button>
+</div>
+</div></div>`;
+}
+
+function closeDeleteModal(){document.getElementById("modalRoot").innerHTML=""}
+
+async function confirmDeleteTransfer(origenId){
+const destinoId=document.getElementById("deleteDestination")?.value;
+if(!destinoId||origenId===destinoId){showToast("Selecciona un accionista destinatario válido.");return}
+const origen=shareholders.find(p=>p.id===origenId);
+const destino=shareholders.find(p=>p.id===destinoId);
+if(!confirm("¿Confirmas transferir TODAS las acciones de "+(origen?.nombre_completo||"este accionista")+" a "+(destino?.nombre_completo||"el destinatario")+"?"))return;
+
+const button=document.getElementById("confirmDeleteButton");
+button.disabled=true;button.textContent="Procesando...";
+try{
+const result=await api("eliminar_accionista_transferir",{
+accionista_id:origenId,
+accionista_destino_id:destinoId
+});
+closeDeleteModal();
+showToast(result.mensaje||"Transferencia completa realizada. El perfil original se conserva.");
+await Promise.all([loadProfiles(),loadDashboard(),loadHistory(),loadStock()]);
+}catch(error){
+button.disabled=false;button.textContent="Confirmar transferencia";
+showToast(getErrorMessage(error));
+}
+}
+
+/* INVENTARIO */
+async function loadStock(){
+try{
+const result=await api("admin_stock_summary");
+const available=Number(result.disponibles??result.acciones_disponibles??0);
+const assigned=Number(result.asignadas??result.acciones_asignadas??0);
+const total=Number(result.total??available+assigned);
+document.getElementById("stockAvailable").textContent=formatNumber(available);
+document.getElementById("stockAssigned").textContent=formatNumber(assigned);
+document.getElementById("stockTotal").textContent=formatNumber(total);
+document.getElementById("statAvailable").textContent=formatNumber(available);
+document.getElementById("statAssigned").textContent=formatNumber(assigned);
+}catch(error){console.error("Inventario:",error)}
+}
+
+/* ALTA DE ACCIONES */
+document.getElementById("createSharesForm").addEventListener("submit",async event=>{
+event.preventDefault();
+const cantidad=Number(document.getElementById("createQuantity").value);
+const motivo=document.getElementById("createDescription").value.trim();
+if(!Number.isInteger(cantidad)||cantidad<1||cantidad>10000){setResult("createSharesResult","La cantidad debe estar entre 1 y 10,000.",true);return}
+setBusy("createSharesButton",true,"Creando acciones...");
+try{
+const result=await api("crear_acciones",{cantidad,motivo});
+const created=result.cantidad_creada??result.creadas??cantidad;
+document.getElementById("createSharesForm").reset();
+setResult("createSharesResult","Se crearon correctamente "+formatNumber(created)+" acciones.");
+showToast("Alta de acciones completada.");
+await Promise.all([loadStock(),loadDashboard()]);
+}catch(error){setResult("createSharesResult",getErrorMessage(error),true)}
+finally{setBusy("createSharesButton",false)}
+});
+
+/* ASIGNACIÓN */
+async function loadShareholderOptions(){
+const select=document.getElementById("assignShareholder");
+select.innerHTML=`<option value="">Cargando accionistas...</option>`;
+try{
+const result=await api("listar_accionistas");
+shareholders=result.accionistas||[];
+const active=shareholders.filter(person=>person.activo===true);
+select.innerHTML=`<option value="">Selecciona un accionista...</option>`+active.map(person=>`<option value="${escapeHTML(person.id)}">${escapeHTML(person.nombre_completo)} · ${escapeHTML(person.folio_accionista||"Sin folio")}</option>`).join("");
+if(!active.length)select.innerHTML=`<option value="">No hay accionistas activos</option>`;
+}catch(error){select.innerHTML=`<option value="">No fue posible cargar accionistas</option>`;showToast(getErrorMessage(error))}
+}
+
+document.getElementById("assignForm").addEventListener("submit",async event=>{
+event.preventDefault();
+const accionista_id=document.getElementById("assignShareholder").value;
+const cantidad=Number(document.getElementById("assignQuantity").value);
+const motivo=document.getElementById("assignDescription").value.trim();
+if(!accionista_id){setResult("assignResult","Selecciona un accionista.",true);return}
+if(!Number.isInteger(cantidad)||cantidad<1){setResult("assignResult","Ingresa una cantidad válida.",true);return}
+if(!confirm("¿Confirmas la asignación de "+formatNumber(cantidad)+" acciones?"))return;
+setBusy("assignButton",true,"Asignando acciones...");
+try{
+const result=await api("asignar_acciones",{accionista_id,cantidad,motivo});
+const assigned=result.cantidad_asignada??result.asignadas??cantidad;
+document.getElementById("assignForm").reset();
+setResult("assignResult","Asignación realizada correctamente: "+formatNumber(assigned)+" acciones.");
+showToast("Acciones asignadas correctamente.");
+await Promise.all([loadStock(),loadDashboard(),loadProfiles()]);
+}catch(error){setResult("assignResult",getErrorMessage(error),true)}
+finally{setBusy("assignButton",false)}
+});
+
+/* TRANSFERENCIAS PARCIALES: ACCIONISTAS */
+async function loadTransferShareholders(){
+const origin=document.getElementById("transferOrigin");
+const destination=document.getElementById("transferDestination");
+origin.innerHTML=`<option value="">Cargando accionistas...</option>`;
+destination.innerHTML=`<option value="">Selecciona primero un origen...</option>`;
+try{
+const result=await api("listar_accionistas");
+shareholders=result.accionistas||[];
+const active=shareholders.filter(person=>person.activo===true);
+origin.innerHTML=`<option value="">Selecciona el accionista que transferirá...</option>`+active.map(person=>`<option value="${escapeHTML(person.id)}">${escapeHTML(person.nombre_completo)} · ${escapeHTML(person.folio_accionista||"Sin folio")}</option>`).join("");
+if(!active.length)origin.innerHTML=`<option value="">No hay accionistas activos</option>`;
+}catch(error){origin.innerHTML=`<option value="">Error al cargar accionistas</option>`;showToast(getErrorMessage(error))}
+}
+
+function updateTransferDestinations(){
+const originId=document.getElementById("transferOrigin").value;
+const destination=document.getElementById("transferDestination");
+const previous=destination.value;
+const active=shareholders.filter(person=>person.activo===true&&person.id!==originId);
+destination.innerHTML=`<option value="">Selecciona quién recibirá las acciones...</option>`+active.map(person=>`<option value="${escapeHTML(person.id)}">${escapeHTML(person.nombre_completo)} · ${escapeHTML(person.folio_accionista||"Sin folio")}</option>`).join("");
+if(active.some(person=>person.id===previous))destination.value=previous;
+}
+
+/* CONSULTAR FOLIOS DEL ACCIONISTA */
+async function loadTransferShares(){
+const originId=document.getElementById("transferOrigin").value;
+const list=document.getElementById("transferFolios");
+selectedFolios.clear();transferActions=[];
+document.getElementById("folioSearch").value="";
+document.getElementById("transferSelected").textContent="0";
+document.getElementById("transferTotal").textContent="0";
+document.getElementById("transferOriginName").textContent="Consultando accionista...";
+document.getElementById("transferLoadResult").innerHTML="";
+document.getElementById("selectAllFolios").checked=false;
+updateTransferDestinations();
+
+if(!originId){
+document.getElementById("transferOriginName").textContent="Selecciona primero un accionista de origen.";
+list.innerHTML=`<div class="empty">Selecciona un accionista para consultar sus acciones.</div>`;
+return;
+}
+list.innerHTML=`<div class="loading">Consultando folios...</div>`;
+const person=shareholders.find(p=>p.id===originId);
+document.getElementById("transferOriginName").textContent=person?.nombre_completo||"Accionista seleccionado";
+try{
+const result=await api("listar_acciones_accionista",{accionista_id:originId});
+transferActions=result.acciones||[];
+document.getElementById("transferTotal").textContent=formatNumber(result.cantidad_acciones??transferActions.length);
+renderTransferFolios();
+if(!transferActions.length)setResult("transferLoadResult","Este accionista no tiene acciones asignadas para transferir.",true);
+else setResult("transferLoadResult","Se cargaron "+formatNumber(transferActions.length)+" folios correctamente.");
+}catch(error){
+list.innerHTML=`<div class="empty">${escapeHTML(getErrorMessage(error))}</div>`;
+setResult("transferLoadResult",getErrorMessage(error),true);
+}
+}
+
+function renderTransferFolios(){
+const list=document.getElementById("transferFolios");
+const query=document.getElementById("folioSearch").value.trim().toLowerCase();
+const filtered=transferActions.filter(item=>String(item.folio_accionario||"").toLowerCase().includes(query));
+if(!filtered.length){
+list.innerHTML=`<div class="empty">${transferActions.length?"No hay folios que coincidan con la búsqueda.":"No hay acciones para mostrar."}</div>`;
+updateTransferSummary();return;
+}
+list.innerHTML=filtered.map(item=>{
+const folio=String(item.folio_accionario||"");
+const checked=selectedFolios.has(folio);
+return `<label class="folio-row">
+<input type="checkbox" ${checked?"checked":""} onchange="toggleFolio('${escapeHTML(folio)}',this.checked)">
+<span class="folio-code">${escapeHTML(folio)}</span>
+<span class="badge badge-green">Asignada</span>
+</label>`;
+}).join("");
+const visibleFolios=filtered.map(x=>String(x.folio_accionario||""));
+document.getElementById("selectAllFolios").checked=visibleFolios.length>0&&visibleFolios.every(f=>selectedFolios.has(f));
+updateTransferSummary();
+}
+
+function toggleFolio(folio,checked){
+if(checked)selectedFolios.add(folio);else selectedFolios.delete(folio);
+updateTransferSummary();
+const query=document.getElementById("folioSearch").value.trim().toLowerCase();
+const visible=transferActions.filter(item=>String(item.folio_accionario||"").toLowerCase().includes(query)).map(item=>String(item.folio_accionario||""));
+document.getElementById("selectAllFolios").checked=visible.length>0&&visible.every(f=>selectedFolios.has(f));
+}
+
+function toggleAllFolios(checked){
+const query=document.getElementById("folioSearch").value.trim().toLowerCase();
+const visible=transferActions.filter(item=>String(item.folio_accionario||"").toLowerCase().includes(query));
+visible.forEach(item=>{
+const folio=String(item.folio_accionario||"");
+if(checked)selectedFolios.add(folio);else selectedFolios.delete(folio);
+});
+renderTransferFolios();
+}
+
+function selectAllMatching(){
+transferActions.forEach(item=>{
+const folio=String(item.folio_accionario||"");
+if(folio)selectedFolios.add(folio);
+});
+renderTransferFolios();
+}
+function clearFolioSelection(){selectedFolios.clear();renderTransferFolios()}
+function updateTransferSummary(){document.getElementById("transferSelected").textContent=formatNumber(selectedFolios.size)}
+
+async function reloadTransferShares(){
+if(!document.getElementById("transferOrigin").value){await loadTransferShareholders();return}
+await loadTransferShares();
+}
+
+/* EJECUTAR TRANSFERENCIA PARCIAL */
+async function submitShareTransfer(){
+const origenId=document.getElementById("transferOrigin").value;
+const destinoId=document.getElementById("transferDestination").value;
+const motivo=document.getElementById("transferReason").value.trim();
+if(!origenId){showToast("Selecciona el accionista de origen.");return}
+if(!destinoId){showToast("Selecciona el accionista de destino.");return}
+if(origenId===destinoId){showToast("El accionista de origen y destino deben ser diferentes.");return}
+if(selectedFolios.size===0){showToast("Selecciona al menos un folio para transferir.");return}
+
+const origen=shareholders.find(p=>p.id===origenId);
+const destino=shareholders.find(p=>p.id===destinoId);
+const cantidad=selectedFolios.size;
+if(!confirm("¿Confirmas la transferencia de "+formatNumber(cantidad)+" acciones?\n\nOrigen: "+(origen?.nombre_completo||"")+"\nDestino: "+(destino?.nombre_completo||"")+"\n\nLos folios seleccionados cambiarán de titular."))return;
+
+setBusy("transferButton",true,"Procesando transferencia...");
+try{
+const result=await api("transferir_acciones",{
+accionista_origen_id:origenId,
+accionista_destino_id:destinoId,
+folios:Array.from(selectedFolios),
+motivo:motivo||"Transferencia de acciones entre accionistas"
+});
+const transferCount=result.cantidad_transferida??cantidad;
+selectedFolios.clear();
+document.getElementById("transferReason").value="";
+setResult("transferResult","Transferencia completada. Se transfirieron "+formatNumber(transferCount)+" acciones de "+(origen?.nombre_completo||"origen")+" a "+(destino?.nombre_completo||"destino")+".");
+showToast("Transferencia realizada correctamente.");
+await Promise.all([loadTransferShares(),loadProfiles(),loadDashboard(),loadHistory(),loadStock()]);
+}catch(error){
+setResult("transferResult",getErrorMessage(error),true);
+showToast(getErrorMessage(error));
+}finally{setBusy("transferButton",false)}
+}
+
+/* HISTORIAL */
+async function loadHistory(){
+const tbody=document.getElementById("historyTable");
+tbody.innerHTML=`<tr><td colspan="5" class="loading">Consultando movimientos...</td></tr>`;
+try{
+const result=await api("listar_historial");
+historyRows=result.historial||result.movimientos||[];
+renderHistory(historyRows);
+}catch(error){tbody.innerHTML=`<tr><td colspan="5" class="empty">${escapeHTML(getErrorMessage(error))}</td></tr>`}
+}
+
+function renderHistory(rows){
+const tbody=document.getElementById("historyTable");
+if(!rows.length){tbody.innerHTML=`<tr><td colspan="5" class="empty">No hay movimientos registrados.</td></tr>`;return}
+tbody.innerHTML=rows.map(item=>`
+<tr>
+<td><strong>${escapeHTML(item.nombre_completo||item.accionistas?.nombre_completo||"Accionista")}</strong></td>
+<td><span class="badge badge-blue">${escapeHTML(item.tipo_movimiento||"Movimiento")}</span></td>
+<td><strong>${formatNumber(item.cantidad)}</strong></td>
+<td>${escapeHTML(item.descripcion||"—")}</td>
+<td>${formatDate(item.fecha_movimiento)}</td>
+</tr>`).join("");
+}
+
+function filterHistory(){
+const q=document.getElementById("historySearch").value.toLowerCase().trim();
+renderHistory(historyRows.filter(item=>{
+const name=item.nombre_completo||item.accionistas?.nombre_completo||"";
+return [name,item.tipo_movimiento,item.descripcion,item.cantidad].some(value=>String(value||"").toLowerCase().includes(q));
+}));
+}
+
+checkExistingSession();
+</script>
+</body>
+</html>
