@@ -188,6 +188,190 @@ footer{border-top:1px solid rgba(255,255,255,.07);background:#050d18;padding:42p
 .modal-action.call{background:linear-gradient(135deg,#1d73ff,#1553c9);border-color:transparent}
 .modal-action.whatsapp{background:linear-gradient(135deg,#159b61,#0e7b4d);border-color:transparent}
 .modal-single{display:flex;width:100%}
+
+/* ===== AVISOS FESTIVOS: IDENTIDAD VISUAL ESTACIONAL ===== */
+#avisoCalendario{--festivo-a:#1d73ff;--festivo-b:#18d7ff;--festivo-glow:rgba(29,115,255,.22)}
+#avisoCalendario.tema-ano-nuevo{--festivo-a:#b78b35;--festivo-b:#fff0ad;--festivo-glow:rgba(220,174,66,.25)}
+#avisoCalendario.tema-reyes{--festivo-a:#9a6bda;--festivo-b:#f4d77b;--festivo-glow:rgba(154,107,218,.27)}
+#avisoCalendario.tema-amor{--festivo-a:#d94f83;--festivo-b:#ffb0ca;--festivo-glow:rgba(217,79,131,.24)}
+#avisoCalendario.tema-primavera{--festivo-a:#3baf7b;--festivo-b:#b5e875;--festivo-glow:rgba(59,175,123,.24)}
+#avisoCalendario.tema-patria{--festivo-a:#16845a;--festivo-b:#e7f2e9;--festivo-glow:rgba(22,132,90,.25)}
+#avisoCalendario.tema-muertos{--festivo-a:#d87932;--festivo-b:#f5c85b;--festivo-glow:rgba(216,121,50,.25)}
+#avisoCalendario.tema-navidad{--festivo-a:#b52e48;--festivo-b:#5dbb83;--festivo-glow:rgba(181,46,72,.25)}
+#avisoCalendario.tema-festivo{--festivo-a:#267bd0;--festivo-b:#6be0d1;--festivo-glow:rgba(38,123,208,.23)}
+/* ===== AVISO TEMPORAL POR VACACIONES / DÍA FESTIVO ===== */
+#avisoCalendario.modal-overlay{
+  pointer-events:none;
+  background:transparent;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  z-index:7000;
+  background:
+    radial-gradient(circle at 18% 18%,var(--festivo-glow),transparent 38%),
+    radial-gradient(circle at 85% 82%,rgba(24,215,255,.10),transparent 34%),
+    rgba(2,8,18,.84);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+#avisoCalendario.active{display:flex;animation:avisoFondo .35s ease both}
+#avisoCalendario .aviso-box{
+  pointer-events:auto;
+  width:min(100%,480px);
+  position:relative;
+  overflow:hidden;
+  padding:34px 30px 28px;
+  text-align:center;
+  border:1px solid color-mix(in srgb,var(--festivo-b) 38%,transparent);
+  border-radius:27px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--festivo-a) 22%,#102039),#071321 72%);
+  box-shadow:0 30px 100px rgba(0,0,0,.58),0 0 65px var(--festivo-glow);
+  animation:avisoEntrada .65s cubic-bezier(.2,.8,.2,1) both;
+}
+#avisoCalendario .aviso-box:before{
+  content:"";position:absolute;width:230px;height:230px;left:50%;top:-160px;
+  transform:translateX(-50%);border-radius:50%;
+  background:var(--festivo-b);opacity:.22;filter:blur(38px);pointer-events:none;
+}
+#avisoCalendario .aviso-box:after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;
+  background-image:radial-gradient(circle,var(--festivo-b) 1px,transparent 1.8px);
+  background-size:27px 27px;mask-image:linear-gradient(to bottom,black,transparent 72%);
+  animation:festivoDestellos 18s linear infinite;
+}
+#avisoCalendario .aviso-box>*{position:relative;z-index:1}
+#avisoCalendario .aviso-symbol{background:linear-gradient(145deg,color-mix(in srgb,var(--festivo-a) 42%,transparent),color-mix(in srgb,var(--festivo-b) 18%,transparent));border-color:color-mix(in srgb,var(--festivo-b) 45%,transparent);box-shadow:0 0 38px var(--festivo-glow)}
+#avisoCalendario .aviso-tag{color:var(--festivo-b);background:color-mix(in srgb,var(--festivo-a) 16%,transparent);border-color:color-mix(in srgb,var(--festivo-b) 32%,transparent)}
+#avisoCalendario .aviso-tag:before{background:var(--festivo-b);box-shadow:0 0 12px var(--festivo-b)}
+#avisoCalendario .aviso-dates strong{color:var(--festivo-b)}
+#avisoCalendario .aviso-ok{background:linear-gradient(115deg,var(--festivo-a),color-mix(in srgb,var(--festivo-b) 48%,var(--festivo-a)));box-shadow:0 10px 28px var(--festivo-glow)}
+@keyframes festivoDestellos{from{background-position:0 0}to{background-position:108px 108px}}
+#avisoCalendario .aviso-close{
+  position:absolute;right:14px;top:14px;width:38px;height:38px;
+  display:grid;place-items:center;border-radius:12px;
+  border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.07);color:#fff;font-size:25px;
+  line-height:1;transition:transform .2s,background .2s;z-index:2;
+}
+#avisoCalendario .aviso-close:hover{transform:rotate(90deg);background:rgba(255,255,255,.15)}
+#avisoCalendario .aviso-symbol{
+  width:76px;height:76px;margin:4px auto 18px;display:grid;place-items:center;
+  border-radius:23px;font-size:36px;
+  background:linear-gradient(145deg,rgba(255,200,87,.19),rgba(29,115,255,.14));
+  border:1px solid rgba(255,200,87,.25);
+  box-shadow:0 0 35px rgba(255,200,87,.10);
+  animation:avisoFlotar 3s ease-in-out infinite;
+}
+#avisoCalendario .aviso-tag{
+  display:inline-flex;align-items:center;gap:7px;margin-bottom:13px;
+  padding:7px 12px;border-radius:100px;
+  color:#ffd779;background:rgba(255,200,87,.09);
+  border:1px solid rgba(255,200,87,.18);
+  font-size:10px;font-weight:900;letter-spacing:1.1px;
+}
+#avisoCalendario .aviso-tag:before{
+  content:"";width:7px;height:7px;border-radius:50%;background:#ffc857;
+  box-shadow:0 0 12px #ffc857;animation:avisoPulso 1.5s infinite;
+}
+#avisoCalendario h2{color:#fff;font-size:clamp(24px,5vw,31px);line-height:1.15;margin-bottom:12px}
+#avisoCalendario .aviso-description{
+  color:#b5c6da;font-size:14px;line-height:1.7;margin:0 auto 20px;max-width:390px;
+}
+#avisoCalendario .aviso-dates{
+  padding:15px 16px;margin:0 0 20px;border-radius:16px;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);
+}
+#avisoCalendario .aviso-dates small{
+  display:block;color:#8fa8c3;font-size:10px;font-weight:800;
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;
+}
+#avisoCalendario .aviso-dates strong{color:#75c7ff;font-size:14px}
+#avisoCalendario .aviso-footer{color:#8298b2;font-size:10px;letter-spacing:.8px;margin-top:15px}
+#avisoCalendario .aviso-ok{
+  width:100%;border:0;border-radius:13px;padding:13px 18px;
+  color:#fff;font-weight:850;font-size:12px;letter-spacing:.3px;
+  background:linear-gradient(135deg,#1d73ff,#1553c9);
+  box-shadow:0 10px 25px rgba(29,115,255,.22);
+  transition:transform .2s,filter .2s;
+}
+#avisoCalendario .aviso-ok:hover{transform:translateY(-2px);filter:brightness(1.12)}
+@keyframes avisoFondo{from{opacity:0}to{opacity:1}}
+@keyframes avisoEntrada{from{opacity:0;transform:translateY(28px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes avisoFlotar{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes avisoPulso{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.72)}}
+@media(max-width:480px){
+  #avisoCalendario .aviso-box{padding:30px 20px 23px;border-radius:22px}
+  #avisoCalendario .aviso-description{font-size:13px}
+}
+
+/* ===== AJUSTE RESPONSIVE DEL COMUNICADO =====
+   Mantiene margen alrededor del aviso y evita que se salga
+   de la pantalla en celulares, tablets y computadoras.
+*/
+#avisoCalendario.modal-overlay{
+  box-sizing:border-box;
+  padding:clamp(12px, 3vw, 28px);
+  align-items:center;
+  justify-content:center;
+  overflow-y:auto;
+}
+#avisoCalendario .aviso-box{
+  box-sizing:border-box;
+  width:min(560px, 100%);
+  max-width:calc(100vw - 32px);
+  max-height:calc(100vh - 32px);
+  max-height:calc(100dvh - 32px);
+  margin:auto;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:clamp(22px, 4vw, 34px) clamp(18px, 4vw, 30px);
+  scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,.28) transparent;
+}
+#avisoCalendario .aviso-box::-webkit-scrollbar{width:6px}
+#avisoCalendario .aviso-box::-webkit-scrollbar-thumb{
+  background:rgba(255,255,255,.25);
+  border-radius:20px;
+}
+#avisoCalendario .aviso-description{
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+#avisoCalendario .aviso-dates strong{
+  display:block;
+  overflow-wrap:anywhere;
+}
+@media(max-width:480px){
+  #avisoCalendario.modal-overlay{padding:12px}
+  #avisoCalendario .aviso-box{
+    width:100%;
+    max-width:100%;
+    max-height:calc(100vh - 24px);
+    max-height:calc(100dvh - 24px);
+    border-radius:20px;
+    padding:24px 17px 19px;
+  }
+  #avisoCalendario .aviso-symbol{
+    width:60px;height:60px;border-radius:18px;
+    font-size:29px;margin:2px auto 12px;
+  }
+  #avisoCalendario .aviso-tag{font-size:9px;margin-bottom:10px}
+  #avisoCalendario h2{font-size:clamp(21px,6vw,27px);margin-bottom:9px}
+  #avisoCalendario .aviso-description{font-size:13px;line-height:1.55;margin-bottom:14px}
+  #avisoCalendario .aviso-dates{padding:12px;margin-bottom:14px}
+  #avisoCalendario .aviso-dates strong{font-size:13px}
+  #avisoCalendario .aviso-ok{padding:12px 14px;font-size:11px}
+  #avisoCalendario .aviso-footer{margin-top:11px;font-size:9px}
+}
+@media(max-height:620px){
+  #avisoCalendario .aviso-box{max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);padding-top:18px;padding-bottom:16px}
+  #avisoCalendario .aviso-symbol{width:52px;height:52px;font-size:25px;margin-bottom:9px}
+  #avisoCalendario h2{font-size:22px;margin-bottom:8px}
+  #avisoCalendario .aviso-description{font-size:12px;line-height:1.45;margin-bottom:11px}
+  #avisoCalendario .aviso-dates{padding:10px;margin-bottom:11px}
+  #avisoCalendario .aviso-footer{margin-top:9px}
+}
+
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 
 @media(max-width:1120px){
@@ -417,7 +601,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);background:#050d18;padding:42p
           <div class="contact-item"><div class="contact-icon" aria-hidden="true">✉️</div><div><small>Correo electrónico</small><a href="mailto:grupogarciacorona@gmail.com">contacto@grupogarciacorona.com.mx</a></div></div>
           <div class="contact-item"><div class="contact-icon" aria-hidden="true">📞</div><div><small>Teléfono</small><button type="button" id="phoneOpenBtn">55 3718 6669</button></div></div>
           <div class="contact-item"><div class="contact-icon" aria-hidden="true">🌐</div><div><small>Sitio web</small><a href="https://companygarciacorona.com.mx" target="_blank" rel="noopener noreferrer">companygarciacorona.com.mx</a></div></div>
-          <div class="contact-item"><div class="contact-icon" aria-hidden="true">🇲🇽</div><div><small>Operación</small><span style="color:#fff;font-size:13px">México</span></div></div>
+          <div class="contact-item"><div class="contact-icon" aria-hidden="true">📍</div><div><small>Operación</small><span style="color:#fff;font-size:13px;display:inline-flex;align-items:center;gap:7px"><img src="https://flagcdn.com/w20/mx.png" srcset="https://flagcdn.com/w40/mx.png 2x" width="20" height="15" alt="Bandera de México" style="display:inline-block;width:20px;height:15px;object-fit:cover;border-radius:2px">México</span></div></div>
         </div>
         <div class="contact-card">
           <h3>Envíanos un mensaje</h3>
@@ -469,6 +653,37 @@ footer{border-top:1px solid rgba(255,255,255,.07);background:#050d18;padding:42p
   </div>
 </div>
 
+
+<!-- ================================================================
+     INICIO DEL AVISO AUTOMÁTICO DE DÍAS FESTIVOS
+     Este bloque se conserva permanentemente en la página.
+     Los comunicados se crean, editan y activan desde Supabase.
+     No es necesario quitar los comentarios HTML ni modificar este archivo.
+     El aviso no bloquea la navegación ni las funciones del sitio.
+     ================================================================ -->
+<div class="modal-overlay" id="avisoCalendario" role="dialog"
+     aria-modal="true" aria-labelledby="avisoCalendarioTitulo" aria-hidden="true">
+  <div class="aviso-box">
+    <button class="aviso-close" type="button" id="cerrarAvisoCalendario"
+            aria-label="Cerrar aviso">×</button>
+    <div class="aviso-symbol" id="avisoCalendarioIcono" aria-hidden="true">🌴</div>
+    <div class="aviso-tag" id="avisoCalendarioEtiqueta">AVISO DE DISPONIBILIDAD</div>
+    <h2 id="avisoCalendarioTitulo">¡Estamos de vacaciones!</h2>
+    <p class="aviso-description" id="avisoCalendarioTexto">
+      Por el momento no contamos con personal disponible debido al periodo vacacional.
+      Agradecemos tu comprensión y te atenderemos a nuestro regreso.
+    </p>
+    <div class="aviso-dates">
+      <small>Periodo del aviso</small>
+      <strong id="avisoCalendarioFechas">A partir del 2 de enero de 2027</strong>
+    </div>
+    <button class="aviso-ok" type="button" id="aceptarAvisoCalendario">ENTENDIDO, CERRAR AVISO</button>
+    <div class="aviso-footer">GRUPO GARCÍA CORONA · S.A.S.</div>
+  </div>
+</div>
+<!-- FIN DEL COMPONENTE DE COMUNICADOS CORPORATIVOS -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (() => {
   "use strict";
@@ -480,9 +695,141 @@ footer{border-top:1px solid rgba(255,255,255,.07);background:#050d18;padding:42p
   const unavailableText = document.getElementById("unavailableText");
   const modalPhone = document.getElementById("modalPhone");
 
+  // ================================================================
+  // COMUNICADOS DINÁMICOS DESDE SUPABASE
+  // Los avisos se administran desde administrar_comunicados.html.
+  // Aquí solo se consultan los comunicados activos y vigentes.
+  // ================================================================
+  const SUPABASE_URL = "https://lxtumeidjdhgvcfftdgy.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_UDMAE0uHnWKCCHWB9W5NeQ_cFycXDoP";
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+
+  const avisoCalendario = document.getElementById("avisoCalendario");
+  const avisoFechas = document.getElementById("avisoCalendarioFechas");
+  const avisoTitulo = document.getElementById("avisoCalendarioTitulo");
+  const avisoTexto = document.getElementById("avisoCalendarioTexto");
+  const avisoEtiqueta = document.getElementById("avisoCalendarioEtiqueta");
+  const avisoIcono = document.getElementById("avisoCalendarioIcono");
+  let comunicadoActualId = null;
+
+  function fechaLegible(valor) {
+    if (!valor) return "Sin fecha límite";
+    const fecha = new Date(valor);
+    if (Number.isNaN(fecha.getTime())) return "";
+    return fecha.toLocaleString("es-MX", {
+      day: "numeric", month: "long", year: "numeric",
+      hour: "2-digit", minute: "2-digit"
+    });
+  }
+
+  function obtenerTema(comunicado) {
+    const texto = ((comunicado.tipo || "") + " " + (comunicado.titulo || "")).toLowerCase();
+    if (/año nuevo|fin de año/.test(texto)) return { clase:"tema-ano-nuevo", icono:"✨" };
+    if (/reyes/.test(texto)) return { clase:"tema-reyes", icono:"👑" };
+    if (/amor|amistad|san valentín/.test(texto)) return { clase:"tema-amor", icono:"💝" };
+    if (/primavera|constitución|benito juárez/.test(texto)) return { clase:"tema-primavera", icono:"🌿" };
+    if (/independencia|revolución|patria/.test(texto)) return { clase:"tema-patria", icono:"🇲🇽" };
+    if (/muertos|halloween/.test(texto)) return { clase:"tema-muertos", icono:"🕯️" };
+    if (/navidad/.test(texto)) return { clase:"tema-navidad", icono:"🎄" };
+    if (/vacaciones/.test(texto)) return { clase:"tema-primavera", icono:"🌴" };
+    if (/mantenimiento/.test(texto)) return { clase:"tema-festivo", icono:"🛠️" };
+    return { clase:"tema-festivo", icono:"📢" };
+  }
+
+  function mostrarComunicado(comunicado) {
+    const tema = obtenerTema(comunicado);
+    avisoCalendario.classList.remove(
+      "tema-ano-nuevo","tema-reyes","tema-amor","tema-primavera",
+      "tema-patria","tema-muertos","tema-navidad","tema-festivo"
+    );
+    avisoCalendario.classList.add(tema.clase);
+
+    avisoTitulo.textContent = comunicado.titulo || "Comunicado corporativo";
+    avisoTexto.textContent = comunicado.mensaje || "Grupo García Corona comparte este comunicado.";
+    avisoEtiqueta.textContent = "COMUNICADO CORPORATIVO · " + String(comunicado.tipo || "general").toUpperCase();
+    avisoIcono.textContent = tema.icono;
+    avisoTitulo.style.color = comunicado.color_texto || "#ffffff";
+    avisoTexto.style.color = comunicado.color_texto || "#ffffff";
+
+    const fechaInicio = comunicado.fecha_inicio ? fechaLegible(comunicado.fecha_inicio) : "Inmediatamente";
+    const fechaFin = comunicado.fecha_fin ? fechaLegible(comunicado.fecha_fin) : "Hasta nuevo aviso";
+    avisoFechas.textContent = fechaInicio + " — " + fechaFin;
+
+    const box = avisoCalendario.querySelector(".aviso-box");
+    const color = comunicado.color_fondo || "#102b46";
+    const imagen = typeof comunicado.imagen_fondo_url === "string" ? comunicado.imagen_fondo_url.trim() : "";
+    box.style.backgroundColor = color;
+    box.style.backgroundImage = imagen
+      ? `linear-gradient(145deg, ${color}CC, #071321D9), url("${imagen.replace(/["\\]/g, "")}")`
+      : `linear-gradient(145deg, ${color}, #071321 88%)`;
+    box.style.backgroundPosition = "center";
+    box.style.backgroundSize = "cover";
+
+    const botonCerrar = document.getElementById("cerrarAvisoCalendario");
+    const botonAceptar = document.getElementById("aceptarAvisoCalendario");
+    const permitirCerrar = comunicado.mostrar_boton_cerrar !== false;
+    botonCerrar.hidden = !permitirCerrar;
+    botonAceptar.hidden = !permitirCerrar;
+
+    comunicadoActualId = comunicado.id;
+    openModal(avisoCalendario);
+  }
+
+  async function cargarComunicadoDesdeSupabase() {
+    try {
+      const { data, error } = await supabaseClient
+        .from("comunicados_corporativos")
+        .select("id,titulo,mensaje,tipo,imagen_fondo_url,color_fondo,color_texto,fecha_inicio,fecha_fin,activo,orden,mostrar_boton_cerrar,animacion")
+        .eq("activo", true)
+        .order("orden", { ascending: false })
+        .order("fecha_creacion", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (error) {
+        console.warn("No fue posible consultar los comunicados corporativos:", error.message);
+        return;
+      }
+      if (!data) return;
+
+      // Validación adicional en el navegador; RLS también filtra la vigencia.
+      const ahora = Date.now();
+      if (data.fecha_inicio && new Date(data.fecha_inicio).getTime() > ahora) return;
+      if (data.fecha_fin && new Date(data.fecha_fin).getTime() < ahora) return;
+
+      // Evita volver a mostrar el mismo aviso si el visitante ya lo cerró
+      // durante esta sesión del navegador.
+      try {
+        if (sessionStorage.getItem("ggc_comunicado_cerrado_" + data.id) === "1") return;
+      } catch (_) {}
+
+      mostrarComunicado(data);
+    } catch (error) {
+      console.warn("Error al cargar comunicados:", error);
+    }
+  }
+
+  function registrarCierreComunicado() {
+    if (!comunicadoActualId) return;
+    try {
+      sessionStorage.setItem("ggc_comunicado_cerrado_" + comunicadoActualId, "1");
+    } catch (_) {}
+  }
+
+  function cerrarAvisoCalendario() {
+    registrarCierreComunicado();
+    closeModal(avisoCalendario);
+  }
+
   function updateModalState() {
-    const anyOpen = phoneModal.classList.contains("active") || unavailableModal.classList.contains("active");
-    document.body.classList.toggle("modal-open", anyOpen);
+    // Solo los modales funcionales del sitio bloquean el scroll.
+    // El comunicado es flotante: no bloquea clics ni navegación detrás.
+    const anyBlockingOpen = phoneModal.classList.contains("active") ||
+      unavailableModal.classList.contains("active");
+    document.body.classList.toggle("modal-open", anyBlockingOpen);
   }
   function openModal(modal) {
     modal.classList.add("active");
@@ -536,6 +883,11 @@ footer{border-top:1px solid rgba(255,255,255,.07);background:#050d18;padding:42p
   });
   document.querySelectorAll("[data-close-phone]").forEach(button => button.addEventListener("click", closePhoneModal));
   document.querySelectorAll("[data-close-unavailable]").forEach(button => button.addEventListener("click", closeUnavailable));
+  document.getElementById("cerrarAvisoCalendario").addEventListener("click", cerrarAvisoCalendario);
+  document.getElementById("aceptarAvisoCalendario").addEventListener("click", cerrarAvisoCalendario);
+  avisoCalendario.addEventListener("click", event => {
+    if (event.target === avisoCalendario) cerrarAvisoCalendario();
+  });
   document.querySelectorAll("[data-unavailable]").forEach(button => {
     button.addEventListener("click", () => showUnavailable(button.dataset.unavailable));
   });
@@ -556,12 +908,17 @@ footer{border-top:1px solid rgba(255,255,255,.07);background:#050d18;padding:42p
     if (event.key === "Escape") {
       if (phoneModal.classList.contains("active")) closePhoneModal();
       if (unavailableModal.classList.contains("active")) closeUnavailable();
+      if (avisoCalendario.classList.contains("active")) cerrarAvisoCalendario();
       navLinks.classList.remove("active");
       menuBtn.setAttribute("aria-expanded", "false");
       menuBtn.setAttribute("aria-label", "Abrir menú");
       menuBtn.textContent = "☰";
     }
   });
+
+  // El aviso se obtiene de Supabase. Si no hay comunicados vigentes,
+  // la página funciona normalmente y no muestra ningún modal.
+  cargarComunicadoDesdeSupabase();
 })();
 </script>
 </body>
