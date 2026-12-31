@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+<title>Generador de Líneas de Captura | Grupo García Corona</title>
+<link rel="icon" type="image/png" href="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#102b46;--blue:#175b88;--gold:#c99a32;--ink:#172b40;--muted:#64748b;--line:#d7e1ec;--pale:#eef4fa;--white:#fff;--shadow:0 18px 55px rgba(16,43,70,.12)}
+*{box-sizing:border-box}body{margin:0;background:#f2f5f9;color:var(--ink);font-family:Inter,Arial,sans-serif}button,input,select,textarea{font:inherit}.hidden{display:none!important}.page-shell{max-width:1080px;margin:34px auto;padding:0 18px}.form-card{background:#fff;border:1px solid #e1e8f0;border-radius:22px;box-shadow:var(--shadow);overflow:hidden}.form-head{padding:26px 30px;background:linear-gradient(115deg,var(--navy),#194e75);color:#fff;border-bottom:5px solid var(--gold)}.brand-mini{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand-mini img{width:68px;height:68px;object-fit:contain;background:#fff;border-radius:12px;padding:5px}.brand-mini strong{font-size:18px;letter-spacing:.3px}.brand-mini span{display:block;color:#d7e5f2;font-size:11px;margin-top:5px;letter-spacing:1.3px}.form-head h1{font-size:clamp(24px,4vw,34px);margin:24px 0 7px}.form-head p{margin:0;color:#dce8f3;line-height:1.5}.form-body{padding:28px 30px 32px}.section-title{display:flex;align-items:center;gap:10px;background:var(--navy);color:white;padding:12px 16px;border-radius:11px;font-size:14px;font-weight:800;letter-spacing:.3px;margin:0 0 18px}.section-title .dot{width:8px;height:8px;background:var(--gold);border-radius:50%}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:800;color:#31465b}.field input,.field textarea,.concept-select,.qty-input{width:100%;border:1px solid #cbd7e3;background:#fbfdff;border-radius:10px;padding:12px 13px;color:var(--ink);outline:none;transition:.2s}.field input:focus,.field textarea:focus,.concept-select:focus,.qty-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #175b8818}.field textarea{min-height:85px;resize:vertical}.hint{font-size:11px;color:var(--muted);font-weight:500}.concept-panel{border:1px solid var(--line);border-radius:14px;overflow:hidden}.concept-row{display:grid;grid-template-columns:minmax(180px,1fr) 110px 130px 42px;gap:10px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}.concept-row:last-child{border-bottom:0}.concept-select{padding:11px 10px}.qty-input{padding:11px 10px}.concept-price{font-size:13px;font-weight:800;color:var(--navy);text-align:right}.remove-btn{border:0;background:#fff0f0;color:#b42318;width:36px;height:36px;border-radius:9px;cursor:pointer;font-size:19px}.concept-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;background:#f7f9fc;border-top:1px solid var(--line)}.btn{border:0;border-radius:11px;padding:13px 18px;font-weight:800;cursor:pointer;transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn:disabled{opacity:.45;cursor:not-allowed}.btn-primary{background:var(--blue);color:white;box-shadow:0 7px 18px #175b8830}.btn-primary:hover:not(:disabled){background:var(--navy);transform:translateY(-1px)}.btn-outline{background:#fff;color:var(--blue);border:1px solid #b8c9d9}.btn-gold{background:var(--gold);color:#fff}.total-line{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding:17px 19px;background:#edf4fa;border:1px solid #d3e0ec;border-radius:12px}.total-line span{font-weight:800;color:var(--navy)}.total-line strong{font-size:25px;color:var(--blue)}.generate-wrap{margin-top:25px}.generate-wrap .btn{width:100%;padding:17px;font-size:15px}.form-foot{text-align:center;color:#7b8b9b;font-size:11px;padding:0 20px 23px}.status{display:none;padding:12px 14px;border-radius:10px;margin:0 0 16px;font-size:13px;font-weight:600}.status.error{display:block;background:#fff0f0;color:#a12626;border:1px solid #ffd0d0}.status.info{display:block;background:#eef6ff;color:#175b88;border:1px solid #cfe3f8}
+/* Documento */
+.document-area{max-width:1000px;margin:25px auto 50px;padding:0 14px}.doc-toolbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 auto 18px}.doc-toolbar .btn{min-width:165px}.document{background:#fff;border:1px solid #d8e0e8;border-radius:14px;box-shadow:0 12px 38px rgba(16,43,70,.13);overflow:hidden;color:#102b46}.doc-inner{padding:20px 22px 0}.doc-logos{display:grid;grid-template-columns:1fr 1px 220px;gap:22px;align-items:center;min-height:128px;padding:4px 10px 17px}.doc-logos .company-logo{width:100%;max-width:450px;height:105px;object-fit:contain;object-position:left center}.doc-logos .school-logo{width:100%;height:116px;object-fit:contain}.logo-divider{height:105px;background:var(--gold)}.school-band{background:linear-gradient(100deg,#0b2b4c,#123f68);color:#fff;text-align:center;border-bottom:6px solid var(--gold);border-radius:15px;padding:12px 10px 10px}.school-band h2{font-size:clamp(18px,3vw,27px);margin:0 0 3px;font-weight:900}.school-band p{font-size:clamp(11px,1.8vw,15px);margin:0;font-weight:600}.doc-title{text-align:center;padding:13px 0 14px}.doc-title h1{font-size:clamp(27px,5vw,47px);letter-spacing:1px;line-height:1.05;margin:0 0 5px;font-weight:900;color:#0b2b4c}.doc-title p{font-size:clamp(12px,2vw,17px);font-weight:800;margin:0}.transfer-pill{display:inline-block;margin-top:9px;background:#0b3b65;color:#fff;border-radius:30px;padding:7px 24px;font-weight:900;font-size:clamp(11px,1.8vw,15px);letter-spacing:.5px}.doc-section{border:1.5px solid #173f68;border-radius:13px;margin:0 0 16px;position:relative;padding:25px 12px 10px}.doc-section-title{position:absolute;left:0;top:-1px;transform:translateY(-1px);background:#0b3155;color:#fff;padding:9px 20px;border-radius:12px 12px 12px 0;font-size:14px;font-weight:900;min-width:250px}.data-table{width:100%;border-collapse:collapse;font-size:13px}.data-table td,.data-table th{padding:7px 8px;border-bottom:1px solid #c7d5e4;text-align:left;vertical-align:middle}.data-table tr:last-child td{border-bottom:0}.data-table td:first-child{font-weight:800;width:25%;white-space:nowrap}.contrib-table th{background:#0b3155;color:#fff;text-align:center;padding:9px 5px;font-size:11px}.contrib-table td{text-align:center;font-size:11px;padding:8px 5px;border:1px solid #c7d5e4}.contrib-table td:nth-child(2){text-align:left}.subtotal-box{display:flex;justify-content:flex-end;margin:-7px 0 16px}.subtotal-box div{background:#0b3155;color:#fff;border-radius:11px;padding:9px 18px;min-width:290px;display:flex;justify-content:space-between;align-items:center;gap:25px;font-weight:900}.subtotal-box strong{font-size:22px}.code-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;margin:0 0 15px}.code-card{border:1.5px solid #173f68;border-radius:12px;overflow:hidden;text-align:center;min-width:0}.code-card h3{background:#0b3155;color:#fff;margin:0;padding:8px;font-size:14px}.barcode-wrap{padding:8px 10px 5px}.barcode-wrap svg{width:100%;height:76px}.reference-text{font-size:clamp(15px,2.7vw,25px);font-weight:900;letter-spacing:.5px;white-space:nowrap;margin:0 0 4px;color:#101c2b}.reference-caption{font-size:10px;font-weight:900;padding:0 5px 8px}.clabe-box{display:grid;grid-template-columns:58px 1fr auto;gap:10px;align-items:center;background:#e6f0fa;border:1.5px solid #a9c3dc;border-radius:12px;padding:12px 15px;margin-bottom:12px}.bank-icon{font-size:30px;text-align:center}.clabe-copy{text-align:center;min-width:0}.clabe-copy small{display:block;font-size:12px;font-weight:900}.clabe-copy strong{display:block;font-size:clamp(17px,3vw,27px);letter-spacing:1px;color:#071c32;overflow-wrap:anywhere}.provisional{background:var(--gold);color:#fff;border-radius:30px;padding:8px 12px;font-size:11px;font-weight:900;white-space:nowrap}.instructions{border:1.5px solid #173f68;border-radius:12px;padding:28px 14px 13px;position:relative;margin-bottom:14px}.instructions h3{position:absolute;top:-1px;left:0;margin:0;background:#0b3155;color:#fff;border-radius:11px 11px 11px 0;padding:8px 16px;font-size:12px}.instructions ol{margin:0;padding-left:23px;font-size:11px;line-height:1.65;font-weight:600}.instructions li{padding-left:4px}.doc-meta{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:12px;background:#edf4fa;border:1px solid #c3d5e7;border-radius:10px;padding:12px;margin-bottom:13px;font-size:10px}.doc-meta>div{border-right:1px solid #9db5cb;padding-right:9px}.doc-meta>div:last-child{border:0}.doc-meta strong{display:block;font-size:11px;margin-bottom:3px}.doc-footer{background:linear-gradient(100deg,#082846,#123f68);color:#fff;text-align:center;padding:17px 10px 20px;border-top:6px solid var(--gold)}.doc-footer strong{display:block;font-family:Georgia,serif;font-style:italic;font-size:20px}.doc-footer span{display:block;font-family:Georgia,serif;font-style:italic;font-size:12px;margin-top:3px}.doc-legal{font-size:9px;color:#52667a;text-align:center;padding:8px 12px 12px}.back-row{display:flex;justify-content:center;margin:15px auto 35px}.back-row .btn{min-width:220px}
+@media(max-width:650px){.page-shell{margin:14px auto;padding:0 10px}.form-head,.form-body{padding:20px 17px}.brand-mini img{width:54px;height:54px}.brand-mini strong{font-size:14px}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.concept-row{grid-template-columns:minmax(0,1fr) 75px 88px 34px;gap:6px;padding:9px 7px}.concept-select,.qty-input{font-size:11px;padding:10px 6px}.concept-price{font-size:11px}.remove-btn{width:32px;height:32px}.concept-actions{align-items:flex-start;flex-direction:column}.document-area{padding:0 5px;margin-top:12px}.doc-inner{padding:10px 9px 0}.doc-logos{grid-template-columns:1fr 1px 105px;gap:9px;min-height:82px;padding:0 2px 10px}.doc-logos .company-logo{height:72px}.doc-logos .school-logo{height:78px}.logo-divider{height:70px}.school-band{padding:9px 5px 8px;border-radius:9px}.doc-title{padding:11px 0}.doc-section{padding:23px 5px 7px;margin-bottom:13px}.doc-section-title{font-size:11px;padding:8px 11px;min-width:210px}.data-table{font-size:10px}.data-table td,.data-table th{padding:6px 4px}.data-table td:first-child{width:31%;white-space:normal}.contrib-table th,.contrib-table td{font-size:9px;padding:6px 2px}.code-grid{grid-template-columns:minmax(0,1fr);gap:7px}.code-card h3{font-size:10px;padding:7px 3px}.barcode-wrap{padding:7px 4px 2px}.barcode-wrap svg{height:54px}.reference-text{font-size:clamp(11px,3vw,17px);letter-spacing:0}.reference-caption{font-size:7px}.clabe-box{grid-template-columns:28px 1fr;gap:5px;padding:9px 6px}.bank-icon{font-size:20px}.clabe-copy small{font-size:9px}.clabe-copy strong{font-size:clamp(14px,3.8vw,20px);letter-spacing:0}.provisional{grid-column:1/-1;justify-self:center;font-size:9px;padding:5px 10px}.instructions{padding:28px 8px 10px}.instructions h3{font-size:9px;padding:8px}.instructions ol{font-size:9px}.doc-meta{grid-template-columns:1fr;gap:6px;padding:9px;font-size:9px}.doc-meta>div{border-right:0;border-bottom:1px solid #b7c9da;padding:0 0 6px}.doc-meta>div:last-child{border:0;padding:0}.doc-footer{padding:13px 7px}.doc-footer strong{font-size:16px}.doc-footer span{font-size:10px}.doc-toolbar .btn{flex:1;min-width:130px;padding:11px 9px;font-size:11px}}
+@media print{@page{size:A4 portrait;margin:7mm}body{background:#fff}.document-area{max-width:none;margin:0;padding:0}.doc-toolbar,.back-row{display:none!important}.document{border:0;border-radius:0;box-shadow:none}.doc-inner{padding:7mm 6mm 0}.doc-logos{min-height:29mm}.doc-logos .company-logo{height:25mm}.doc-logos .school-logo{height:27mm}.school-band,.doc-section-title,.contrib-table th,.subtotal-box div,.code-card h3,.transfer-pill,.doc-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}.doc-section{break-inside:avoid}.code-grid,.clabe-box,.instructions,.doc-meta{break-inside:avoid}.doc-footer{break-inside:avoid}.doc-legal{font-size:8px}}
+
+/* Ajustes de presentación: documento compacto y hoja carta */
+
+.code-grid{grid-template-columns:minmax(0,1fr);align-items:stretch}
+.code-card{break-inside:avoid;page-break-inside:avoid}
+@media print{
+  @page{size:letter portrait;margin:5mm}
+  html,body{width:100%;margin:0!important;padding:0!important;background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:9px}
+  .page-shell,.doc-toolbar,.back-row{display:none!important}
+  .document-area{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  #captureDocument{display:block!important;width:100%!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+  .doc-inner{padding:2mm 3mm 0!important}
+  .doc-logos{min-height:20mm!important;grid-template-columns:1fr 1px 34mm!important;gap:4mm!important;padding:0 2mm 2mm!important}
+  .doc-logos .company-logo{height:19mm!important;max-width:100%!important}
+  .doc-logos .school-logo{height:19mm!important;width:100%!important}
+  .logo-divider{height:18mm!important}
+  .school-band{padding:2.2mm 3mm!important;border-bottom-width:1.2mm!important;border-radius:2mm!important}
+  .school-band h2{font-size:15px!important;margin-bottom:1px!important}
+  .school-band p{font-size:9px!important}
+  .doc-title{padding:2.5mm 0!important}
+  .doc-title h1{font-size:25px!important;margin-bottom:1px!important}
+  .doc-title p{font-size:9px!important}
+  .transfer-pill{font-size:9px!important;margin-top:1.5mm!important;padding:1.2mm 5mm!important}
+  .doc-section{margin:0 0 2.5mm!important;padding:6mm 2.5mm 1.5mm!important;border-radius:2mm!important}
+  .doc-section-title{font-size:9px!important;min-width:0!important;padding:1.5mm 3mm!important;border-radius:2mm 2mm 2mm 0!important}
+  .data-table{font-size:8.5px!important}
+  .data-table td,.data-table th{padding:1.1mm 1.5mm!important}
+  .contrib-table th{font-size:7.5px!important;padding:1.5mm 1mm!important}
+  .contrib-table td{font-size:7.5px!important;padding:1.2mm 1mm!important;overflow-wrap:anywhere}
+  .subtotal-box{margin:-1mm 0 2.5mm!important}
+  .subtotal-box div{min-width:58mm!important;padding:1.5mm 3mm!important;border-radius:2mm!important}
+  .subtotal-box strong{font-size:15px!important}
+  .code-grid{grid-template-columns:minmax(0,1fr)!important;gap:2.5mm!important;margin:0 0 2.5mm!important}
+  .code-card{border-radius:2mm!important}
+  .code-card h3{font-size:9px!important;padding:1.5mm!important}
+  .barcode-wrap{padding:1mm 2mm 0!important}
+  .barcode-wrap svg{height:15mm!important;width:100%!important}
+  .reference-text{font-size:15px!important;margin-bottom:1mm!important}
+  .reference-caption{font-size:7px!important;padding-bottom:1.5mm!important}
+  
+  .clabe-box{grid-template-columns:10mm 1fr auto!important;gap:2mm!important;padding:2mm 3mm!important;margin-bottom:2mm!important;border-radius:2mm!important}
+  .bank-icon{font-size:18px!important}
+  .clabe-copy small{font-size:7.5px!important}
+  .clabe-copy strong{font-size:17px!important;letter-spacing:.4px!important}
+  .provisional{font-size:7px!important;padding:1.5mm 2mm!important}
+  .instructions{padding:6mm 3mm 2mm!important;margin-bottom:2mm!important;border-radius:2mm!important}
+  .instructions h3{font-size:8px!important;padding:1.5mm 3mm!important}
+  .instructions ol{font-size:7.5px!important;line-height:1.35!important;padding-left:5mm!important}
+  .doc-meta{grid-template-columns:1fr 1fr 1.15fr!important;gap:2mm!important;padding:2mm!important;margin-bottom:2mm!important;font-size:7px!important}
+  .doc-meta strong{font-size:7.5px!important;margin-bottom:.5mm!important}
+  .doc-footer{padding:2.5mm 2mm 3mm!important;border-top-width:1mm!important}
+  .doc-footer strong{font-size:13px!important}
+  .doc-footer span{font-size:8px!important}
+  .doc-legal{font-size:6.5px!important;padding:1.5mm 2mm!important}
+  .doc-section,.code-grid,.clabe-box,.instructions,.doc-meta,.doc-footer{break-inside:avoid!important;page-break-inside:avoid!important}
+}
+
+</style>
+</head>
+<body>
+<div id="formScreen" class="page-shell">
+  <div class="form-card">
+    <header class="form-head">
+      <div class="brand-mini">
+        <div><strong>GRUPO GARCÍA CORONA, S.A.S.</strong><span>SISTEMA DE GENERACIÓN DE LÍNEAS DE CAPTURA</span></div>
+        <img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Grupo García Corona" crossorigin="anonymous">
+      </div>
+      <h1>Generar línea de captura</h1>
+      <p>Aportación para costos de servicio de acompañamiento escolar · Escuela Francisco Villa</p>
+    </header>
+    <main class="form-body">
+      <div id="status" class="status"></div>
+      <h2 class="section-title"><span class="dot"></span> DATOS DEL CONTRIBUYENTE</h2>
+      <div class="field-grid">
+        <div class="field full"><label for="nombre">Nombre completo *</label><input id="nombre" maxlength="160" autocomplete="name" placeholder="Escribe el nombre completo"></div>
+        <div class="field"><label for="matricula">Matrícula *</label><input id="matricula" maxlength="40" placeholder="Número de matrícula"></div>
+        <div class="field"><label for="curp">CURP *</label><input id="curp" maxlength="18" autocapitalize="characters" placeholder="Ingresa la CURP"></div>
+        <div class="field"><label for="rfc">RFC (opcional)</label><input id="rfc" maxlength="13" autocapitalize="characters" placeholder="Ingresa el RFC"></div>
+        <div class="field full"><label for="observaciones">Observaciones</label><textarea id="observaciones" maxlength="1000" placeholder="Escribe observaciones adicionales (opcional)"></textarea></div>
+        <div class="field full" style="border:1px solid #d7e1ec;border-radius:12px;padding:14px;background:#f7fafd">
+          <label>¿Tienes una cuenta en la Billetera de Grupo García Corona? *</label>
+          <div style="display:flex;gap:20px;align-items:center;margin-top:8px;flex-wrap:wrap">
+            <label style="display:flex;gap:7px;align-items:center"><input type="radio" name="tieneBilletera" value="si"> Sí</label>
+            <label style="display:flex;gap:7px;align-items:center"><input type="radio" name="tieneBilletera" value="no" checked> No</label>
+          </div>
+          <div id="walletPhoneWrap" class="field hidden" style="margin-top:12px">
+            <label for="walletPhone">Número de teléfono registrado en tu billetera *</label>
+            <input id="walletPhone" type="tel" inputmode="tel" maxlength="20" placeholder="Ej. 5512345678" autocomplete="tel">
+            <span class="hint">La recompensa solo se abonará si el teléfono coincide con una cuenta de billetera registrada.</span>
+          </div>
+        </div>
+      </div>
+      <h2 class="section-title" style="margin-top:28px"><span class="dot"></span> DATOS DE LA CONTRIBUCIÓN</h2>
+      <div class="concept-panel">
+        <div id="conceptRows"></div>
+        <div class="concept-actions"><button type="button" class="btn btn-outline" id="addConcept">＋ Agregar concepto</button><span class="hint">Claves y tarifas consultadas desde Supabase.</span></div>
+      </div>
+      <div class="total-line"><span>SUBTOTAL</span><strong id="formTotal">$0.00</strong></div>
+      <div class="generate-wrap hidden" id="generateWrap"><button type="button" class="btn btn-primary" id="generateBtn" disabled>GENERAR LÍNEA DE CAPTURA</button></div>
+    </main>
+    <div class="form-foot">Los datos se guardarán para generar una referencia única. La generación no confirma la recepción de un pago.</div>
+  </div>
+</div>
+
+<div id="documentScreen" class="document-area hidden">
+  <div class="doc-toolbar">
+    <button class="btn btn-primary" id="downloadPng">▧ Descargar imagen</button>
+    <button class="btn btn-gold" id="downloadPdf">▤ Descargar PDF</button>
+    <button class="btn btn-outline" id="printDoc">▣ Imprimir</button>
+  </div>
+  <article id="captureDocument" class="document">
+    <div class="doc-inner">
+      <div class="doc-logos">
+        <img class="company-logo" id="docCompanyLogo" src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Grupo García Corona" crossorigin="anonymous">
+        <div class="logo-divider"></div>
+        <img class="school-logo" id="docSchoolLogo" src="https://companygarciacorona.com.mx/francisco_villa/imagenes/escuela_francisco_villa_512x512.png" alt="Escuela Francisco Villa" crossorigin="anonymous">
+      </div>
+      <div class="school-band"><h2 id="docSchoolName">ESCUELA FRANCISCO VILLA</h2><p id="docGeneralConcept">Aportación para costos de servicio de acompañamiento escolar</p></div>
+      <div class="doc-title"><h1>LÍNEA DE CAPTURA</h1><p>COMPROBANTE DE REFERENCIA DE APORTACIÓN</p><div class="transfer-pill">PAGO DE APORTACIÓN DE SISTEMA ESCOLAR</div></div>
+      <section class="doc-section">
+        <div class="doc-section-title">● &nbsp; DATOS DEL CONTRIBUYENTE</div>
+        <table class="data-table"><tbody>
+          <tr><td>Nombre:</td><td id="outNombre"></td></tr>
+          <tr><td>Matrícula:</td><td id="outMatricula"></td></tr>
+          <tr><td>CURP:</td><td id="outCurp"></td></tr>
+          <tr><td>RFC (Opcional):</td><td id="outRfc"></td></tr>
+          <tr><td>Observaciones:</td><td id="outObservaciones"></td></tr>
+        </tbody></table>
+      </section>
+      <section class="doc-section">
+        <div class="doc-section-title">▤ &nbsp; DATOS DE LA CONTRIBUCIÓN</div>
+        <div style="overflow-x:auto"><table class="data-table contrib-table"><thead><tr><th>Clave</th><th>Descripción</th><th>Cantidad</th><th>Tarifa o tasa</th><th>Subtotal</th></tr></thead><tbody id="outConcepts"></tbody></table></div>
+      </section>
+      <div class="subtotal-box"><div><span>SUBTOTAL:</span><strong id="outTotal">$0.00</strong></div></div>
+      <div class="code-grid">
+        <div class="code-card"><h3>CÓDIGO DE BARRAS</h3><div class="barcode-wrap"><svg id="barcode"></svg></div><div class="reference-text" id="outReference">0000-0000-0000-0000-0000</div><div class="reference-caption">REFERENCIA PARA EL CONCEPTO DE TRANSFERENCIA</div></div>
+      </div>
+<div class="clabe-box"><div class="bank-icon">▥</div><div class="clabe-copy"><small>CLAVE INTERBANCARIA (CLABE)</small><strong id="outClabe">123456789012345678</strong><small style="margin-top:5px">INSTITUCIÓN BANCARIA: <b id="outBankInstitution">—</b></small><small>BENEFICIARIO: <b id="outBeneficiary">—</b></small></div><span class="provisional" id="clabeBadge">CLABE PROVISIONAL</span></div>
+      <section class="instructions"><h3>ⓘ &nbsp; INSTRUCCIONES PARA REALIZAR LA TRANSFERENCIA</h3><ol><li>Selecciona transferencia bancaria.</li><li>Ingresa la CLABE interbancaria indicada.</li><li>En el campo <b>Concepto de transferencia</b>, escribe exactamente la línea de captura con sus guiones: <b id="instructionReference"></b>.</li><li>Conserva tu comprobante bancario.</li></ol></section>
+      <div class="doc-meta"><div><strong>Folio:</strong><span id="outFolio"></span></div><div><strong>Fecha de generación:</strong><span id="outDate"></span></div><div><strong>Referencia:</strong><span id="outMetaReference"></span></div></div>
+    </div>
+    <footer class="doc-footer"><strong>Grupo García Corona, S.A.S.</strong><span>EMPRESA GENERAL DE SERVICIOS PARA INSTITUCIONES Y PERSONAS PARA UNA VIDA MÁS FÁCIL</span></footer>
+    <div class="doc-legal">Documento de referencia de aportación. No constituye una línea de captura gubernamental ni comprobante de pago. La recepción y validación de la transferencia deben verificarse por separado.</div>
+  </article>
+  <div class="back-row"><button class="btn btn-outline" id="backBtn">← Volver al formulario</button></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script>
+'use strict';
+// Configuración del proyecto Supabase nuevo.
+const SUPABASE_URL = 'https://omyfnbudrgtvjfnpttgi.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable__Ge5NxX2xvFO7EaRqwAtMQ_510OVSxB';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const $ = id => document.getElementById(id);
+const money = value => new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(Number(value)||0);
+const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let catalog = [];
+let config = null;
+let generatedRecord = null;
+
+function showStatus(message,type='error') { const el=$('status'); el.textContent=message; el.className='status '+type; }
+function clearStatus(){ $('status').className='status'; $('status').textContent=''; }
+function getSelectedRows(){
+  return [...$('conceptRows').querySelectorAll('.concept-row')].map(row=>({
+    id:row.querySelector('.concept-select').value,
+    cantidad:Number(row.querySelector('.qty-input').value)
+  })).filter(x=>x.id);
+}
+function calcFormTotal(){
+  let total=0;
+  $('conceptRows').querySelectorAll('.concept-row').forEach(row=>{
+    const item=catalog.find(x=>x.id===row.querySelector('.concept-select').value);
+    const qty=Number(row.querySelector('.qty-input').value)||0;
+    const amount=item?Number(item.tarifa_tasa)*qty:0;
+    row.querySelector('.concept-price').textContent=money(amount);
+    total+=amount;
+  });
+  $('formTotal').textContent=money(total);
+  validateForm();
+}
+function validateForm(){
+  const basic=$('nombre').value.trim() && $('matricula').value.trim() && $('curp').value.trim();
+  const rows=getSelectedRows();
+  const validRows=rows.length>0 && rows.every(x=>Number.isFinite(x.cantidad)&&x.cantidad>0&&x.cantidad<=100000);
+  const wantsWallet=document.querySelector('input[name="tieneBilletera"]:checked')?.value==='si';
+  const phoneOk=!wantsWallet || /^\d{10,15}$/.test(($('walletPhone')?.value||'').replace(/\D/g,''));
+  const ready=!!(basic&&validRows&&catalog.length>0&&phoneOk);
+  $('generateBtn').disabled=!ready;
+  $('generateWrap').classList.toggle('hidden',!ready);
+}
+function addConceptRow(){
+  const row=document.createElement('div'); row.className='concept-row';
+  const options=catalog.map(item=>`<option value="${escapeHtml(item.id)}">${escapeHtml(item.clave)} — ${escapeHtml(item.descripcion)} (${money(item.tarifa_tasa)})</option>`).join('');
+  row.innerHTML=`<select class="concept-select" aria-label="Concepto"><option value="">Selecciona un concepto</option>${options}</select><input class="qty-input" type="number" min="0.01" max="100000" step="0.01" value="1" aria-label="Cantidad"><div class="concept-price">$0.00</div><button type="button" class="remove-btn" title="Eliminar concepto" aria-label="Eliminar concepto">×</button>`;
+  row.querySelector('.concept-select').addEventListener('change',calcFormTotal);
+  row.querySelector('.qty-input').addEventListener('input',calcFormTotal);
+  row.querySelector('.remove-btn').addEventListener('click',()=>{row.remove();if(!$('conceptRows').children.length)addConceptRow();calcFormTotal();});
+  $('conceptRows').appendChild(row); calcFormTotal();
+}
+async function loadInitialData(){
+  try{
+    const [cfgRes,catRes]=await Promise.all([
+      db.from('configuracion_sistema').select('clabe_interbancaria,institucion_bancaria,beneficiario,nombre_organizacion,nombre_escuela,concepto_general,logo_organizacion,logo_escuela').eq('id',true).single(),
+      db.from('catalogo_contribuciones').select('id,clave,descripcion,tarifa_tasa,orden').eq('activo',true).order('orden',{ascending:true}).order('clave',{ascending:true})
+    ]);
+    if(cfgRes.error) throw new Error('No se pudo cargar la configuración: '+cfgRes.error.message);
+    if(catRes.error) throw new Error('No se pudo cargar el catálogo: '+catRes.error.message);
+    config=cfgRes.data; catalog=catRes.data||[];
+    $('docSchoolName').textContent=config.nombre_escuela||'ESCUELA FRANCISCO VILLA';
+    $('docGeneralConcept').textContent=config.concepto_general||'Aportación para costos de servicio de acompañamiento escolar';
+    $('docCompanyLogo').src=config.logo_organizacion;
+    $('docSchoolLogo').src=config.logo_escuela;
+    $('conceptRows').innerHTML='';
+    if(catalog.length===0){showStatus('Todavía no hay conceptos activos. Agrega o activa conceptos en catalogo_contribuciones desde Supabase.');$('addConcept').disabled=true;return;}
+    $('addConcept').disabled=false;addConceptRow();clearStatus();
+  }catch(error){showStatus(error.message||'No fue posible conectar con Supabase.');$('generateBtn').disabled=true;}
+}
+function setText(id,value){$(id).textContent=(value===null||value===undefined||value==='')?'—':String(value);}
+function formatReference(raw){return String(raw).replace(/\D/g,'').replace(/(\d{4})(?=\d)/g,'$1-').replace(/-$/,'');}
+async function generateDocument(){
+  clearStatus();
+  const tieneBilletera=document.querySelector('input[name="tieneBilletera"]:checked')?.value==='si';
+  let telefonoBilletera=$('walletPhone').value.replace(/\D/g,'');
+  if(telefonoBilletera.length===10)telefonoBilletera='52'+telefonoBilletera;
+  if(tieneBilletera && (telefonoBilletera.length<10 || telefonoBilletera.length>15)){showStatus('Ingresa el teléfono de 10 a 15 dígitos registrado en tu billetera.');return;}
+  const contributor={nombre:$('nombre').value.trim(),matricula:$('matricula').value.trim(),curp:$('curp').value.trim().toUpperCase(),rfc:$('rfc').value.trim().toUpperCase()||null,observaciones:$('observaciones').value.trim()||null,billetera_tiene:tieneBilletera,billetera_telefono:tieneBilletera?telefonoBilletera:null};
+  const concepts=getSelectedRows();
+  if(!contributor.nombre||!contributor.matricula||!contributor.curp){showStatus('Completa nombre, matrícula y CURP.');return;}
+  if(!concepts.length){showStatus('Selecciona al menos un concepto.');return;}
+  $('generateBtn').disabled=true;$('generateBtn').textContent='GENERANDO…';
+  try{
+    const {data,error}=await db.rpc('generar_linea_captura',{p_contribuyente:contributor,p_conceptos:concepts});
+    if(error) throw error;
+    if(!data||!data.referencia||!Array.isArray(data.detalles)) throw new Error('Supabase no devolvió los datos completos de la línea.');
+    generatedRecord=data;
+    await renderDocument(data);
+    $('formScreen').classList.add('hidden');$('documentScreen').classList.remove('hidden');
+    window.scrollTo({top:0,behavior:'instant'});
+  }catch(error){
+    console.error(error);showStatus(error.message||'No se pudo generar la línea de captura.');
+  }finally{$('generateBtn').disabled=false;$('generateBtn').textContent='GENERAR LÍNEA DE CAPTURA';validateForm();}
+}
+async function renderDocument(data){
+  setText('outNombre',data.nombre_contribuyente);setText('outMatricula',data.matricula);setText('outCurp',data.curp);setText('outRfc',data.rfc);setText('outObservaciones',data.observaciones);
+  $('outConcepts').innerHTML=data.detalles.map(d=>`<tr><td>${escapeHtml(d.clave)}</td><td>${escapeHtml(d.descripcion)}</td><td>${escapeHtml(d.cantidad)}</td><td>${money(d.tarifa_tasa)}</td><td>${money(d.subtotal)}</td></tr>`).join('');
+  setText('outTotal',money(data.subtotal));
+  const reference=formatReference(data.referencia);
+  setText('outReference',reference);setText('instructionReference',reference);setText('outMetaReference',reference);
+  setText('outClabe',data.clabe_interbancaria);setText('outBankInstitution',config.institucion_bancaria||'—');setText('outBeneficiary',config.beneficiario||'—');setText('outFolio',data.folio);
+  const date=new Date(data.creado_at);
+  setText('outDate',new Intl.DateTimeFormat('es-MX',{dateStyle:'short',timeStyle:'short'}).format(date));
+  // Code 128 uses the 20 numeric digits; the human-readable reference keeps hyphens.
+  JsBarcode('#barcode',reference.replace(/-/g,''),{format:'CODE128',displayValue:false,margin:2,height:65,width:1.65,lineColor:'#111827',background:'#ffffff'});
+  $('clabeBadge').textContent=data.clabe_interbancaria==='123456789012345678'?'CLABE PROVISIONAL':'CLABE PARA TRANSFERENCIA';
+}
+async function waitForImages(root){
+  const imgs=[...root.querySelectorAll('img')];
+  await Promise.all(imgs.map(img=>{if(img.complete&&img.naturalWidth>0)return Promise.resolve();return new Promise(resolve=>{img.onload=resolve;img.onerror=resolve;setTimeout(resolve,5000);});}));
+}
+async function documentCanvas(){
+  const doc=$('captureDocument');await waitForImages(doc);
+  return await html2canvas(doc,{scale:2,useCORS:true,allowTaint:false,backgroundColor:'#ffffff',logging:false,windowWidth:doc.scrollWidth,scrollX:0,scrollY:0});
+}
+function safeFilename(){return generatedRecord?`Linea_Captura_${generatedRecord.folio}`:'Linea_Captura_GGC';}
+async function downloadImage(){
+  try{const canvas=await documentCanvas();const link=document.createElement('a');link.download=safeFilename()+'.png';link.href=canvas.toDataURL('image/png');link.click();}
+  catch(e){alert('No se pudo crear la imagen. Verifica que los dos logotipos permitan carga desde otros sitios (CORS) e intenta nuevamente.');console.error(e);}
+}
+async function downloadPDF(){
+  try{const canvas=await documentCanvas();const img=canvas.toDataURL('image/png');const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'letter'});const pageW=215.9,pageH=279.4;const ratio=canvas.width/canvas.height;let w=pageW-12,h=w/ratio;if(h>pageH-12){h=pageH-12;w=h*ratio;}pdf.addImage(img,'PNG',(pageW-w)/2,(pageH-h)/2,w,h,undefined,'FAST');pdf.save(safeFilename()+'.pdf');}
+  catch(e){alert('No se pudo crear el PDF. Verifica la carga de los logotipos e intenta nuevamente.');console.error(e);}
+}
+async function printDocument(){try{await waitForImages($('captureDocument'));window.print();}catch(e){alert('No se pudo preparar el documento para imprimir.');}}
+function backToForm(){
+  if(!confirm('¿Volver al formulario? La línea ya generada permanecerá guardada en Supabase. Si generas otra vez se creará una nueva referencia.'))return;
+  generatedRecord=null;$('documentScreen').classList.add('hidden');$('formScreen').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
+}
+
+$('addConcept').addEventListener('click',()=>{if(catalog.length)addConceptRow();});
+['nombre','matricula','curp','rfc','observaciones','walletPhone'].forEach(id=>$(id).addEventListener('input',validateForm));
+document.querySelectorAll('input[name="tieneBilletera"]').forEach(r=>r.addEventListener('change',()=>{$('walletPhoneWrap').classList.toggle('hidden',r.value!=='si' || !r.checked);validateForm();}));
+$('generateBtn').addEventListener('click',generateDocument);
+$('downloadPng').addEventListener('click',downloadImage);$('downloadPdf').addEventListener('click',downloadPDF);$('printDoc').addEventListener('click',printDocument);$('backBtn').addEventListener('click',backToForm);
+loadInitialData();
+</script>
+</body>
+</html>
