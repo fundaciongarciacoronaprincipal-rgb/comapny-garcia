@@ -1,855 +1,198 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102b46">
-<meta name="description" content="GGC Corporativo. Plataforma institucional de Grupo García Corona, S.A.S.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="GGC-WORK'S | Portal corporativo de Grupo García Corona.">
+<meta name="application-name" content="GGC-WORK'S">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GGC-WORK'S">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/png" href="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png">
+<link rel="icon" type="image/png" sizes="512x512" href="https://companygarciacorona.com.mx/ggc-work%2Fportal_de_trabajo_512.png">
+<link rel="apple-touch-icon" href="https://companygarciacorona.com.mx/ggc-work%2Fportal_de_trabajo_512.png">
+<title>GGC-WORK'S | Grupo García Corona</title>
 
-<title>GGC Corporativo | Grupo García Corona, S.A.S.</title>
+<!-- CONTROL DE ACCESO ORIGINAL: solicita la contraseña antes de que el navegador procese el contenido de la página. -->
+<script>
+(function () {
+  "use strict";
+  const ACCESS_PASSWORD = "CGC-0100";
+  const SESSION_KEY = "ggcSesionIniciada";
+
+  if (sessionStorage.getItem(SESSION_KEY) === "true") return;
+
+  const enteredPassword = window.prompt("GGC-WORK'S | Grupo García Corona\n\nIntroduce la contraseña para acceder al portal:");
+
+  if (enteredPassword === ACCESS_PASSWORD) {
+    sessionStorage.setItem(SESSION_KEY, "true");
+    return;
+  }
+
+  window.location.replace("about:blank");
+  throw new Error("Acceso denegado a GGC-WORK'S.");
+})();
+</script>
 
 <style>
-:root{
-    --navy:#102b46;
-    --navy-dark:#071a2b;
-    --blue:#175b88;
-    --blue-light:#2d78a8;
-    --gold:#c99a32;
-    --gold-light:#e3bd68;
-    --white:#f7f9fc;
-    --muted:#b9c7d5;
-    --border:rgba(255,255,255,.12);
-}
-
-*{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-}
-
-html{
-    scroll-behavior:smooth;
-}
-
-body{
-    min-height:100vh;
-    font-family:"Segoe UI",Arial,sans-serif;
-    color:var(--white);
-    background:
-        radial-gradient(ellipse at 8% 0%,rgba(23,91,136,.28),transparent 38%),
-        radial-gradient(ellipse at 92% 92%,rgba(201,154,50,.10),transparent 34%),
-        linear-gradient(145deg,#071827 0%,#102b46 55%,#091b2d 100%);
-    overflow-x:hidden;
-}
-
-body::before,
-body::after{
-    content:"";
-    position:fixed;
-    width:420px;
-    height:420px;
-    border-radius:50%;
-    filter:blur(95px);
-    pointer-events:none;
-    z-index:-1;
-}
-
-body::before{
-    background:rgba(23,91,136,.13);
-    top:-190px;
-    left:-170px;
-}
-
-body::after{
-    background:rgba(201,154,50,.07);
-    right:-210px;
-    bottom:-220px;
-}
-
-/* ENCABEZADO */
-
-header{
-    text-align:center;
-    padding:42px 20px 34px;
-    border-bottom:1px solid rgba(255,255,255,.07);
-}
-
-.marca{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:15px;
-    margin:0 auto 24px;
-}
-
-.logo-corporativo{
-    width:82px;
-    height:82px;
-    object-fit:contain;
-    padding:7px;
-    background:#fff;
-    border:1px solid rgba(227,189,104,.6);
-    border-radius:19px;
-    box-shadow:0 12px 30px rgba(0,0,0,.25);
-}
-
-.marca-texto{
-    text-align:left;
-}
-
-.marca-texto strong{
-    display:block;
-    font-size:clamp(16px,2.5vw,22px);
-    letter-spacing:.07em;
-}
-
-.marca-texto span{
-    display:block;
-    margin-top:5px;
-    color:var(--gold-light);
-    font-size:10px;
-    letter-spacing:.2em;
-    text-transform:uppercase;
-}
-
-.etiqueta{
-    display:inline-flex;
-    padding:8px 15px;
-    border-radius:30px;
-    background:rgba(201,154,50,.10);
-    border:1px solid rgba(201,154,50,.32);
-    font-size:11px;
-    letter-spacing:2px;
-    text-transform:uppercase;
-    color:var(--gold-light);
-    margin-bottom:16px;
-}
-
-header h1{
-    font-size:clamp(30px,5vw,48px);
-    font-weight:800;
-    margin-bottom:12px;
-}
-
-header h1 span{
-    color:#fff;
-}
-
-header p{
-    max-width:700px;
-    margin:auto;
-    color:var(--muted);
-    font-size:15px;
-    line-height:1.75;
-}
-
-/* CONTENIDO */
-
-.contenido{
-    width:min(1180px,calc(100% - 40px));
-    margin:34px auto 48px;
-}
-
-.titulo-seccion{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:18px;
-    margin-bottom:20px;
-    padding-bottom:15px;
-    border-bottom:1px solid var(--border);
-}
-
-.titulo-seccion h2{
-    font-size:22px;
-    font-weight:750;
-}
-
-.contador{
-    padding:7px 12px;
-    border-radius:30px;
-    color:#d7e1ea;
-    font-size:12px;
-    background:rgba(255,255,255,.06);
-    border:1px solid var(--border);
-}
-
-/* TARJETAS */
-
-.contenedor{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
-    gap:18px;
-}
-
-.boton{
-    position:relative;
-    isolation:isolate;
-    overflow:hidden;
-
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-
-    min-height:265px;
-    padding:30px 24px 38px;
-
-    color:#fff;
-    text-decoration:none;
-    text-align:center;
-
-    background:linear-gradient(
-        155deg,
-        rgba(255,255,255,.085),
-        rgba(255,255,255,.035)
-    );
-
-    border:1px solid var(--border);
-    border-radius:21px;
-
-    box-shadow:
-        0 14px 36px rgba(0,0,0,.19),
-        inset 0 1px 0 rgba(255,255,255,.06);
-
-    backdrop-filter:blur(16px);
-    -webkit-backdrop-filter:blur(16px);
-
-    transition:
-        transform .25s ease,
-        border-color .25s ease,
-        background .25s ease,
-        box-shadow .25s ease;
-}
-
-.boton::before{
-    content:"";
-    position:absolute;
-    inset:0 0 auto;
-    height:3px;
-    background:linear-gradient(
-        90deg,
-        transparent,
-        var(--gold),
-        transparent
-    );
-}
-
-.boton::after{
-    content:"";
-    position:absolute;
-    width:170px;
-    height:170px;
-    border-radius:50%;
-    background:rgba(23,91,136,.15);
-    filter:blur(34px);
-    top:-100px;
-    right:-80px;
-    z-index:-1;
-    transition:transform .3s ease;
-}
-
-.boton:hover{
-    transform:translateY(-6px);
-    background:linear-gradient(
-        155deg,
-        rgba(23,91,136,.25),
-        rgba(255,255,255,.06)
-    );
-    border-color:rgba(227,189,104,.55);
-    box-shadow:0 22px 44px rgba(0,0,0,.28);
-}
-
-.boton:hover::after{
-    transform:scale(1.45);
-}
-
-.boton:focus-visible,
-.btn-instalar-pwa:focus-visible{
-    outline:3px solid var(--gold-light);
-    outline-offset:4px;
-}
-
-/* LOGOS DE EMPRESAS */
-
-.logo-empresa{
-    width:96px;
-    height:96px;
-    object-fit:contain;
-    padding:9px;
-    background:rgba(255,255,255,.97);
-    border:1px solid rgba(201,154,50,.25);
-    border-radius:20px;
-    margin-bottom:19px;
-    box-shadow:0 10px 27px rgba(0,0,0,.22);
-}
-
-.icono{
-    width:96px;
-    height:96px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:43px;
-    background:rgba(23,91,136,.20);
-    border:1px solid rgba(201,154,50,.25);
-    border-radius:20px;
-    margin-bottom:19px;
-}
-
-.nombre-empresa{
-    font-size:19px;
-    font-weight:750;
-    text-align:center;
-    margin-bottom:8px;
-    line-height:1.35;
-}
-
-.descripcion{
-    color:#b6c4d2;
-    font-size:13px;
-    text-align:center;
-    line-height:1.6;
-    max-width:250px;
-}
-
-.flecha{
-    position:absolute;
-    bottom:15px;
-    right:17px;
-    width:30px;
-    height:30px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    border-radius:50%;
-    background:rgba(201,154,50,.13);
-    border:1px solid rgba(201,154,50,.25);
-    color:var(--gold-light);
-    font-size:16px;
-    transition:transform .25s ease;
-}
-
-.boton:hover .flecha{
-    transform:translateX(4px);
-}
-
-/* AVISO */
-
-.aviso{
-    margin-top:25px;
-    padding:17px 19px;
-    display:flex;
-    align-items:center;
-    gap:14px;
-    border-radius:16px;
-    background:rgba(7,26,43,.52);
-    border:1px solid rgba(201,154,50,.20);
-    color:#bdc9d5;
-    font-size:13px;
-    line-height:1.65;
-}
-
-.aviso-icono{
-    flex:0 0 38px;
-    height:38px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    border-radius:12px;
-    background:rgba(201,154,50,.12);
-    font-size:18px;
-}
-
-.aviso strong{
-    color:#f0d99f;
-}
-
-/* INSTALACIÓN PWA */
-
-.zona-instalacion{
-    width:min(1180px,calc(100% - 40px));
-    margin:22px auto 0;
-    display:flex;
-    justify-content:center;
-}
-
-.btn-instalar-pwa{
-    display:none;
-    align-items:center;
-    justify-content:center;
-    gap:10px;
-    padding:13px 22px;
-    border:1px solid rgba(227,189,104,.45);
-    border-radius:12px;
-    background:linear-gradient(135deg,#1c6796,#12466d);
-    color:#fff;
-    font-size:14px;
-    font-weight:700;
-    cursor:pointer;
-    box-shadow:0 9px 25px rgba(0,0,0,.22);
-    transition:transform .2s ease,background .2s ease;
-}
-
-.btn-instalar-pwa:hover{
-    background:#1c6796;
-    transform:translateY(-2px);
-}
-
-/* PIE DE PÁGINA */
-
-footer{
-    text-align:center;
-    padding:26px 20px 30px;
-    color:#91a1b1;
-    font-size:12px;
-    line-height:1.7;
-    border-top:1px solid rgba(255,255,255,.07);
-}
-
-footer strong{
-    color:#dce4eb;
-}
-
-/* ANIMACIONES */
-
-@keyframes aparecer{
-    from{
-        opacity:0;
-        transform:translateY(16px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
-
-header,
-.boton,
-.aviso{
-    animation:aparecer .55s ease both;
-}
-
-.boton:nth-child(2){animation-delay:.06s}
-.boton:nth-child(3){animation-delay:.12s}
-.boton:nth-child(4){animation-delay:.18s}
-
-/* RESPONSIVE */
-
-@media(max-width:650px){
-
-    header{
-        padding:32px 17px 26px;
-    }
-
-    .marca{
-        gap:11px;
-        margin-bottom:20px;
-    }
-
-    .logo-corporativo{
-        width:66px;
-        height:66px;
-        border-radius:15px;
-    }
-
-    .marca-texto strong{
-        font-size:14px;
-        letter-spacing:.04em;
-    }
-
-    .marca-texto span{
-        font-size:8px;
-        letter-spacing:.12em;
-    }
-
-    header h1{
-        font-size:31px;
-    }
-
-    header p{
-        font-size:13px;
-    }
-
-    .contenido{
-        width:calc(100% - 28px);
-        margin-top:26px;
-    }
-
-    .titulo-seccion{
-        align-items:flex-start;
-        flex-direction:column;
-        gap:8px;
-    }
-
-    .contenedor{
-        grid-template-columns:1fr;
-        gap:14px;
-    }
-
-    .boton{
-        min-height:230px;
-    }
-
-    .zona-instalacion{
-        width:calc(100% - 28px);
-    }
-
-    .btn-instalar-pwa{
-        width:100%;
-        max-width:360px;
-    }
-
-    .aviso{
-        align-items:flex-start;
-    }
-}
-
-@media(prefers-reduced-motion:reduce){
-    *,
-    *::before,
-    *::after{
-        scroll-behavior:auto!important;
-        animation:none!important;
-        transition:none!important;
-    }
-}
+:root{--bg:#071426;--blue:#1687ff;--cyan:#20d5ff;--muted:#9aacc2;--line:rgba(255,255,255,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:"Segoe UI",Arial,sans-serif;color:#fff;background:radial-gradient(ellipse at 10% 0%,rgba(0,112,255,.22),transparent 40%),radial-gradient(ellipse at 100% 65%,rgba(100,40,220,.15),transparent 40%),linear-gradient(135deg,#050d19,#0b1c32 55%,#071426);overflow-x:hidden}
+button,input{font:inherit}
+header{text-align:center;padding:34px 18px 20px}
+.brand-logo{width:112px;height:112px;object-fit:contain;padding:8px;border-radius:27px;background:rgba(255,255,255,.07);border:1px solid var(--line);box-shadow:0 15px 50px rgba(0,120,255,.2);margin-bottom:18px}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:30px;background:rgba(20,130,255,.1);border:1px solid rgba(40,150,255,.25);color:#9bd2ff;font-size:11px;letter-spacing:2px;font-weight:700;margin-bottom:14px}
+.dot{width:7px;height:7px;background:#20d5a0;border-radius:50%;box-shadow:0 0 10px #20d5a0}
+h1{font-size:clamp(32px,6vw,54px);font-weight:850;letter-spacing:-2px;margin-bottom:10px}
+h1 span{background:linear-gradient(90deg,#fff,#78baff,#20d5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:var(--muted);max-width:650px;margin:auto;font-size:15px;line-height:1.8}
+main{width:min(1120px,calc(100% - 32px));margin:26px auto 48px}
+.welcome{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px;border:1px solid var(--line);border-radius:23px;background:linear-gradient(120deg,rgba(22,100,180,.18),rgba(255,255,255,.035));margin-bottom:32px;overflow:hidden}
+.welcome small{color:#55bdff;letter-spacing:2px;font-size:11px;font-weight:bold}
+.welcome h2{font-size:clamp(19px,3vw,25px);margin:9px 0}
+.welcome p{color:var(--muted);font-size:13px;line-height:1.65}
+.welcome .symbol{font-size:45px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
+.section-title h2{font-size:21px}
+.counter{color:#a7bad0;font-size:12px;padding:8px 13px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.035)}
+.search{position:relative;margin-bottom:22px}
+.search span{position:absolute;left:16px;top:13px;font-size:20px;color:#9ecbff}
+.search input{width:100%;padding:15px 16px 15px 46px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.055);color:white;outline:none}
+.search input:focus{border-color:#1687ff;box-shadow:0 0 0 3px rgba(22,135,255,.12)}
+.search input::placeholder{color:#8195ad}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:19px}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:250px;padding:28px 20px;text-align:center;text-decoration:none;color:#fff;border-radius:21px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));box-shadow:0 12px 35px rgba(0,0,0,.15);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);border-color:rgba(30,150,255,.55);box-shadow:0 20px 45px rgba(0,0,0,.28),0 0 24px rgba(0,120,255,.08)}
+.card img{position:relative;width:92px;height:92px;object-fit:contain;padding:9px;border-radius:19px;background:#fff;margin-bottom:18px;box-shadow:0 10px 28px rgba(0,0,0,.2)}
+.card strong{font-size:17px;margin-bottom:8px}
+.card .desc{color:var(--muted);font-size:12px;line-height:1.6}
+.arrow{position:absolute;right:15px;bottom:14px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.07);color:#8bcaff}
+.empty{display:none;text-align:center;padding:30px;color:var(--muted);border:1px dashed var(--line);border-radius:15px}
+.notice{display:flex;align-items:center;gap:13px;margin-top:27px;padding:17px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.notice .lock{font-size:24px}
+.notice p{color:var(--muted);font-size:12px;line-height:1.7}
+.notice strong{color:white}
+.install-area{display:flex;justify-content:center;padding:4px 16px 14px}
+.install{display:none;border:1px solid rgba(100,190,255,.3);background:linear-gradient(110deg,#1265bd,#078dbb);color:white;padding:13px 23px;border-radius:12px;font-weight:700;cursor:pointer}
+footer{text-align:center;padding:27px 15px;border-top:1px solid var(--line);color:#8193a9;font-size:12px;line-height:1.9}
+footer strong{color:#c1d0e0}
+@media(max-width:650px){header{padding-top:27px}main{width:calc(100% - 28px)}.welcome{padding:21px}.welcome .symbol{font-size:34px}.section-title{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr;gap:14px}.card{min-height:225px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
-
-<!-- CONTRASEÑA DE ACCESO -->
-<script>
-const contraseñaCorrecta = "CGC-0100";
-const intento = prompt("Ingrese la contraseña para acceder:");
-
-if(intento === contraseñaCorrecta){
-    sessionStorage.setItem("ggcSesionIniciada","true");
-}else{
-    sessionStorage.removeItem("ggcSesionIniciada");
-    alert("Contraseña incorrecta.");
-    window.location.href = "about:blank";
-}
-</script>
-
 </head>
-
 <body>
-
-<!-- ENCABEZADO -->
-
 <header>
-
-    <div class="marca">
-
-        <img
-            src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png"
-            class="logo-corporativo"
-            alt="Logotipo de Grupo García Corona">
-
-        <div class="marca-texto">
-            <strong>GRUPO GARCÍA CORONA, S.A.S.</strong>
-            <span>Matriz · Administradora de empresas</span>
-        </div>
-
-    </div>
-
-    <div class="etiqueta">
-        Portal Corporativo
-    </div>
-
-    <h1>
-        <span>Empresas y plataformas</span>
-    </h1>
-
-    <p>
-        Bienvenido al portal de Grupo García Corona.
-        Selecciona la empresa, plataforma o área a la que deseas acceder.
-    </p>
-
+  <img class="brand-logo" src="https://companygarciacorona.com.mx/ggc-work%2Fportal_de_trabajo_512.png" alt="Logotipo GGC-WORK'S">
+  <div><span class="tag"><span class="dot"></span> PLATAFORMA CORPORATIVA</span></div>
+  <h1><span>GGC-WORK'S</span></h1>
+  <p>Un espacio centralizado para acceder a las empresas, herramientas y plataformas digitales de Grupo García Corona.</p>
 </header>
 
-<!-- INSTALACIÓN PWA -->
-
-<div class="zona-instalacion">
-
-    <button
-        id="btnInstalarPWA"
-        class="btn-instalar-pwa"
-        type="button">
-
-        <span aria-hidden="true">⬇</span>
-        Instalar aplicación
-
-    </button>
-
+<div class="install-area">
+  <button class="install" id="installButton" type="button">↓ Instalar GGC-WORK'S</button>
 </div>
 
-<!-- CONTENIDO -->
-
-<main class="contenido">
-
-    <div class="titulo-seccion">
-
-        <h2>Empresas y plataformas</h2>
-
-        <div class="contador">
-            4 accesos disponibles
-        </div>
-
+<main>
+  <section class="welcome">
+    <div>
+      <small>BIENVENIDO A TU ESPACIO DE TRABAJO</small>
+      <h2>Todo tu entorno empresarial en un solo lugar.</h2>
+      <p>Selecciona una plataforma para continuar con tus actividades corporativas.</p>
     </div>
+    <div class="symbol" aria-hidden="true">💼</div>
+  </section>
 
-    <section class="contenedor">
+  <div class="section-title">
+    <h2>Empresas y plataformas</h2>
+    <span class="counter" id="counter">4 plataformas disponibles</span>
+  </div>
 
-        <!-- GRUPO GARCÍA CORONA -->
+  <div class="search">
+    <span aria-hidden="true">⌕</span>
+    <input type="search" id="searchInput" placeholder="Buscar empresa o plataforma..." aria-label="Buscar plataforma">
+  </div>
 
-        <a
-            href="https://companygarciacorona.com.mx/trabajo/grupo_garcia_corona/"
-            class="boton">
+  <section class="grid" id="cards">
+    <a class="card" href="https://companygarciacorona.com.mx/trabajo/grupo_garcia_corona/">
+      <img src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png" alt="Grupo García Corona">
+      <strong>Grupo García Corona</strong><span class="desc">Portal principal de la empresa.</span><span class="arrow">→</span>
+    </a>
+    <a class="card" href="https://companygarciacorona.com.mx/trabajo/corporativo_nexel_digital">
+      <img src="https://companygarciacorona.com.mx/corporativo_nexel_digital/imagenes/logo_corporativo_nexel_digital_1.png" alt="Corporativo Nexel Digital">
+      <strong>Corporativo Nexel Digital</strong><span class="desc">Tecnología, soluciones y servicios digitales.</span><span class="arrow">→</span>
+    </a>
+    <a class="card" href="https://companygarciacorona.com.mx/trabajo/base/de/datos/de/grupo/garcia/corona">
+      <img src="https://cdn-icons-png.flaticon.com/512/4248/4248443.png" alt="Base de datos">
+      <strong>Base de datos</strong><span class="desc">Acceso al sistema de información.</span><span class="arrow">→</span>
+    </a>
+    <a class="card" href="https://companygarciacorona.com.mx/trabajo/general/portal_corporativo">
+      <img src="https://companygarciacorona.com.mx/trabajo/general/portal_corporativo/logoportalcorporativo.png" alt="Portal Corporativo">
+      <strong>Portal Corporativo</strong><span class="desc">Información personal y desempeño de los integrantes.</span><span class="arrow">→</span>
+    </a>
+  </section>
 
-            <img
-                src="https://companygarciacorona.com.mx/LOGO_GRUPO_GARCIA_CORONA.png"
-                class="logo-empresa"
-                alt="Grupo García Corona">
+  <div class="empty" id="empty">No se encontraron plataformas con ese nombre.</div>
 
-            <div class="nombre-empresa">
-                Grupo García Corona
-            </div>
-
-            <div class="descripcion">
-                Portal principal de la empresa
-            </div>
-
-            <div class="flecha">→</div>
-
-        </a>
-
-        <!-- SDTEI (CONSERVADO COMO COMENTARIO) -->
-
-        <!--
-        <a href="pagos.html" class="boton">
-
-            <div class="icono">📞</div>
-
-            <div class="nombre-empresa">
-                SDTEI
-            </div>
-
-            <div class="descripcion">
-                Servicios y plataformas SDTEI
-            </div>
-
-            <div class="flecha">→</div>
-
-        </a>
-        -->
-
-        <!-- CORPORATIVO NEXEL DIGITAL -->
-
-        <a
-            href="https://companygarciacorona.com.mx/trabajo/corporativo_nexel_digital"
-            class="boton">
-
-            <img
-                src="https://companygarciacorona.com.mx/corporativo_nexel_digital/imagenes/logo_corporativo_nexel_digital_1.png"
-                class="logo-empresa"
-                alt="Corporativo Nexel Digital">
-
-            <div class="nombre-empresa">
-                Corporativo Nexel Digital
-            </div>
-
-            <div class="descripcion">
-                Tecnología, soluciones y servicios digitales
-            </div>
-
-            <div class="flecha">→</div>
-
-        </a>
-
-        <!-- BASE DE DATOS -->
-
-        <a
-            href="https://companygarciacorona.com.mx/trabajo/base/de/datos/de/grupo/garcia/corona"
-            class="boton">
-
-            <img
-                src="https://cdn-icons-png.flaticon.com/512/4248/4248443.png"
-                class="logo-empresa"
-                alt="Base de datos">
-
-            <div class="nombre-empresa">
-                Base de datos
-            </div>
-
-            <div class="descripcion">
-                Acceso al sistema de información
-            </div>
-
-            <div class="flecha">→</div>
-
-        </a>
-
-        <!-- PORTAL CORPORATIVO -->
-
-        <a
-            href="https://companygarciacorona.com.mx/trabajo/general/portal_corporativo"
-            class="boton">
-
-            <img
-                src="https://companygarciacorona.com.mx/trabajo/general/portal_corporativo/logoportalcorporativo.png"
-                class="logo-empresa"
-                alt="Portal Corporativo">
-
-            <div class="nombre-empresa">
-                Portal Corporativo
-            </div>
-
-            <div class="descripcion">
-                Acceso a información personal y desempeño de los integrantes
-            </div>
-
-            <div class="flecha">→</div>
-
-        </a>
-
-        <!-- AQUÍ PUEDES AGREGAR MÁS EMPRESAS -->
-
-        <!--
-        <a href="NUEVA_EMPRESA.html" class="boton">
-
-            <div class="icono">🏢</div>
-
-            <div class="nombre-empresa">
-                Nueva Empresa
-            </div>
-
-            <div class="descripcion">
-                Descripción de la empresa
-            </div>
-
-            <div class="flecha">→</div>
-
-        </a>
-        -->
-
-    </section>
-
-    <!-- AVISO -->
-
-    <div class="aviso">
-
-        <div class="aviso-icono">
-            🔒
-        </div>
-
-        <div>
-
-            <strong>Acceso protegido.</strong>
-
-            Este portal está destinado exclusivamente
-            para personal autorizado. Los accesos y
-            sistemas disponibles pueden requerir
-            credenciales adicionales.
-
-        </div>
-
-    </div>
-
+  <div class="notice">
+    <div class="lock" aria-hidden="true">🔐</div>
+    <p><strong>Acceso corporativo protegido.</strong> Esta plataforma está destinada exclusivamente al personal autorizado. Algunos servicios pueden solicitar credenciales adicionales.</p>
+  </div>
 </main>
 
-<!-- PIE DE PÁGINA -->
-
 <footer>
-
-    © 2026
-    <strong>Grupo García Corona, S.A.S.</strong>.
-    Todos los derechos reservados.
-
+  <strong>GRUPO GARCÍA CORONA</strong><br>
+  GGC-WORK'S · Plataforma corporativa de trabajo<br>
+  © 2026 Grupo García Corona. Todos los derechos reservados.
 </footer>
 
-<!-- FUNCIONES PWA -->
-
 <script>
+const searchInput = document.getElementById("searchInput");
+const cards = [...document.querySelectorAll(".card")];
+const counter = document.getElementById("counter");
+const empty = document.getElementById("empty");
 
-/* INSTALACIÓN PWA */
+searchInput.addEventListener("input", () => {
+  const query = searchInput.value.toLocaleLowerCase("es").trim();
+  let visible = 0;
+  cards.forEach(card => {
+    const match = card.textContent.toLocaleLowerCase("es").includes(query);
+    card.hidden = !match;
+    if (match) visible++;
+  });
+  counter.textContent = `${visible} ${visible === 1 ? "plataforma disponible" : "plataformas disponibles"}`;
+  empty.style.display = visible ? "none" : "block";
+});
 
-(() => {
+let deferredPrompt = null;
+const installButton = document.getElementById("installButton");
+const isInstalled = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
 
-    const boton = document.getElementById("btnInstalarPWA");
-
-    if(!boton) return;
-
-    const sesionActiva =
-        sessionStorage.getItem("ggcSesionIniciada") === "true";
-
-    if(!sesionActiva){
-        boton.style.display = "none";
-        return;
-    }
-
-    let eventoInstalacion = null;
-
-    const yaInstalada =
-        window.matchMedia("(display-mode: standalone)").matches ||
-        window.navigator.standalone === true;
-
-    if(yaInstalada){
-        boton.style.display = "none";
-        return;
-    }
-
-    window.addEventListener("beforeinstallprompt",(evento) => {
-
-        evento.preventDefault();
-
-        eventoInstalacion = evento;
-
-        boton.style.display = "inline-flex";
-
-    });
-
-    boton.addEventListener("click",async () => {
-
-        if(!eventoInstalacion) return;
-
-        eventoInstalacion.prompt();
-
-        await eventoInstalacion.userChoice;
-
-        eventoInstalacion = null;
-
-        boton.style.display = "none";
-
-    });
-
-    window.addEventListener("appinstalled",() => {
-
-        boton.style.display = "none";
-
-        eventoInstalacion = null;
-
-    });
-
-})();
-
-/* SERVICE WORKER */
-
-if("serviceWorker" in navigator){
-
-    window.addEventListener("load",() => {
-
-        navigator.serviceWorker.register("./sw.js")
-            .catch(error => {
-                console.error("Error al registrar PWA:",error);
-            });
-
-    });
-
+if (!isInstalled) {
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    deferredPrompt = event;
+    installButton.style.display = "inline-block";
+  });
 }
+installButton.addEventListener("click", async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  installButton.style.display = "none";
+});
+window.addEventListener("appinstalled", () => {
+  installButton.style.display = "none";
+  deferredPrompt = null;
+});
 
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" })
+      .catch(err => console.error("No se pudo registrar el Service Worker:", err));
+  });
+}
 </script>
-
 </body>
 </html>
