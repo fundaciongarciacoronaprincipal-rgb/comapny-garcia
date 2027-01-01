@@ -1,27 +1,27 @@
 {
   "id": "./",
-  "name": "Portal Corporativo | Grupo García Corona",
-  "short_name": "GGC WORKS",
-  "description": "Portal corporativo de Grupo García Corona.",
+  "name": "GGC-WORK'S | Grupo García Corona",
+  "short_name": "GGC-WORK'S",
+  "description": "Plataforma corporativa de trabajo de Grupo García Corona.",
   "lang": "es-MX",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#07111f",
-  "theme_color": "#0c1b30",
+  "orientation": "portrait",
+  "background_color": "#071426",
+  "theme_color": "#071426",
   "icons": [
     {
-      "src": "https://companygarciacorona.com.mx/ggc-work/portal_de_trabajo_192.png",
+      "src": "https://companygarciacorona.com.mx/ggc-work%2Fportal_de_trabajo_512.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://companygarciacorona.com.mx/ggc-work/portal_de_trabajo_512.png",
+      "src": "https://companygarciacorona.com.mx/ggc-work%2Fportal_de_trabajo_512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
